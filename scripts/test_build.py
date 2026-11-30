@@ -88,6 +88,9 @@ class DesignSiteBuildTest(unittest.TestCase):
             self.assertNotIn("data:font/woff2;base64,", built)
             self.assertIn("/assets/fonts/lexend-latin.woff2", built)
             self.assertIn("rp-specimen-bar", built)
+            self.assertIn("max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
+            self.assertIn('aria-current="page"', built)
+            self.assertIn("prefers-color-scheme:dark", built)
 
         for rel in ("application-design-system.html", "landing-design-system.html"):
             source = (ROOT / rel).read_text(encoding="utf-8")

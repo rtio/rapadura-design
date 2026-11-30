@@ -533,7 +533,12 @@ def render_spec_page(
 """
 
 
-def transform_specimen(raw_html: str, *, back_spec_href: str, back_spec_label: str, canonical_path: str) -> str:
+def transform_specimen(
+    raw_html: str,
+    *,
+    nav_key: str,
+    canonical_path: str,
+) -> str:
     """Adapt a standalone HTML specimen for serving from design.rapadura.net."""
     updated = re.sub(
         r'@font-face\{[^}]*data:font/woff2;base64,[^}]*\}',
@@ -541,23 +546,56 @@ def transform_specimen(raw_html: str, *, back_spec_href: str, back_spec_label: s
         raw_html,
         count=1,
     )
+
+    def bar_link(href: str, label: str, key: str) -> str:
+        cur = ' aria-current="page"' if nav_key == key else ""
+        return f'<a href="{href}"{cur}>{html.escape(label)}</a>'
+
     head_inject = (
         f'\n<link rel="canonical" href="{BASE_URL}{canonical_path}">'
         '\n<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">'
+        '\n<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">'
         '\n<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">'
-        '\n<style>.rp-specimen-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;'
-        'gap:.5rem 1rem;padding:.55rem 1.25rem;background:#22140c;color:#f3e2c9;'
-        'border-bottom:1px solid rgba(243,226,201,.18);font:500 .85rem/1.4 Lexend,system-ui,sans-serif}'
-        '.rp-specimen-bar a{color:#f0a26f;text-decoration:underline;text-underline-offset:.18em}'
-        '.rp-specimen-bar nav{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem}</style>'
+        '\n<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">'
+        '\n<style>'
+        ':root{--font-sans:Lexend,system-ui,-apple-system,sans-serif;'
+        '--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;'
+        '--foreground:#221a13;--muted-foreground:#6f6357;--border:#d8ccbb;'
+        '--ring:#b5541c;--primary:#b5541c;--radius:14px;color-scheme:light;background:#fcfaf6}'
+        '@media(prefers-color-scheme:dark){:root{color-scheme:dark;background:#171310;'
+        '--foreground:#efe7db;--muted-foreground:#a69886;--border:#3d322a;'
+        '--ring:#e8884a;--primary:#e8884a}}'
+        'html,body{background:inherit}'
+        'main{width:100%;max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}'
+        '.rp-specimen-bar{background:#22140c;color:#f3e2c9;border-bottom:1px solid rgba(243,226,201,.18);'
+        'font:500 .9rem/1.4 Lexend,system-ui,sans-serif}'
+        '.rp-specimen-bar-inner{max-width:72rem;margin:0 auto;padding:.65rem 1.25rem;'
+        'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1.25rem}'
+        '.rp-specimen-brand{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;'
+        'color:#f3e2c9;text-decoration:none;font-weight:600;font-size:.98rem}'
+        '.rp-specimen-brand svg{width:28px;height:28px;flex:none}'
+        '.rp-specimen-brand-sub{font-weight:400;color:rgba(243,226,201,.75);font-size:.88rem}'
+        '.rp-specimen-bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}'
+        '.rp-specimen-bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .75rem;'
+        'border-radius:.5rem;color:#f3e2c9;text-decoration:none;font-size:.88rem;font-weight:500}'
+        '.rp-specimen-bar nav a:hover{background:#3b2416}'
+        '.rp-specimen-bar nav a[aria-current="page"]{background:#3b2416;color:#f0a26f;font-weight:600}'
+        '.rp-specimen-bar :focus-visible{outline:3px solid #e8884a;outline-offset:2px}'
+        '</style>'
     )
     updated = updated.replace("</head>", head_inject + "\n</head>", 1)
     bar = (
         '<div class="rp-specimen-bar" role="region" aria-label="Design system navigation">'
-        '<span>Rapadura Design System · synthetic visual specimen</span>'
-        f'<nav><a href="/">Overview</a>'
-        f'<a href="{back_spec_href}">{html.escape(back_spec_label)}</a>'
-        f'<a href="{REPO_URL}">GitHub</a></nav></div>'
+        '<div class="rp-specimen-bar-inner">'
+        f'<a class="rp-specimen-brand" href="/">{BRAND_SVG}'
+        '<span>Rapadura Network <span class="rp-specimen-brand-sub">/ design</span></span></a>'
+        '<nav aria-label="Design system">'
+        f'{bar_link("/", "Overview", "home")}'
+        f'{bar_link("/application/", "Application", "application")}'
+        f'{bar_link("/landing/", "Landing", "landing")}'
+        f'{bar_link("/specimens/application.html", "App specimen", "app-specimen")}'
+        f'{bar_link("/specimens/landing.html", "Landing specimen", "landing-specimen")}'
+        '</nav></div></div>'
     )
     updated = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, updated, count=1)
     return updated
@@ -607,8 +645,7 @@ def build(root: Path, out: Path) -> None:
     (out / "specimens" / "application.html").write_text(
         transform_specimen(
             app_spec_html,
-            back_spec_href="/application/",
-            back_spec_label="Application spec",
+            nav_key="app-specimen",
             canonical_path="/specimens/application.html",
         ),
         encoding="utf-8",
@@ -618,8 +655,7 @@ def build(root: Path, out: Path) -> None:
     (out / "specimens" / "landing.html").write_text(
         transform_specimen(
             landing_spec_html,
-            back_spec_href="/landing/",
-            back_spec_label="Landing foundations",
+            nav_key="landing-specimen",
             canonical_path="/specimens/landing.html",
         ),
         encoding="utf-8",
