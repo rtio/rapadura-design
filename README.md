@@ -1,12 +1,22 @@
 # Rapadura Design System
 
-Visual design system specifications, token references, and standalone HTML visual
-specimens for [Rapadura Network](https://rapadura.net/) (PHP Com Rapadura).
+Visual design system for [Rapadura Network](https://rapadura.net/) (PHP Com
+Rapadura): tokens, foundations, reference components, specifications and
+standalone HTML visual specimens.
 
 Published at **[design.rapadura.net](https://design.rapadura.net/)**.
 
 ## Contents
 
+- [`tokens.json`](tokens.json): the single source for every value. Colours in
+  light, dark and marketing themes, text styles, spacing, radii, sizes, layers
+  and breakpoints. The build compiles it to `/assets/tokens.css`.
+- [`foundations/`](foundations/): logo, colour, typography, shape/space/layout,
+  motion and layers, voice, and accessibility chapters.
+- [`components/`](components/): reference components in plain HTML and CSS.
+  `components.css` holds the `rp-` classes; each folder has a `README.md`
+  (guidelines), an `example.html` shown live on the site, and an optional
+  `example.js`. `index.json` lists them by group.
 - [Application-wide specification](application.md): screen coverage, light/dark
   tokens, navigation, components, permissions, UI states, and responsive rules.
 - [Application visual specimen](application-design-system.html): standalone HTML
@@ -19,7 +29,7 @@ Published at **[design.rapadura.net](https://design.rapadura.net/)**.
 - `assets/`: self-hosted Lexend fonts (`SIL OFL 1.1`, see `assets/fonts/OFL.txt`)
   and the Rapadura Network block mark favicons.
 - `site/` and `scripts/build.py`: zero-dependency static site generator for
-  `https://design.rapadura.net/`.
+  `https://design.rapadura.net/`. `site/style.css` is the site's own chrome.
 
 The root HTML specimens remain standalone review artifacts with embedded Lexend
 and its license so they can be opened directly from disk without a server. The
@@ -27,12 +37,23 @@ built site in `dist/` shares the self-hosted WOFF2 fonts across all pages.
 
 ## Scope and boundaries
 
-This repository owns Rapadura's visual design system specifications, design
-tokens documentation, and public reference site.
+This repository owns Rapadura's visual design system: tokens, foundations,
+reference HTML/CSS components, specifications, and the public reference site.
+
+## Changing the system
+
+- A value: edit `tokens.json`. Font sizes, line heights and weights are also
+  written out in `components/components.css`; change both together.
+- A component: edit its folder under `components/` and, for a new one, add it
+  to `components/index.json`. Use only `rp-` classes defined in
+  `components.css` and tokens defined in `tokens.json`; `make test` checks both.
+- Type weights follow one ladder: 500 for display type of 2.5rem and up, 600
+  for headings and actions, 500 for labels, 400 for reading, nothing above 600.
 
 - First-party browser UI components (`frontend/src/ui/`, including adapted
   Tailwind Plus Catalyst derivatives and `theme.css`) stay in the `rtio/rapadura`
-  application repository.
+  application repository. The components here are a reference in plain HTML and
+  CSS and contain no Catalyst source.
 - Independently hosted tenant apps and community sites keep their own designs.
 - The CLI/MCP protocol and backend architecture are outside the visual
   specification.
@@ -43,7 +64,7 @@ Requires Python 3 (standard library only; no Node or external packages).
 
 ```sh
 make build   # generates dist/ for https://design.rapadura.net/
-make test    # verifies build determinism, internal links, metadata and ConfigMap budget
+make test    # verifies build determinism, links, tokens, components, weights and ConfigMap budget
 make serve   # serves dist/ locally on http://127.0.0.1:8080/
 ```
 

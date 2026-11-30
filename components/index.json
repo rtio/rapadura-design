@@ -1,0 +1,146 @@
+{
+  "groups": [
+    "Actions",
+    "Typography",
+    "Status",
+    "Forms",
+    "Surfaces",
+    "Data",
+    "Navigation",
+    "Code",
+    "Landing",
+    "Screens"
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "height": 392
+    },
+    {
+      "name": "Link",
+      "group": "Actions",
+      "height": 260
+    },
+    {
+      "name": "Heading",
+      "group": "Typography",
+      "height": 440
+    },
+    {
+      "name": "Badge",
+      "group": "Status",
+      "height": 170
+    },
+    {
+      "name": "Notice",
+      "group": "Status",
+      "height": 376
+    },
+    {
+      "name": "PageState",
+      "group": "Status",
+      "height": 385
+    },
+    {
+      "name": "Field",
+      "group": "Forms",
+      "height": 297
+    },
+    {
+      "name": "SecretInput",
+      "group": "Forms",
+      "height": 445
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "height": 258
+    },
+    {
+      "name": "Card",
+      "group": "Surfaces",
+      "height": 257
+    },
+    {
+      "name": "Disclosure",
+      "group": "Surfaces",
+      "height": 293
+    },
+    {
+      "name": "Confirmation",
+      "group": "Surfaces",
+      "height": 349
+    },
+    {
+      "name": "ContextStrip",
+      "group": "Surfaces",
+      "height": 204
+    },
+    {
+      "name": "Facts",
+      "group": "Data",
+      "height": 195
+    },
+    {
+      "name": "Table",
+      "group": "Data",
+      "height": 565
+    },
+    {
+      "name": "ResourceSummary",
+      "group": "Data",
+      "height": 124
+    },
+    {
+      "name": "UsageChart",
+      "group": "Data",
+      "height": 179
+    },
+    {
+      "name": "StatusList",
+      "group": "Data",
+      "height": 230
+    },
+    {
+      "name": "RecordList",
+      "group": "Data",
+      "height": 485
+    },
+    {
+      "name": "Brand",
+      "group": "Navigation",
+      "height": 204
+    },
+    {
+      "name": "Navigation",
+      "group": "Navigation",
+      "height": 455
+    },
+    {
+      "name": "Breadcrumb",
+      "group": "Navigation",
+      "height": 69
+    },
+    {
+      "name": "CodeBlock",
+      "group": "Code",
+      "height": 451
+    },
+    {
+      "name": "SiteCard",
+      "group": "Landing",
+      "height": 287
+    },
+    {
+      "name": "WorkspaceScreen",
+      "group": "Screens",
+      "height": 1319
+    },
+    {
+      "name": "LandingScreen",
+      "group": "Screens",
+      "height": 1101
+    }
+  ]
+}

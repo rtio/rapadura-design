@@ -1,4 +1,4 @@
-Last updated: 2026-11-08 08:06
+Last updated: 2026-11-30 20:30
 
 # Landing visual foundations and recommendations
 
@@ -117,8 +117,10 @@ Passing these pairs alone does not establish page conformance.
 ### Typography
 
 Keep self-hosted Lexend with the current system sans-serif fallback. Use 400 for
-body, 500 for navigation, and 600 for headings/actions. No additional display
-font is needed; monospace belongs to code examples in documentation.
+body, 500 for navigation, 600 for headings up to 2rem and for actions, and 500
+for the display, section heading and other type of 2.5rem and up: the larger the
+type, the lighter it is set. No additional display font is needed; monospace
+belongs to code examples in documentation.
 
 | Role | Existing size | Line height / use |
 |---|---|---|

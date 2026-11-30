@@ -21,6 +21,14 @@ REQUIRED_FILES = {
     "sitemap.xml",
     "llms.txt",
     "assets/style.css",
+    "assets/tokens.css",
+    "assets/components.css",
+    "foundations/index.html",
+    "foundations/tokens/index.html",
+    "foundations/typography/index.html",
+    "components/index.html",
+    "components/actions/index.html",
+    "components/screens/index.html",
     "assets/fonts/lexend-latin.woff2",
     "assets/fonts/lexend-latin-ext.woff2",
     "assets/fonts/OFL.txt",
@@ -58,7 +66,7 @@ class DesignSiteBuildTest(unittest.TestCase):
 
     def test_internal_links_and_assets_resolve(self):
         html_files = [p for p in self.out.rglob("*.html") if p.is_file()]
-        self.assertEqual(len(html_files), 5)
+        self.assertEqual(len(html_files), 25)
 
         for page in html_files:
             content = page.read_text(encoding="utf-8")
@@ -97,7 +105,16 @@ class DesignSiteBuildTest(unittest.TestCase):
             self.assertIn("data:font/woff2;base64,", source)
 
     def test_pages_have_semantic_landmarks_and_spec_anchors(self):
-        for rel in ("index.html", "application/index.html", "landing/index.html"):
+        for rel in (
+            "index.html",
+            "application/index.html",
+            "landing/index.html",
+            "foundations/index.html",
+            "foundations/tokens/index.html",
+            "foundations/color/index.html",
+            "components/index.html",
+            "components/data/index.html",
+        ):
             text = (self.out / rel).read_text(encoding="utf-8")
             self.assertEqual(len(re.findall(r"<main\b", text)), 1, rel)
             self.assertEqual(len(re.findall(r"<h1\b", text)), 1, rel)
@@ -108,6 +125,48 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertIn("Palette primitives", app_page)
         self.assertIn("Shared component contracts", app_page)
         self.assertNotIn("../README.md", app_page)
+
+    def test_tokens_compile_for_every_theme(self):
+        tokens = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))
+        css = (self.out / "assets" / "tokens.css").read_text(encoding="utf-8")
+        for key, family in tokens.items():
+            if key == "type" or not isinstance(family, dict) or "tokens" not in family:
+                continue
+            for token in family["tokens"]:
+                self.assertIn(f"--{token['name']}:", css, token["name"])
+        for theme in tokens["color"]["themes"]:
+            self.assertIn(f'[data-rp-theme="{theme["id"]}"]', css)
+        self.assertIn("prefers-color-scheme: dark", css)
+        self.assertNotIn("{rp-", css)
+
+    def test_text_styles_follow_the_weight_ladder(self):
+        tokens = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))
+        for group in tokens["type"]["groups"]:
+            for style in group["styles"]:
+                self.assertLessEqual(style["fontWeight"], 600, style["name"])
+                size = float(style["fontSize"].removesuffix("rem"))
+                if size >= 2.5:
+                    self.assertEqual(style["fontWeight"], 500, style["name"])
+
+    def test_components_use_defined_tokens_and_have_examples(self):
+        defined = set(re.findall(r"--(rp-[a-z0-9-]+):", (self.out / "assets" / "tokens.css").read_text(encoding="utf-8")))
+        component_css = (self.out / "assets" / "components.css").read_text(encoding="utf-8")
+        defined |= set(re.findall(r"--(rp-[a-z0-9-]+):", component_css))
+        used = set(re.findall(r"var\(--(rp-[a-z0-9-]+)\)", component_css))
+        used |= set(re.findall(r"var\(--(rp-[a-z0-9-]+)\)", (self.out / "assets" / "style.css").read_text(encoding="utf-8")))
+        self.assertFalse(used - defined, sorted(used - defined))
+
+        groups, components = builder.load_components(ROOT)
+        self.assertEqual({c["group"] for c in components}, set(groups))
+        classes = set(re.findall(r"\.(rp-[a-z0-9_-]+)", component_css))
+        for component in components:
+            self.assertTrue(component["readme"].startswith(f"# {component['name']}\n"), component["name"])
+            page = (self.out / "components" / component["group"].lower() / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'id="{component["name"].lower()}"', page)
+            for attr in re.findall(r'class="([^"]+)"', component["example"]):
+                for name in attr.split():
+                    if name.startswith("rp-"):
+                        self.assertIn(name, classes, f"{component['name']} uses undefined class {name}")
 
     def test_artifact_fits_kubernetes_configmap_budget(self):
         binary_data = {}

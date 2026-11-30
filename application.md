@@ -1,4 +1,4 @@
-Last updated: 2026-11-09 14:32
+Last updated: 2026-11-30 20:30
 
 # Application-wide visual design system
 
@@ -123,11 +123,12 @@ that the accent is also a safe button foreground/background pair.
 | `surface-page` | `#fcfaf6` | `#171310` | `#2b1a10` |
 | `surface-raised` | `#f5efe6` | `#1d1814` | `#3b2416` |
 | `text-primary` | `#221a13` | `#efe7db` | `#f3e2c9` |
-| `text-secondary` | `#6f6357` | `#a69886` | cane at 72% |
+| `text-secondary` | `#6f6357` | `#a69886` | cane at 78% |
 | `border-subtle` | `#d8ccbb` | `#3d322a` | cane at 18% |
 | `border-control` | `#8c7b68` | `#857461` | `#c9b8a4` |
 | `surface-code` | `#f3ece2` | `#1b1613` | `#3b2416` |
-| `link` / `focus` | `#b5541c` | `#e8884a` | `#e8884a` |
+| `link` | `#b5541c` | `#e8884a` | `#f0a26f` |
+| `focus` | `#b5541c` | `#e8884a` | `#e8884a` |
 | `action-fill` | `#e8884a` | `#e8884a` | `#e8884a` |
 | `action-hover` | `#f0a26f` | `#f0a26f` | `#f0a26f` |
 | `action-text` | `#2b1a10` | `#2b1a10` | `#2b1a10` |
@@ -160,9 +161,12 @@ Never collapse them into one generic “success” badge.
 
 ### Type, spacing and density
 
-Keep self-hosted Lexend: body 400, navigation 500, headings/actions 600.
-Preserve the docs' existing 700-weight h1 where appropriate. Use the system
-monospace stack for code, commands, digests and fingerprints only.
+Keep self-hosted Lexend. Weight falls as size rises: display type of 2.5rem
+and up is 500, headings and actions 600, interface labels and navigation 500,
+body 400. Nothing is set above 600; the docs' former 700-weight h1 is retired.
+Use the system monospace stack for code, commands, digests and fingerprints
+only. Every text style is defined in `tokens.json` and shown on
+[the tokens page](https://design.rapadura.net/foundations/tokens/).
 
 | Role | Recommended workspace/reading size | Use |
 |---|---|---|
@@ -180,6 +184,23 @@ desktop table. Keep the 4px spacing base and landing's 14px card/12px action
 radii; use 8px inputs and disclosures. Use whitespace/dividers rather than
 placing every paragraph inside its own card.
 
+### Density for data-heavy pages
+
+Account and owner pages must fit their information without shrinking type
+globally or scrolling tables sideways by default. Apply these in order:
+
+1. **Width.** The workspace container is 86rem.
+2. **Compact data.** `data-density="compact"` on a data region sets tables,
+   record lists and facts at .85rem with tighter rows and 36px row actions.
+   Titles, notices, forms and a page's primary action keep their size.
+3. **Lean list, rich detail.** When a record has more fields than fit as five
+   or six columns, use a RecordList: scan columns in the row and the rest of
+   the record opened in place, with the link to its own page.
+
+36px is below the 44px preference and above the 24px WCAG AA floor. See the
+[components](https://design.rapadura.net/components/data/) and the composed
+[workspace screen](https://design.rapadura.net/components/screens/).
+
 ## Layout and information architecture
 
 ### Workspace shell
@@ -191,7 +212,8 @@ anchors: Overview (top), Sites, Machines and agents, Activity, Requests. Show
 global Approvals link on every person's menu.
 
 At wide sizes use a compact 12rem local navigation rail and a flexible main
-column inside a proposed 76rem outer container. This rail is a presentation
+column inside a proposed 86rem outer container (raised from 76rem so data
+tables keep their columns). This rail is a presentation
 recommendation using existing anchors, not new routes. On small screens, use
 wrapping links or a native disclosure above the content; preserve useful access
 without JavaScript. Prefer one page title and one primary action per section.
