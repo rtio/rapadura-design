@@ -401,6 +401,7 @@ def page_head(title: str, description: str, canonical_path: str) -> str:
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/header.css">
 <link rel="stylesheet" href="/assets/style.css">
 </head>"""
 
@@ -408,7 +409,8 @@ def page_head(title: str, description: str, canonical_path: str) -> str:
 def page_header(current: str, marketing: bool = False) -> str:
     def nav_link(href: str, label: str, key: str) -> str:
         cur = ' aria-current="page"' if current == key else ""
-        return f'<a href="{href}"{cur}>{html.escape(label)}</a>'
+        text = html.escape(label)
+        return f'<a href="{href}"{cur} data-label="{text}">{text}</a>'
 
     theme = ' data-rp-theme="marketing"' if marketing else ""
     return f"""<a class="skip-link" href="#main">Skip to content</a>
@@ -714,16 +716,14 @@ def transform_specimen(
         count=1,
     )
 
-    def bar_link(href: str, label: str, key: str) -> str:
-        cur = ' aria-current="page"' if nav_key == key else ""
-        return f'<a href="{href}"{cur}>{html.escape(label)}</a>'
-
     head_inject = (
         f'\n<link rel="canonical" href="{BASE_URL}{canonical_path}">'
         '\n<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">'
         '\n<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">'
         '\n<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">'
         '\n<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">'
+        '\n<link rel="stylesheet" href="/assets/tokens.css">'
+        '\n<link rel="stylesheet" href="/assets/header.css">'
         '\n<style>'
         ':root{--font-sans:Lexend,system-ui,-apple-system,sans-serif;'
         '--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;'
@@ -733,40 +733,13 @@ def transform_specimen(
         '--foreground:#efe7db;--muted-foreground:#a69886;--border:#3d322a;'
         '--ring:#e8884a;--primary:#e8884a}}'
         'html,body{background:inherit}'
-        'main{width:100%;max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}'
-        '.rp-specimen-bar{background:#22140c;color:#f3e2c9;border-bottom:1px solid rgba(243,226,201,.18);'
-        'font:500 .9rem/1.4 Lexend,system-ui,sans-serif}'
-        '.rp-specimen-bar-inner{max-width:72rem;margin:0 auto;padding:.65rem 1.25rem;'
-        'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1.25rem}'
-        '.rp-specimen-brand{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;'
-        'color:#f3e2c9;text-decoration:none;font-weight:600;font-size:.98rem}'
-        '.rp-specimen-brand svg{width:28px;height:28px;flex:none}'
-        '.rp-specimen-brand-sub{font-weight:400;color:rgba(243,226,201,.75);font-size:.88rem}'
-        '.rp-specimen-bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}'
-        '.rp-specimen-bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .75rem;'
-        'border-radius:.5rem;color:#f3e2c9;text-decoration:none;font-size:.88rem;font-weight:500}'
-        '.rp-specimen-bar nav a:hover{background:#3b2416}'
-        '.rp-specimen-bar nav a[aria-current="page"]{background:#3b2416;color:#f0a26f;font-weight:600}'
-        '.rp-specimen-bar :focus-visible{outline:3px solid #e8884a;outline-offset:2px}'
+        'main{width:100%;max-width:76rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}'
         '</style>'
     )
     updated = updated.replace("</head>", head_inject + "\n</head>", 1)
-    bar = (
-        '<div class="rp-specimen-bar" role="region" aria-label="Design system navigation">'
-        '<div class="rp-specimen-bar-inner">'
-        f'<a class="rp-specimen-brand" href="/">{BRAND_SVG}'
-        '<span>Rapadura Network <span class="rp-specimen-brand-sub">/ design</span></span></a>'
-        '<nav aria-label="Design system">'
-        f'{bar_link("/", "Overview", "home")}'
-        f'{bar_link("/foundations/", "Foundations", "foundations")}'
-        f'{bar_link("/components/", "Components", "components")}'
-        f'{bar_link("/application/", "Application", "application")}'
-        f'{bar_link("/landing/", "Landing", "landing")}'
-        f'{bar_link("/specimens/application.html", "App specimen", "app-specimen")}'
-        f'{bar_link("/specimens/landing.html", "Landing specimen", "landing-specimen")}'
-        '</nav></div></div>'
-    )
-    updated = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, updated, count=1)
+    # The same header as every other page, so nothing moves when navigating to a specimen.
+    updated = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + page_header(nav_key), updated, count=1)
+    updated = re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', updated, count=1)
     return updated
 
 
@@ -1045,6 +1018,7 @@ def build(root: Path, out: Path) -> None:
     (out / "specimens").mkdir()
     shutil.copytree(root / "assets", out / "assets")
     shutil.copy2(root / "site" / "style.css", out / "assets" / "style.css")
+    shutil.copy2(root / "site" / "header.css", out / "assets" / "header.css")
     shutil.copy2(root / "components" / "components.css", out / "assets" / "components.css")
 
     tokens = load_tokens(root)

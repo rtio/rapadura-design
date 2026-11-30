@@ -22,6 +22,7 @@ REQUIRED_FILES = {
     "llms.txt",
     "assets/style.css",
     "assets/tokens.css",
+    "assets/header.css",
     "assets/components.css",
     "foundations/index.html",
     "foundations/tokens/index.html",
@@ -95,8 +96,10 @@ class DesignSiteBuildTest(unittest.TestCase):
             built = (self.out / rel).read_text(encoding="utf-8")
             self.assertNotIn("data:font/woff2;base64,", built)
             self.assertIn("/assets/fonts/lexend-latin.woff2", built)
-            self.assertIn("rp-specimen-bar", built)
-            self.assertIn("max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
+            self.assertIn('<header class="site-header">', built)
+            self.assertIn('href="/assets/header.css"', built)
+            self.assertNotIn("rp-specimen-bar", built)
+            self.assertIn("max-width:76rem;margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
             self.assertIn('aria-current="page"', built)
             self.assertIn("prefers-color-scheme:dark", built)
 
@@ -125,6 +128,29 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertIn("Palette primitives", app_page)
         self.assertIn("Shared component contracts", app_page)
         self.assertNotIn("../README.md", app_page)
+
+    def test_every_page_shares_one_header(self):
+        """Specimens and generated pages must not drift apart: same markup, same stylesheet."""
+        header_css = (self.out / "assets" / "header.css").read_text(encoding="utf-8")
+        header_css = re.sub(r"/\*.*?\*/", "", header_css, flags=re.S)
+        for selector in re.findall(r"^([^{}/@\n][^{}]*)\{", header_css, flags=re.M):
+            for part in selector.split(","):
+                part = part.strip()
+                self.assertTrue(
+                    part.startswith((".site-header", ".skip-link", "html")),
+                    f"unscoped selector in header.css: {part!r}",
+                )
+        nav_shapes = set()
+        for page in self.out.rglob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            header = re.search(r'<header class="site-header"[^>]*>.*?</header>', text, flags=re.S)
+            self.assertIsNotNone(header, page.relative_to(self.out))
+            self.assertIn('href="/assets/tokens.css"', text)
+            self.assertIn('href="/assets/header.css"', text)
+            self.assertEqual(len(re.findall(r'aria-current="page"', header.group(0))), 1, page.relative_to(self.out))
+            shape = re.sub(r' aria-current="page"| data-rp-theme="marketing"', "", header.group(0))
+            nav_shapes.add(shape)
+        self.assertEqual(len(nav_shapes), 1, "header markup differs between pages")
 
     def test_tokens_compile_for_every_theme(self):
         tokens = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))

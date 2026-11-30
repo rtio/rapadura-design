@@ -1,5 +1,6 @@
-/* Site chrome for design.rapadura.net.
-   Tokens and @font-face rules come from /assets/tokens.css, generated from tokens.json. */
+/* Page styles for design.rapadura.net.
+   Tokens and @font-face rules come from /assets/tokens.css, generated from tokens.json.
+   The header and skip link live in header.css, which the specimen pages load too. */
 
 [data-rp-theme] {
   background: var(--rp-surface-page);
@@ -9,6 +10,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  scrollbar-gutter: stable;
   font-family: var(--rp-font-sans);
   background: var(--rp-surface-page);
   color: var(--rp-text-primary);
@@ -72,99 +74,11 @@ pre code {
   overflow-wrap: normal;
 }
 
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -4rem;
-  z-index: 100;
-  background: var(--rp-action-fill);
-  color: var(--rp-action-text);
-  font-weight: 600;
-  padding: 0.65rem 1rem;
-  border-radius: var(--rp-radius-action);
-  text-decoration: none;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
 .container {
   width: 100%;
   max-width: 76rem;
   margin: 0 auto;
   padding: 0 1.25rem;
-}
-
-.site-header {
-  border-bottom: 1px solid var(--rp-border-subtle);
-  background: var(--rp-surface-page);
-}
-
-.site-header[data-rp-theme="marketing"] {
-  border-bottom-color: rgb(243 226 201 / 16%);
-}
-
-.header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-top: 0.9rem;
-  padding-bottom: 0.9rem;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-height: 44px;
-  text-decoration: none;
-  color: var(--rp-text-primary);
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-
-.brand:hover {
-  color: var(--rp-text-primary);
-}
-
-.brand-sub {
-  font-weight: 400;
-  color: var(--rp-text-secondary);
-  font-size: 0.9rem;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--rp-radius-input);
-  text-decoration: none;
-  color: var(--rp-text-primary);
-  font-weight: 500;
-  font-size: 0.9375rem;
-}
-
-.site-nav a:hover {
-  background: var(--rp-surface-raised);
-  color: var(--rp-text-primary);
-}
-
-.site-nav a[aria-current="page"] {
-  background: var(--rp-selected-surface);
-  color: var(--rp-selected-text);
-  font-weight: 600;
 }
 
 .hero {
