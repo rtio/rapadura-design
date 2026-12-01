@@ -54,12 +54,12 @@ Use whitespace and dividers before putting every paragraph in its own card. Do n
 Data-heavy workspace pages fit more by three moves, in this order.
 
 1. **Width.** The workspace container is 86rem, not 76rem, so tables keep their columns beside the rail.
-2. **Compact data.** `data-density="compact"` on a data region sets tables, record lists and facts at 0.85rem with tighter rows and 36px row actions. Roughly 40% more rows fit.
+2. **Compact data.** `data-density="compact"` on a data region sets tables, record lists and facts at 0.875rem with tighter rows and 36px row actions. About 30% more single-line rows fit.
 3. **Lean list, rich detail.** When a record has more fields than fit as five or six columns, use a RecordList: scan columns in the row, everything else in the opened record.
 
-| | Default | Compact |
+| Property | Default | Compact |
 |---|---|---|
-| Cell text | `text-table-cell` 0.92rem / 1.5 | `text-table-cell-compact` 0.85rem / 1.4 |
+| Cell text | `text-table-cell` 0.92rem / 1.5 | `text-table-cell-compact` 0.875rem / 1.4 |
 | Header text | `text-table-head` 0.84rem | `text-table-head-compact` 0.8rem |
 | Cell padding | 0.7rem by 0.9rem | 0.45rem by 0.75rem |
 | Row action | 44px | 36px |
@@ -75,7 +75,7 @@ Data-heavy workspace pages fit more by three moves, in this order.
 |---|---|---|
 | Workspace | `rp-container-workspace` 86rem | `rp-rail` 12rem and a flexible main column |
 | Documentation | `rp-container-docs` 86rem | 15rem sidebar, 46rem measure, 14rem table of contents |
-| Design site article | 76rem | `rp-measure-article` 48rem and a 15rem table of contents |
+| Design site article | `rp-container-reading` 76rem | `rp-measure-article` 48rem and an `rp-sidebar` 15rem table of contents |
 | Focused task | `rp-container-task` 38 to 44rem | One column, no broad navigation |
 | Landing | `rp-container-landing` 72rem | Hero, site wall, cane band, footer |
 | Public status | Narrow, independent | Summary, service groups, history, incidents |

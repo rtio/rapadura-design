@@ -11,6 +11,8 @@ Navigation links to real destinations and marks the current one with a surface, 
 | `rp-rail` | The 12rem local navigation of the workspace. Becomes a wrapping row at 40rem and below. |
 | `rp-identity` | The signed-in account and role. |
 | `rp-shell` | The rail and main column grid. |
+| `rp-container` | Centres the page at `rp-container-workspace` with the `rp-gutter`. |
+| `rp-stack` | A vertical stack of blocks, 16px apart. |
 
 ## States
 

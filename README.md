@@ -40,6 +40,18 @@ built site in `dist/` shares the self-hosted WOFF2 fonts across all pages.
 This repository owns Rapadura's visual design system: tokens, foundations,
 reference HTML/CSS components, specifications, and the public reference site.
 
+## Which source wins
+
+When two files disagree, the higher one is right and the lower one is a bug:
+
+1. `tokens.json` for every value.
+2. `components/` for markup, classes and behaviour, and `foundations/` for rules.
+3. `application.md` and `landing.md` for screens and contracts not yet built as
+   components.
+4. The two HTML specimens. They are review artifacts that predate the
+   components; they follow the same floors (weights, focus, minimum sizes) but
+   their class names and details are not a reference.
+
 ## Changing the system
 
 - A value: edit `tokens.json`. Font sizes, line heights and weights are also

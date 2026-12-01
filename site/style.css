@@ -49,10 +49,10 @@ code, pre {
 }
 
 code {
-  font-size: 0.9em;
+  font-size: max(0.9em, 0.8rem);
   background: var(--rp-surface-code);
   padding: 0.12em 0.36em;
-  border-radius: 0.35rem;
+  border-radius: var(--rp-radius-chip);
   overflow-wrap: anywhere;
 }
 
@@ -76,14 +76,14 @@ pre code {
 
 .container {
   width: 100%;
-  max-width: 76rem;
+  max-width: var(--rp-container-reading);
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
 .hero {
   padding: 3.25rem 0 3.5rem;
-  border-bottom: 1px solid rgb(243 226 201 / 14%);
+  border-bottom: 1px solid var(--rp-border-subtle);
 }
 
 .hero-eyebrow {
@@ -165,8 +165,8 @@ pre code {
 
 .section-head h2 {
   margin: 0 0 0.4rem;
-  font-size: 1.45rem;
-  line-height: 1.25;
+  font-size: 1.4rem;
+  line-height: 1.3;
   letter-spacing: -0.015em;
 }
 
@@ -336,14 +336,14 @@ pre code {
 }
 
 .type-label {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--rp-text-secondary);
 }
 
 .type-label code {
   display: inline-block;
   margin-top: 0.2rem;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
 }
 
 .table-wrap {
@@ -384,7 +384,7 @@ th {
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 0.2rem;
-  border: 1px solid rgb(128 128 128 / 35%);
+  border: 1px solid var(--rp-border-control);
   vertical-align: -0.12rem;
   margin-right: 0.35rem;
 }
@@ -456,14 +456,14 @@ iframe.example {
 .component-list span {
   display: block;
   color: var(--rp-text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.45;
 }
 
 /* Specification reading shell */
 .doc-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
+  grid-template-columns: minmax(0, 1fr) var(--rp-sidebar);
   gap: 2.5rem;
   padding-top: 2rem;
   padding-bottom: 3.5rem;
@@ -472,7 +472,7 @@ iframe.example {
 
 .doc-article {
   min-width: 0;
-  max-width: 48rem;
+  max-width: var(--rp-measure-article);
 }
 
 .doc-shell-wide .doc-article { max-width: none; }
@@ -482,10 +482,16 @@ iframe.example {
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0 0.4rem;
   font-size: 0.875rem;
   color: var(--rp-text-secondary);
   margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  display: inline-block;
+  padding: 0.3rem 0;
 }
 
 .doc-article h1 {
@@ -497,7 +503,7 @@ iframe.example {
 
 .doc-article h2 {
   margin: 2.25rem 0 0.75rem;
-  font-size: 1.38rem;
+  font-size: 1.4rem;
   line-height: 1.28;
   padding-top: 0.5rem;
   border-top: 1px solid var(--rp-border-subtle);
@@ -589,14 +595,15 @@ iframe.example {
 
 .doc-toc li.toc-h3 {
   padding-left: 0.75rem;
-  font-size: 0.8rem;
 }
 
 .doc-toc a {
   text-decoration: none;
   color: var(--rp-text-secondary);
   display: inline-block;
-  padding: 0.15rem 0;
+  padding: 0.2rem 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 .doc-toc a:hover {
@@ -636,8 +643,10 @@ iframe.example {
   align-items: center;
 }
 
+.site-footer a { color: var(--rp-link-strong); }
+
 .footer-links a:hover {
-  color: var(--rp-link);
+  color: var(--rp-link-strong);
   text-decoration: underline;
 }
 

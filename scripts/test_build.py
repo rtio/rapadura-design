@@ -99,7 +99,7 @@ class DesignSiteBuildTest(unittest.TestCase):
             self.assertIn('<header class="site-header">', built)
             self.assertIn('href="/assets/header.css"', built)
             self.assertNotIn("rp-specimen-bar", built)
-            self.assertIn("max-width:76rem;margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
+            self.assertIn("max-width:var(--rp-container-reading);margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
             self.assertIn('aria-current="page"', built)
             self.assertIn("prefers-color-scheme:dark", built)
 
@@ -193,6 +193,114 @@ class DesignSiteBuildTest(unittest.TestCase):
                 for name in attr.split():
                     if name.startswith("rp-"):
                         self.assertIn(name, classes, f"{component['name']} uses undefined class {name}")
+
+    # --- The system must obey its own rules. A wrong design system leads to wrong development.
+
+    def _stylesheets(self):
+        sheets = {
+            "components.css": (ROOT / "components" / "components.css").read_text(encoding="utf-8"),
+            "style.css": (ROOT / "site" / "style.css").read_text(encoding="utf-8"),
+            "header.css": (ROOT / "site" / "header.css").read_text(encoding="utf-8"),
+        }
+        for name in ("application-design-system.html", "landing-design-system.html"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            css = text[text.index("<style") : text.index("</style>")]
+            sheets[name] = re.sub(r"base64,[A-Za-z0-9+/=]+", "", css)
+        return {name: re.sub(r"/\*.*?\*/", "", css, flags=re.S) for name, css in sheets.items()}
+
+    def test_no_stylesheet_breaks_the_type_floors(self):
+        for name, css in self._stylesheets().items():
+            for weight in re.findall(r"font-weight:\s*(\d+|bold|bolder)", css) + re.findall(r"font:\s*(\d{3})\b", css):
+                self.assertTrue(weight.isdigit() and int(weight) <= 600, f"{name}: font-weight {weight} is above 600")
+            for size in re.findall(r"font-size:\s*(\.?[0-9.]+)rem", css):
+                self.assertGreaterEqual(float("0" + size if size.startswith(".") else size), 0.8, f"{name}: font-size {size}rem is below 0.8rem")
+            self.assertNotRegex(css, r"text-transform:\s*uppercase", f"{name}: no all caps")
+            self.assertNotRegex(css, r"transition:\s*all", f"{name}: name the properties that change")
+
+    def test_focus_is_three_pixels_and_never_removed(self):
+        for name, css in self._stylesheets().items():
+            self.assertNotRegex(css, r"outline:\s*(none|0)\b", f"{name}: outline removed")
+            for width in re.findall(r"outline:\s*(\d+)px", css):
+                self.assertEqual(width, "3", f"{name}: focus outline is {width}px, the system says 3px")
+
+    def test_system_stylesheets_use_tokens_not_literals(self):
+        for name in ("components.css", "style.css", "header.css"):
+            css = self._stylesheets()[name]
+            self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)", css), [], f"{name}: literal colour")
+            for shadow in re.findall(r"box-shadow:\s*([^;}]+)", css):
+                self.assertRegex(shadow.strip(), r"^(none|var\(--rp-ring-[a-z-]+\))$", f"{name}: there are no drop shadows")
+
+    def test_text_colours_hold_contrast_on_the_grounds_their_notes_name(self):
+        tokens = builder.load_tokens(ROOT)
+        colours = {token["name"]: token for token in tokens["color"]["tokens"]}
+        checked = 0
+        for token in colours.values():
+            name = token["name"]
+            if not re.search(r"text|link|ink|focus|border-control", name):
+                continue
+            floor = 3.0 if re.search(r"focus|border-control", name) else 4.5
+            for sentence in re.split(r"(?<=[.;:])\s+", token["usage"]):
+                if " on " not in sentence or re.search(r"\b(never|only;|use rp-link-strong)\b", sentence, flags=re.I):
+                    continue
+                for ground in re.findall(r"rp-[a-z0-9-]+", sentence.split(" on ", 1)[1]):
+                    if ground not in colours or ground == name:
+                        continue
+                    for theme in builder.theme_ids(tokens):
+                        background = builder.resolve_color(tokens, ground, theme)
+                        if len(background) != 7:
+                            continue
+                        ratio = builder.contrast_ratio(builder.resolve_color(tokens, name, theme), background)
+                        checked += 1
+                        self.assertGreaterEqual(round(ratio, 2), floor, f"{theme}: {name} on {ground} is {ratio:.2f}:1")
+        self.assertGreater(checked, 60)
+
+    def test_docs_only_name_tokens_styles_and_classes_that_exist(self):
+        tokens = builder.load_tokens(ROOT)
+        names = {t["name"] for f in tokens.values() if isinstance(f, dict) and "tokens" in f for t in f["tokens"]}
+        styles = set(builder.text_styles(tokens))
+        component_css = (ROOT / "components" / "components.css").read_text(encoding="utf-8")
+        classes = set(re.findall(r"\.(rp-[a-z0-9_-]+)", component_css)) | set(re.findall(r"--(rp-[a-z0-9-]+)[:,)]", component_css))
+        docs = sorted((ROOT / "foundations").glob("*.md")) + sorted((ROOT / "components").glob("*/README.md"))
+        for doc in docs:
+            text = doc.read_text(encoding="utf-8")
+            for name in set(re.findall(r"`(?:--)?(rp-[a-z0-9_-]+)`", text)):
+                known = name in names or name in classes or any(c.startswith(name) for c in classes if name.endswith("-"))
+                self.assertTrue(known or name in ("rp-font-sans", "rp-font-mono"), f"{doc.relative_to(ROOT)} names `{name}`, which does not exist")
+            for name in set(re.findall(r"`(text-[a-z-]+)`", text)) - {"text-wrap"}:
+                self.assertIn(name, styles, f"{doc.relative_to(ROOT)} names text style `{name}`")
+
+    def test_typography_chapter_matches_the_tokens(self):
+        styles = builder.text_styles(builder.load_tokens(ROOT))
+        text = (ROOT / "foundations" / "typography.md").read_text(encoding="utf-8")
+        scale = text.split("## Scale")[1].split("## Setting")[0]
+        listed = set()
+        for names, size, heights, tracking in re.findall(r"^\| (`text-[^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", scale, flags=re.M):
+            names = re.findall(r"`(text-[a-z-]+)`", names)
+            heights = [h.strip() for h in heights.split(",")]
+            fluid = re.search(r"clamp\([^,]+, [^,]+, ([0-9.]+rem)\)", size)
+            for index, name in enumerate(names):
+                style = styles[name]
+                listed.add(name)
+                self.assertEqual(fluid.group(1) if fluid else size.strip(), style["fontSize"], name)
+                self.assertEqual(float(heights[min(index, len(heights) - 1)]), float(style["lineHeight"]), name)
+                self.assertEqual(tracking.strip(), style.get("letterSpacing", "0"), name)
+        self.assertEqual(listed, set(styles), "the scale table and tokens.json list different text styles")
+        weights = text.split("## Weight")[1].split("## Scale")[0]
+        seen = set()
+        for weight, names in re.findall(r"^\| (\d{3}) \|[^|]+\| ([^|]+) \|$", weights, flags=re.M):
+            for name in re.findall(r"`(text-[a-z-]+)`", names):
+                seen.add(name)
+                self.assertEqual(styles[name]["fontWeight"], int(weight), name)
+        self.assertEqual(seen, set(styles), "the weight table and tokens.json list different text styles")
+
+    def test_component_type_values_come_from_the_text_styles(self):
+        """Font sizes written in components.css must exist in tokens.json (plus the brand lockup sizes)."""
+        tokens = builder.load_tokens(ROOT)
+        scale = {style["fontSize"] for style in builder.text_styles(tokens).values()}
+        lockup = {"1.05rem", "0.9rem", "1.25rem"}  # wordmark, its suffix, the disclosure glyph
+        css = re.sub(r"clamp\([^)]*\)", "", (ROOT / "components" / "components.css").read_text(encoding="utf-8"))
+        for size in set(re.findall(r"font-size:\s*([0-9.]+rem)", css)):
+            self.assertIn(size, scale | lockup, f"components.css uses {size}, which is not a text style size")
 
     def test_artifact_fits_kubernetes_configmap_budget(self):
         binary_data = {}

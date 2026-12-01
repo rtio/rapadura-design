@@ -7,7 +7,7 @@ It is the `/me` account view from the application specimen, built only from the 
 ## How it fits the information
 
 1. **Wider container.** `rp-container-workspace` is 86rem, so tables keep their columns beside the 12rem rail.
-2. **Compact data.** The inventory, tokens and activity sit in one `data-density="compact"` region: 0.85rem cells, tighter rows, 36px row actions. The title, notice and summary above it keep their normal size.
+2. **Compact data.** The inventory, tokens and activity sit in one `data-density="compact"` region: 0.875rem cells, tighter rows, 36px row actions. The title, notice and summary above it keep their normal size.
 3. **Lean list, rich detail.** Sites are a RecordList: five scan columns per row; retained versions, actor, channel, domain, open request and health open in place, with the link to the site's own page.
 
 ## Order

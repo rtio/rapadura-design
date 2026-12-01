@@ -187,6 +187,21 @@ def render_tokens_css(tokens: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def contrast_ratio(foreground: str, background: str) -> float:
+    """WCAG 2 contrast of two hex colours. An 8-digit foreground is composited over the background."""
+
+    def channels(value: str) -> list[float]:
+        value = value.lstrip("#")
+        return [int(value[i : i + 2], 16) for i in (0, 2, 4)]
+
+    fg, bg = channels(foreground), channels(background)
+    if len(foreground.lstrip("#")) == 8:
+        alpha = int(foreground.lstrip("#")[6:8], 16) / 255
+        fg = [fg[i] * alpha + bg[i] * (1 - alpha) for i in range(3)]
+    lum = [relative_luminance("#" + "".join(f"{round(c):02x}" for c in colour)) for colour in (fg, bg)]
+    return (max(lum) + 0.05) / (min(lum) + 0.05)
+
+
 def relative_luminance(hex_color: str) -> float:
     value = hex_color.lstrip("#")[:6]
     channels = []
@@ -619,7 +634,7 @@ def render_home(tokens: dict) -> str:
         <p>Workspace surfaces follow the visitor's OS light/dark preference. Marketing surfaces apply <code>data-rp-theme="marketing"</code>.</p>
       </div>
       {roles}
-      <div class="notice-grid" aria-label="Semantic feedback samples">
+      <div class="notice-grid" role="group" aria-label="Semantic feedback samples">
         <div class="notice success"><strong>✓ Success · applied &amp; verified</strong><p>Use only when an authoritative receipt confirms the change is live.</p></div>
         <div class="notice warning"><strong>◷ Attention · waiting</strong><p>Pending approvals, held builds and queued work keep distinct labels.</p></div>
         <div class="notice error"><strong>! Error · refused or expired</strong><p>State what failed, whether anything changed, and the supported next step.</p></div>
@@ -733,7 +748,7 @@ def transform_specimen(
         '--foreground:#efe7db;--muted-foreground:#a69886;--border:#3d322a;'
         '--ring:#e8884a;--primary:#e8884a}}'
         'html,body{background:inherit}'
-        'main{width:100%;max-width:76rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}'
+        'main{width:100%;max-width:var(--rp-container-reading);margin:0 auto;padding:2rem 1.25rem 3.5rem}'
         '</style>'
     )
     updated = updated.replace("</head>", head_inject + "\n</head>", 1)

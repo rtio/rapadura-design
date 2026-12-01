@@ -191,7 +191,7 @@ globally or scrolling tables sideways by default. Apply these in order:
 
 1. **Width.** The workspace container is 86rem.
 2. **Compact data.** `data-density="compact"` on a data region sets tables,
-   record lists and facts at .85rem with tighter rows and 36px row actions.
+   record lists and facts at .875rem with tighter rows and 36px row actions.
    Titles, notices, forms and a page's primary action keep their size.
 3. **Lean list, rich detail.** When a record has more fields than fit as five
    or six columns, use a RecordList: scan columns in the row and the rest of

@@ -124,7 +124,7 @@ section+section{margin-top:28px}
 .action:active{background:var(--rp-caramel-500)}
 .action.quiet{color:var(--rp-cane-100);background:transparent;box-shadow:inset 0 0 0 1px rgb(243 226 201 / 45%)}
 .action.quiet:hover{box-shadow:inset 0 0 0 1px var(--rp-cane-100)}
-:focus-visible{outline:2px solid var(--ring,#b5541c);outline-offset:4px}
+:focus-visible{outline:3px solid var(--ring,#b5541c);outline-offset:3px}
 .brand-sample :focus-visible{outline-color:var(--rp-cane-100)}
 .invitation{font-size:.8rem;color:var(--rp-sand-300);margin-top:12px}
 .directory{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:28px;list-style:none;padding:0;margin-bottom:0}
@@ -133,19 +133,19 @@ section+section{margin-top:28px}
 .site-card a:hover strong{text-decoration:underline;text-underline-offset:3px}
 .site-card strong{font-size:1rem;line-height:1.25;font-weight:600}
 .site-card span{font-size:.85rem}
-.site-card small{font-size:.75rem;margin-top:auto;padding-top:12px;overflow-wrap:anywhere}
+.site-card small{font-size:.8rem;margin-top:auto;padding-top:12px;overflow-wrap:anywhere}
 .site-card.cane{background:var(--rp-cane-100);color:var(--rp-ink-950)}
 .site-card.cane span,.site-card.cane small{color:var(--rp-ink-700)}
 .site-card.cane :focus-visible{outline-color:var(--rp-molasses-950)}
 .site-card.dark{background:var(--rp-molasses-900);color:var(--rp-cane-100);box-shadow:inset 0 0 0 1px rgb(243 226 201 / 18%)}
 .site-card.dark span,.site-card.dark small{color:var(--rp-sand-300)}
-.edition{font-size:.72rem!important}
+.edition{font-size:.8rem!important}
 .caption{font-size:.8rem;color:var(--muted-foreground,#635b53);margin-top:10px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .section-head p{font-size:.85rem;color:var(--muted-foreground,#635b53)}
 .palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .swatch{padding:16px;border-radius:var(--radius,12px);min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:.85rem;font-weight:600}
-.swatch code{font-family:var(--font-mono,monospace);font-size:.78rem;font-weight:400}
+.swatch code{font-family:var(--font-mono,monospace);font-size:.8rem;font-weight:400}
 .molasses{background:var(--rp-molasses-950);color:var(--rp-cane-100)}
 .caramel{background:var(--rp-caramel-500);color:var(--rp-molasses-950)}
 .cane-swatch{background:var(--rp-cane-100);color:var(--rp-ink-950)}
@@ -159,9 +159,9 @@ section+section{margin-top:28px}
 .rule{border-top:1px solid var(--border,#d8ccbb);padding-top:20px;margin-top:24px}
 .states{display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-top:16px}
 .state{text-align:left}
-.state p{font-size:.78rem;color:var(--muted-foreground,#635b53);margin-top:9px}
+.state p{font-size:.8rem;color:var(--muted-foreground,#635b53);margin-top:9px}
 .sample-hover{background:var(--rp-caramel-400)}
-.sample-focus{outline:2px solid var(--foreground,#221a13);outline-offset:3px}
+.sample-focus{outline:3px solid var(--foreground,#221a13);outline-offset:3px}
 .state .action{pointer-events:none}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 .rule-item{font-size:.88rem}
@@ -177,17 +177,19 @@ section+section{margin-top:28px}
 .phone{grid-template-columns:1fr}
 .layout p{font-size:.8rem;margin-top:8px}
 details{border-top:1px solid var(--border,#d8ccbb);padding-top:16px;margin-top:24px}
-summary{cursor:pointer;font-weight:600;font-size:.95rem;min-height:32px}
+summary{cursor:pointer;font-weight:600;font-size:.95rem;min-height:44px}
 ol{margin:14px 0 0;padding-left:22px;font-size:.9rem}
 li+li{margin-top:10px}
 .directory li+li{margin-top:0}
 .footnote{color:var(--muted-foreground,#635b53);font-size:.8rem;margin-top:20px;max-width:70ch}
-@media(max-width:480px){.brand-sample{padding:16px}.directory,.type-list,.rules{grid-template-columns:1fr}.palette{gap:6px}.swatch{padding:12px;font-size:.78rem}.swatch code{font-size:.68rem}.layout{gap:12px}.actions{display:grid}.action{width:100%}.states .action{width:auto}.section-head{display:block}.section-head p{margin-top:6px}}
+@media(max-width:480px){.brand-sample{padding:16px}.directory,.type-list,.rules{grid-template-columns:1fr}.palette{gap:6px}.swatch{padding:12px;font-size:.8rem}.swatch code{font-size:.8rem}.layout{gap:12px}.actions{display:grid}.action{width:100%}.states .action{width:auto}.section-head{display:block}.section-head p{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3,h4,strong,b{font-weight:600}.specimen-title{margin:0 0 .75rem;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
 </style>
 </head>
 <body>
 <main>
+<h1 class="specimen-title">Landing visual specimen</h1>
   <p class="note">A design system drawn from the existing Rapadura landing. Keep the raw-sugar palette and Lexend; make publishing prerequisites and past editions clearer.</p>
   <section aria-label="Proposed landing components">
     <div class="brand-sample" lang="pt-BR">

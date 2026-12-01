@@ -5,7 +5,7 @@ A confirmation names the exact target and impact, with an explicit cancel beside
 ## Two presentations
 
 - **Inline** (default): a Disclosure whose body holds the consequence and an `rp-actions` row. Cancel closes it and returns focus to the summary.
-- **Modal**: a native `<dialog class="rp-dialog">` opened with `showModal()`, over `rp-overlay`. `rp-dialog__title`, `rp-dialog__body`, then the `rp-actions` row aligned to the end.
+- **Modal**: a native `<dialog class="rp-dialog">` opened with `showModal()`, over `rp-overlay`. `rp-dialog__title`, `rp-dialog__body`, then a `<form method="dialog" class="rp-actions">` aligned to the end, so either button closes it and returns its value.
 
 ## You provide
 

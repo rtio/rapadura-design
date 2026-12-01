@@ -46,7 +46,7 @@ Three steps, told apart by tint: `rp-surface-shell` (footer, one step down), `rp
 
 ## Links and focus
 
-`rp-link` on the page, `rp-link-strong` on hover and on raised surfaces. `rp-focus` draws the outline on page, raised and shell; `rp-focus-inverse` draws it on cane and caramel, where `rp-focus` would vanish. On a raised dark site card the outline is `rp-cane-100`.
+`rp-link` on the page only; `rp-link-strong` on hover and on raised, shell and code surfaces. `rp-focus` draws the outline on page, raised and shell; `rp-focus-inverse` draws it on cane and caramel, where `rp-focus` would vanish. On a raised dark site card the outline is `rp-cane-100`.
 
 ## Feedback
 
@@ -73,6 +73,7 @@ Three steps, told apart by tint: `rp-surface-shell` (footer, one step down), `rp
 | `rp-molasses-800` on `rp-caramel-500` | 4.74:1 |
 | `rp-ink-600` on `rp-cane-100` | 4.59:1 |
 | `rp-link` (light) on `rp-surface-raised` | 4.32:1, use `rp-link-strong` |
+| `rp-link` (light) on `rp-surface-shell` | 4.07:1, use `rp-link-strong` |
 | `rp-link` (light) on `rp-cane-100` | 3.89:1, not for text |
 | White on `rp-caramel-500` | 2.61:1, never |
 

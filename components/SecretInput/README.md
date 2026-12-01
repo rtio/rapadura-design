@@ -4,7 +4,7 @@ A secret input is write-only: an empty password field that never shows, copies o
 
 ## Anatomy
 
-A ContextStrip naming the exact app, a name Field, a value field (`type="password"`, `autocomplete="off"`), the submit button that repeats the target, the outcome Notice, and Facts with key, fingerprint, setter and time.
+A ContextStrip naming the exact app, a name Field, a value field (`type="password"`, `autocomplete="new-password"`, so the browser never fills a saved login password into it), the submit button that repeats the target, the outcome Notice, and Facts with key, fingerprint, setter and time.
 
 ## States
 
