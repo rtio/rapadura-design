@@ -1,0 +1,131 @@
+/* The site header and skip link, shared by every page of design.rapadura.net,
+   including the standalone specimens. Every rule is scoped so it cannot touch,
+   or be changed by, a specimen's own styles. Needs /assets/tokens.css. */
+
+html { scrollbar-gutter: stable; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--rp-action-fill);
+  color: var(--rp-action-text);
+  font: 600 0.95rem/1.35 var(--rp-font-sans);
+  padding: 0.65rem 1rem;
+  border-radius: var(--rp-radius-action);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--rp-border-subtle);
+  background: var(--rp-surface-page);
+  color: var(--rp-text-primary);
+  font-family: var(--rp-font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.site-header *, .site-header *::before, .site-header *::after { box-sizing: border-box; }
+
+.site-header[data-rp-theme="marketing"] {
+  border-bottom-color: rgb(243 226 201 / 16%);
+}
+
+.site-header .container {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header .header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--rp-text-primary);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.site-header .brand:hover {
+  color: var(--rp-text-primary);
+}
+
+.site-header .brand svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.site-header .brand-sub {
+  font-weight: 400;
+  color: var(--rp-text-secondary);
+  font-size: 0.9rem;
+}
+
+.site-header .site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-header .site-nav a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--rp-radius-input);
+  text-decoration: none;
+  color: var(--rp-text-primary);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+/* Reserve the width of the current (600) label so links never move between pages. */
+.site-header .site-nav a::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+  user-select: none;
+  pointer-events: none;
+}
+
+.site-header .site-nav a:hover {
+  background: var(--rp-surface-raised);
+  color: var(--rp-text-primary);
+}
+
+.site-header .site-nav a[aria-current="page"] {
+  background: var(--rp-selected-surface);
+  color: var(--rp-selected-text);
+  font-weight: 600;
+}
+
+.site-header a:focus-visible, .skip-link:focus-visible {
+  outline: 3px solid var(--rp-focus);
+  outline-offset: 3px;
+}
