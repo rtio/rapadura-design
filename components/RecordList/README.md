@@ -11,7 +11,7 @@ Use it instead of a Table when a record has more fields than fit as columns: a s
 | Class | Use |
 |---|---|
 | `rp-records` | The bordered list. Set its columns with the `--rp-record-columns` custom property. |
-| `rp-records__head` | The column labels, `aria-hidden="true"`: each cell repeats its label for assistive technology and phones through `data-label`. |
+| `rp-records__head` | The column labels, `aria-hidden="true"`. Each cell after the first carries the same label in `data-label`, which the stylesheet exposes to assistive technology at every width and shows visibly on phones. |
 | `rp-record` | A native `details` element; its `summary` is the row. |
 | `rp-record__name` | The first cell: the stable identifier, weight 500, with a `small` second line. |
 | `rp-record__num` | Right-aligned figures with tabular numerals. |

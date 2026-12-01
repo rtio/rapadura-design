@@ -6,7 +6,7 @@ These are the floors every screen and component meets. They are acceptance crite
 
 - Normal text 4.5:1; text of 24px and up, borders of controls, focus outlines and meaningful marks 3:1, in every theme and state.
 - Every text token's note in `tokens.json` names the grounds it is checked on, and each such pair holds its floor in all three themes.
-- Known limits: light `rp-link` is for `rp-surface-page` only; nothing but `rp-action-text` goes on caramel.
+- Known limits: light `rp-link` is for `rp-surface-page` only (use `rp-link-strong` on raised, shell and code surfaces); nothing but `rp-action-text` and `rp-molasses-800` goes on caramel.
 - Recheck anything placed over a gradient or an image.
 
 ## Colour is never alone

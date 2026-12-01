@@ -41,14 +41,13 @@ Lexend is wide and open; at large sizes a heavy weight shouts. So weight falls a
 | `text-action` | 0.95rem | 1.35 | 0 |
 | `text-body-sm`, `text-nav` | 0.9375rem | 1.55, 1.4 | 0 |
 | `text-table-cell` | 0.92rem | 1.5 | 0 |
-| `text-table-cell-compact` | 0.85rem | 1.4 | 0 |
-| `text-label`, `text-code` | 0.875rem | 1.4, 1.55 | 0 |
+| `text-label`, `text-table-cell-compact`, `text-code` | 0.875rem | 1.4, 1.4, 1.55 | 0 |
 | `text-metadata` | 0.85rem | 1.5 | 0 |
 | `text-table-head` | 0.84rem | 1.4 | 0 |
 | `text-badge`, `text-caption`, `text-table-head-compact` | 0.8rem | 1.3, 1.4, 1.3 | 0 |
 
 - Sizes come from this scale only. Tracking tightens with size and is zero from 1.3rem down.
-- 0.8rem is the floor. Interactive labels never go below 0.875rem.
+- 0.8rem is the floor. Interactive labels, including breadcrumb links and record rows, never go below 0.875rem.
 - Tokens store the three fluid styles at their upper bound.
 
 ## Setting type

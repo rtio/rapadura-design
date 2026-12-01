@@ -8,7 +8,7 @@ A table lists an inventory with a caption, column headers and a stable identifie
 
 ## Density
 
-Put `data-density="compact"` on the wrapper, or on any region around several tables, for long inventories and logs: 0.85rem cells, tighter rows, 36px row actions. Roughly 40% more rows fit. Compact applies to data only; forms, notices and page actions keep their size. When a table needs more than five or six columns, use a RecordList instead of adding columns.
+Put `data-density="compact"` on the wrapper, or on any region around several tables, for long inventories and logs: 0.875rem cells, tighter rows, 36px row actions that never wrap. About 30% more single-line rows fit. Compact applies to data only; forms, notices and page actions keep their size. When a table needs more than five or six columns, use a RecordList instead of adding columns.
 
 ## States
 

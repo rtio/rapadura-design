@@ -34,12 +34,12 @@ html { scrollbar-gutter: stable; }
 .site-header *, .site-header *::before, .site-header *::after { box-sizing: border-box; }
 
 .site-header[data-rp-theme="marketing"] {
-  border-bottom-color: rgb(243 226 201 / 16%);
+  border-bottom-color: var(--rp-border-subtle);
 }
 
 .site-header .container {
   width: 100%;
-  max-width: 76rem;
+  max-width: var(--rp-container-reading);
   margin: 0 auto;
   padding: 0 1.25rem;
 }

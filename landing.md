@@ -79,7 +79,7 @@ landing mapping:
   --rp-surface-raised: var(--rp-molasses-900);
   --rp-surface-inverse: var(--rp-cane-100);
   --rp-text-primary: var(--rp-cane-100);
-  --rp-text-secondary: rgb(243 226 201 / 72%);
+  --rp-text-secondary: rgb(243 226 201 / 78%);
   --rp-text-inverse: var(--rp-ink-950);
   --rp-text-inverse-secondary: var(--rp-ink-700);
   --rp-action-fill: var(--rp-caramel-500);
@@ -102,7 +102,7 @@ caramel. No new build step or token package is necessary for this design.
 | Source color pairing | Calculated contrast | Rule |
 |---|---:|---|
 | Cane on molasses | 13.14:1 | Default dark-surface text |
-| 72% cane on flat molasses | 7.39:1 | Supporting landing text; recheck over gradients |
+| 78% cane on flat molasses | 8.46:1 | Supporting landing text; recheck over gradients |
 | Molasses on caramel | 6.40:1 | Primary button text |
 | Ink-600 on cane | 4.59:1 | Existing small card text; do not lower opacity |
 | Sand on molasses-900 | 7.50:1 | Supporting dark-card text |

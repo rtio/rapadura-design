@@ -12,7 +12,8 @@ Headings set the weight ladder: the larger the type, the lighter it is set.
 | `rp-heading--page` | `text-page-title` | 600 | The one h1 of a workspace or reading page. |
 | `rp-heading--section` | `text-section-title` | 600 | Major sections. |
 | `rp-heading--sub` | `text-subheading` | 600 | Cards, review details, grouped controls. |
-| `rp-lead`, `rp-eyebrow`, `rp-prose`, `rp-hint` | | 400, 500, 400, 400 | Supporting text. |
+| `rp-lead`, `rp-eyebrow`, `rp-prose`, `rp-hint` | `text-lead`, `text-label`, `text-body`, `text-caption` | 400, 500, 400, 400 | Supporting text. The eyebrow takes `rp-link`, so it holds its contrast in every theme. |
+| `rp-muted` | | | Sets any text in `rp-text-secondary`. |
 
 Always combine with `rp-heading`, which removes the margin and balances the lines.
 
