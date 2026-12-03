@@ -11,12 +11,54 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Build static site
         run: make build
+      - name: Build the image
+        run: |
+          python3 scripts/image.py --source dist --context "$RUNNER_TEMP/context"
+          docker build --tag rapadura-design:check "$RUNNER_TEMP/context"
       - name: Run verification suite
+        env:
+          DESIGN_IMAGE: rapadura-design:check
         run: make test
+
+  # The cluster follows the release tag: main-<commit time, UTC>-<commit>.
+  # Flux orders the tags by the time, deploys the newest and pins it by
+  # digest (rtio/rapadura-fleet). Publishing needs no cluster credential.
+  publish:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'rtio/rapadura-design'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make build
+      - run: python3 scripts/image.py --source dist --context "$RUNNER_TEMP/context"
+      - run: docker build --tag "ghcr.io/rtio/rapadura-design:$GITHUB_SHA" "$RUNNER_TEMP/context"
+      - name: Push commit image and release tag
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          stamp="$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S)"
+          release="ghcr.io/rtio/rapadura-design:main-$stamp-${GITHUB_SHA:0:12}"
+          [[ "$release" =~ :main-[0-9]{14}-[0-9a-f]{12}$ ]]
+          docker tag "ghcr.io/rtio/rapadura-design:$GITHUB_SHA" "$release"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "ghcr.io/rtio/rapadura-design:$GITHUB_SHA"
+          docker push "$release"
