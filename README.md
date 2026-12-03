@@ -80,8 +80,21 @@ make test    # verifies build determinism, links, tokens, components, weights an
 make serve   # serves dist/ locally on http://127.0.0.1:8080/
 ```
 
-Deployment to `https://design.rapadura.net/` runs from the `rtio/rapadura`
-repository (`infra/k8s/deploy-design.py`, `make deploy-design DESIGN_SRC=../rapadura-design/dist`).
+## Deployment
+
+A push to `main` that passes the checks publishes the site as an image,
+`ghcr.io/rtio/rapadura-design`, under two tags: the commit, and a release tag
+`main-<commit time>-<commit>`. The cluster follows the release tags, deploys
+the newest and pins it by digest
+([rtio/rapadura-fleet](https://github.com/rtio/rapadura-fleet)). Nobody runs a
+deploy command, and publishing needs no cluster credential.
+
+`image/` holds the image's `Dockerfile` and `nginx.conf` (the routes of
+`https://design.rapadura.net/`). `scripts/image.py` prepares the build context
+and accepts only the files a design build is known to make: pages, section
+pages one slug deep, and assets that are not scripts. A new kind of file needs
+a change there and a route in `image/nginx.conf`; `scripts/test_image.py`
+checks both, against the real image when `DESIGN_IMAGE` names one.
 
 ## Licenses
 
