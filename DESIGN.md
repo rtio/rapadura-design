@@ -341,7 +341,7 @@ Warm browns and one Caramel accent anchor three semantic themes. Frontmatter col
 
 - **Caramel** (`rp-caramel-500`): the block mark and primary action fill. It remains constant across themes. Use Molasses action text on top.
 - **Caramel hover** (`rp-caramel-400`): the primary hover fill and marketing links. Caramel on a light ground is not a readable text treatment.
-- **Link and focus roles**: the light theme uses a darker cut of Caramel; dark and marketing themes use the brighter palette colors. Use `rp-link` on the page and `rp-link-strong` on raised, shell and code surfaces, and for hover. On Cane, use the stronger link role with a dark focus outline.
+- **Link and focus roles**: the light theme uses a darker cut of Caramel; dark and marketing themes use the brighter palette colors. Use `rp-link` on the page and `rp-link-strong` on raised, shell and code surfaces, and for hover. The Cane publishing band stays inside the marketing theme. On its fixed `rp-surface-inverse` ground, links use `rp-text-inverse` in default and hover states, keep their underline, and use `rp-focus-inverse` for focus. These inverse roles remain dark in every theme; ordinary link roles follow the surrounding theme.
 
 ### Neutral
 
