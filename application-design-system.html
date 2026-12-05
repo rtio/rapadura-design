@@ -199,7 +199,7 @@ code{font-size:max(.87em,.8rem);overflow-wrap:anywhere}
 .language span[aria-current]{background:var(--s-selected);color:var(--s-selected-text);font-weight:600}
 .status-list{margin-top:18px;display:grid;gap:14px}
 .status-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--s-border);padding-bottom:12px}
-.history{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:16px;height:24px}
+.history{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;margin-top:16px;height:24px}
 .history i{display:block;border:1px dashed var(--s-control);border-radius:3px}
 .component-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
 .component-grid .notice{margin-top:0}
@@ -301,10 +301,19 @@ Não altere nada nem revele valores de segredos.</code></pre></details></div>
 
 <details id="status"><summary><span>Public availability<small>Status module merged in source · deployment not verified</small></span></summary>
 <section class="pane" lang="pt-BR" aria-label="Exemplo de disponibilidade pública">
-<h2>Aguardando verificações</h2><p class="muted">Exemplo sintético. Ausência de dados não significa serviço operacional.</p>
-<div class="notice neutral"><strong>? Sem observação atual.</strong><p>Mostre o horário e a cobertura antes de afirmar disponibilidade.</p></div>
-<div class="status-list"><div class="status-row"><span>Portal da comunidade</span><span class="badge">? Sem dados</span></div><div class="status-row"><span>Publicação de apps</span><span class="badge">? Sem verificação configurada</span></div></div>
-<div class="history" role="img" aria-label="Histórico de exemplo: quatorze intervalos sem observação"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="hint">Intervalos sem dados permanecem vazios. Não entram como sucesso nos percentuais observados.</p>
+<h2>Aguardando novas verificações.</h2>
+<p class="muted">Exemplo sintético. A última observação está desatualizada.</p>
+<p>Última observação: <time datetime="2026-11-01T09:10:00-03:00">1 de novembro de 2026, 09:10</time> · Verificações a cada 5 minutos</p>
+<details class="plan" open><summary>Sites de produção</summary>
+<div class="status-list"><div class="status-row"><span>Portal da comunidade</span><span class="badge">? Sem dados</span></div></div>
+<div class="history" role="img" aria-label="Portal da comunidade, últimos 30 dias: nenhuma verificação observada">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<p class="hint">6 de novembro a 5 de dezembro de 2026 · Sem dados · 0 verificações</p>
+<p class="hint">O contorno tracejado indica um dia sem observações. Esses dias ficam fora do cálculo da disponibilidade.</p>
+</details>
 </section></details>
 
 <details open id="components"><summary><span>Shared components and states<small>Semantic feedback, empty/error states and action contrast</small></span></summary>
