@@ -241,11 +241,28 @@ presentation change, not a current route.
 
 ### Public status shell
 
-Use a narrow independent public page with current observation time, overall
-summary, service groups, history and incidents. Follow the existing status
-module's production-only allowlist and evidence/freshness logic. Never leak
-private hostnames, owner/token identifiers, secret-bearing URLs or unapproved
-tenant inventory. A dark brand block is a treatment, not proof of availability.
+The public status page lives outside the account workspace. Its current renderer
+is in `frontend/src/status/` and its public data comes from
+`infra/monitor/public-status.js`. Show only services on the production
+allowlist. Keep private hostnames, owner and token identifiers, secret-bearing
+URLs and unapproved tenant inventory out of the page.
+
+Place the last observation time and check cadence beside the overall summary
+on wide screens and below it on phones. Let the summary copy use the full
+card width on phones. Put a refresh failure or a notice about a static
+observation immediately before the overview so readers know how fresh it is.
+
+Group the 30- and 90-day history links together and mark the selected period.
+Keep the links usable without JavaScript. Each production service has one bar
+per day. Show the date range, observed availability and check count below the
+bars. On narrow screens, put the date labels on one line and center the
+percentage and count below them. Keep the legend and coverage note inside the
+production-sites disclosure. When a rounded group clips its contents, draw
+the summary’s keyboard focus outline inside the group.
+
+Follow service history with recent incidents. Mark each incident as ongoing
+or resolved and show its timeline. When the available history contains no
+confirmed incidents, say so explicitly.
 
 ## Screen contracts
 
