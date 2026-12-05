@@ -260,6 +260,10 @@ percentage and count below them. Keep the legend and coverage note inside the
 production-sites disclosure. When a rounded group clips its contents, draw
 the summary’s keyboard focus outline inside the group.
 
+Follow service history with recent incidents. Mark each incident as ongoing
+or resolved and show its timeline. When the available history contains no
+confirmed incidents, say so explicitly.
+
 ## Screen contracts
 
 ### Account, inventory and activity
