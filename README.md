@@ -11,6 +11,11 @@ Published at **[design.rapadura.net](https://design.rapadura.net/)**.
 - [`tokens.json`](tokens.json): the single source for every value. Colours in
   light, dark and marketing themes, text styles, spacing, radii, sizes, layers
   and breakpoints. The build compiles it to `/assets/tokens.css`.
+- [`DESIGN.md`](DESIGN.md): a portable guide extracted from the current tokens,
+  foundations and components for design-aware agents. Its companion
+  [`.impeccable/design.json`](.impeccable/design.json) holds panel specimens and
+  extension metadata. Regenerate both when their sources change; `tokens.json`
+  remains the value authority.
 - [`foundations/`](foundations/): logo, colour, typography, shape/space/layout,
   motion and layers, voice, and accessibility chapters.
 - [`components/`](components/): reference components in plain HTML and CSS.

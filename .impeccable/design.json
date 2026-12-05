@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T15:42:59+00:00",
+  "title": "Design System: Rapadura Network",
+  "extensions": {
+    "colorMeta": {
+      "rp-molasses-950": {
+        "role": "neutral",
+        "displayName": "Molasses 950",
+        "tonalRamp": [
+          "oklch(0.1500 0.0100 51.05)",
+          "oklch(0.2600 0.0203 51.05)",
+          "oklch(0.3800 0.0293 51.05)",
+          "oklch(0.4900 0.0326 51.05)",
+          "oklch(0.6100 0.0298 51.05)",
+          "oklch(0.7200 0.0221 51.05)",
+          "oklch(0.8400 0.0109 51.05)",
+          "oklch(0.9500 0.0020 51.05)"
+        ]
+      },
+      "rp-molasses-900": {
+        "role": "neutral",
+        "displayName": "Molasses 900",
+        "tonalRamp": [
+          "oklch(0.1500 0.0130 51.65)",
+          "oklch(0.2600 0.0264 51.65)",
+          "oklch(0.3800 0.0380 51.65)",
+          "oklch(0.4900 0.0424 51.65)",
+          "oklch(0.6100 0.0387 51.65)",
+          "oklch(0.7200 0.0287 51.65)",
+          "oklch(0.8400 0.0142 51.65)",
+          "oklch(0.9500 0.0026 51.65)"
+        ]
+      },
+      "rp-molasses-800": {
+        "role": "neutral",
+        "displayName": "Molasses 800",
+        "tonalRamp": [
+          "oklch(0.1500 0.0154 52.88)",
+          "oklch(0.2600 0.0314 52.88)",
+          "oklch(0.3800 0.0453 52.88)",
+          "oklch(0.4900 0.0505 52.88)",
+          "oklch(0.6100 0.0461 52.88)",
+          "oklch(0.7200 0.0341 52.88)",
+          "oklch(0.8400 0.0169 52.88)",
+          "oklch(0.9500 0.0031 52.88)"
+        ]
+      },
+      "rp-caramel-500": {
+        "role": "primary",
+        "displayName": "Caramel 500",
+        "tonalRamp": [
+          "oklch(0.1500 0.0429 51.54)",
+          "oklch(0.2600 0.0873 51.54)",
+          "oklch(0.3800 0.1258 51.54)",
+          "oklch(0.4900 0.1402 51.54)",
+          "oklch(0.6100 0.1280 51.54)",
+          "oklch(0.7200 0.0949 51.54)",
+          "oklch(0.8400 0.0469 51.54)",
+          "oklch(0.9500 0.0087 51.54)"
+        ]
+      },
+      "rp-caramel-400": {
+        "role": "primary",
+        "displayName": "Caramel 400",
+        "tonalRamp": [
+          "oklch(0.1500 0.0350 53.45)",
+          "oklch(0.2600 0.0711 53.45)",
+          "oklch(0.3800 0.1025 53.45)",
+          "oklch(0.4900 0.1142 53.45)",
+          "oklch(0.6100 0.1043 53.45)",
+          "oklch(0.7200 0.0773 53.45)",
+          "oklch(0.8400 0.0382 53.45)",
+          "oklch(0.9500 0.0071 53.45)"
+        ]
+      },
+      "rp-cane-100": {
+        "role": "neutral",
+        "displayName": "Cane 100",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-sand-300": {
+        "role": "neutral",
+        "displayName": "Sand 300",
+        "tonalRamp": [
+          "oklch(0.1500 0.0103 71.81)",
+          "oklch(0.2600 0.0210 71.81)",
+          "oklch(0.3800 0.0302 71.81)",
+          "oklch(0.4900 0.0337 71.81)",
+          "oklch(0.6100 0.0308 71.81)",
+          "oklch(0.7200 0.0228 71.81)",
+          "oklch(0.8400 0.0113 71.81)",
+          "oklch(0.9500 0.0021 71.81)"
+        ]
+      },
+      "rp-ink-950": {
+        "role": "neutral",
+        "displayName": "Ink 950",
+        "tonalRamp": [
+          "oklch(0.1500 0.0056 62.88)",
+          "oklch(0.2600 0.0113 62.88)",
+          "oklch(0.3800 0.0163 62.88)",
+          "oklch(0.4900 0.0182 62.88)",
+          "oklch(0.6100 0.0166 62.88)",
+          "oklch(0.7200 0.0123 62.88)",
+          "oklch(0.8400 0.0061 62.88)",
+          "oklch(0.9500 0.0011 62.88)"
+        ]
+      },
+      "rp-ink-700": {
+        "role": "neutral",
+        "displayName": "Ink 700",
+        "tonalRamp": [
+          "oklch(0.1500 0.0075 64.54)",
+          "oklch(0.2600 0.0152 64.54)",
+          "oklch(0.3800 0.0219 64.54)",
+          "oklch(0.4900 0.0244 64.54)",
+          "oklch(0.6100 0.0223 64.54)",
+          "oklch(0.7200 0.0165 64.54)",
+          "oklch(0.8400 0.0082 64.54)",
+          "oklch(0.9500 0.0015 64.54)"
+        ]
+      },
+      "rp-ink-600": {
+        "role": "neutral",
+        "displayName": "Ink 600",
+        "tonalRamp": [
+          "oklch(0.1500 0.0074 67.24)",
+          "oklch(0.2600 0.0150 67.24)",
+          "oklch(0.3800 0.0216 67.24)",
+          "oklch(0.4900 0.0240 67.24)",
+          "oklch(0.6100 0.0219 67.24)",
+          "oklch(0.7200 0.0163 67.24)",
+          "oklch(0.8400 0.0080 67.24)",
+          "oklch(0.9500 0.0015 67.24)"
+        ]
+      },
+      "rp-surface-page-light": {
+        "role": "neutral",
+        "displayName": "Surface page light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0017 84.57)",
+          "oklch(0.2600 0.0036 84.57)",
+          "oklch(0.3800 0.0051 84.57)",
+          "oklch(0.4900 0.0057 84.57)",
+          "oklch(0.6100 0.0052 84.57)",
+          "oklch(0.7200 0.0039 84.57)",
+          "oklch(0.8400 0.0019 84.57)",
+          "oklch(0.9500 0.0004 84.57)"
+        ]
+      },
+      "rp-surface-page-dark": {
+        "role": "neutral",
+        "displayName": "Surface page dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0027 59.08)",
+          "oklch(0.2600 0.0055 59.08)",
+          "oklch(0.3800 0.0079 59.08)",
+          "oklch(0.4900 0.0089 59.08)",
+          "oklch(0.6100 0.0081 59.08)",
+          "oklch(0.7200 0.0060 59.08)",
+          "oklch(0.8400 0.0030 59.08)",
+          "oklch(0.9500 0.0005 59.08)"
+        ]
+      },
+      "rp-surface-page-marketing": {
+        "role": "neutral",
+        "displayName": "Surface page marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0100 51.05)",
+          "oklch(0.2600 0.0203 51.05)",
+          "oklch(0.3800 0.0293 51.05)",
+          "oklch(0.4900 0.0326 51.05)",
+          "oklch(0.6100 0.0298 51.05)",
+          "oklch(0.7200 0.0221 51.05)",
+          "oklch(0.8400 0.0109 51.05)",
+          "oklch(0.9500 0.0020 51.05)"
+        ]
+      },
+      "rp-surface-raised-light": {
+        "role": "neutral",
+        "displayName": "Surface raised light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0042 78.26)",
+          "oklch(0.2600 0.0085 78.26)",
+          "oklch(0.3800 0.0122 78.26)",
+          "oklch(0.4900 0.0136 78.26)",
+          "oklch(0.6100 0.0124 78.26)",
+          "oklch(0.7200 0.0092 78.26)",
+          "oklch(0.8400 0.0046 78.26)",
+          "oklch(0.9500 0.0008 78.26)"
+        ]
+      },
+      "rp-surface-raised-dark": {
+        "role": "neutral",
+        "displayName": "Surface raised dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0034 60.83)",
+          "oklch(0.2600 0.0069 60.83)",
+          "oklch(0.3800 0.0099 60.83)",
+          "oklch(0.4900 0.0111 60.83)",
+          "oklch(0.6100 0.0101 60.83)",
+          "oklch(0.7200 0.0075 60.83)",
+          "oklch(0.8400 0.0037 60.83)",
+          "oklch(0.9500 0.0007 60.83)"
+        ]
+      },
+      "rp-surface-raised-marketing": {
+        "role": "neutral",
+        "displayName": "Surface raised marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0130 51.65)",
+          "oklch(0.2600 0.0264 51.65)",
+          "oklch(0.3800 0.0380 51.65)",
+          "oklch(0.4900 0.0424 51.65)",
+          "oklch(0.6100 0.0387 51.65)",
+          "oklch(0.7200 0.0287 51.65)",
+          "oklch(0.8400 0.0142 51.65)",
+          "oklch(0.9500 0.0026 51.65)"
+        ]
+      },
+      "rp-surface-shell-light": {
+        "role": "neutral",
+        "displayName": "Surface shell light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0064 79.09)",
+          "oklch(0.2600 0.0131 79.09)",
+          "oklch(0.3800 0.0189 79.09)",
+          "oklch(0.4900 0.0210 79.09)",
+          "oklch(0.6100 0.0192 79.09)",
+          "oklch(0.7200 0.0142 79.09)",
+          "oklch(0.8400 0.0070 79.09)",
+          "oklch(0.9500 0.0013 79.09)"
+        ]
+      },
+      "rp-surface-shell-dark": {
+        "role": "neutral",
+        "displayName": "Surface shell dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0020 55.82)",
+          "oklch(0.2600 0.0041 55.82)",
+          "oklch(0.3800 0.0060 55.82)",
+          "oklch(0.4900 0.0066 55.82)",
+          "oklch(0.6100 0.0061 55.82)",
+          "oklch(0.7200 0.0045 55.82)",
+          "oklch(0.8400 0.0022 55.82)",
+          "oklch(0.9500 0.0004 55.82)"
+        ]
+      },
+      "rp-surface-shell-marketing": {
+        "role": "neutral",
+        "displayName": "Surface shell marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0084 50.44)",
+          "oklch(0.2600 0.0172 50.44)",
+          "oklch(0.3800 0.0247 50.44)",
+          "oklch(0.4900 0.0276 50.44)",
+          "oklch(0.6100 0.0252 50.44)",
+          "oklch(0.7200 0.0187 50.44)",
+          "oklch(0.8400 0.0092 50.44)",
+          "oklch(0.9500 0.0017 50.44)"
+        ]
+      },
+      "rp-surface-code-light": {
+        "role": "neutral",
+        "displayName": "Surface code light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0047 77.07)",
+          "oklch(0.2600 0.0095 77.07)",
+          "oklch(0.3800 0.0137 77.07)",
+          "oklch(0.4900 0.0153 77.07)",
+          "oklch(0.6100 0.0140 77.07)",
+          "oklch(0.7200 0.0104 77.07)",
+          "oklch(0.8400 0.0051 77.07)",
+          "oklch(0.9500 0.0009 77.07)"
+        ]
+      },
+      "rp-surface-code-dark": {
+        "role": "neutral",
+        "displayName": "Surface code dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0031 52.90)",
+          "oklch(0.2600 0.0062 52.90)",
+          "oklch(0.3800 0.0090 52.90)",
+          "oklch(0.4900 0.0100 52.90)",
+          "oklch(0.6100 0.0091 52.90)",
+          "oklch(0.7200 0.0068 52.90)",
+          "oklch(0.8400 0.0033 52.90)",
+          "oklch(0.9500 0.0006 52.90)"
+        ]
+      },
+      "rp-surface-code-marketing": {
+        "role": "neutral",
+        "displayName": "Surface code marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0130 51.65)",
+          "oklch(0.2600 0.0264 51.65)",
+          "oklch(0.3800 0.0380 51.65)",
+          "oklch(0.4900 0.0424 51.65)",
+          "oklch(0.6100 0.0387 51.65)",
+          "oklch(0.7200 0.0287 51.65)",
+          "oklch(0.8400 0.0142 51.65)",
+          "oklch(0.9500 0.0026 51.65)"
+        ]
+      },
+      "rp-surface-inverse": {
+        "role": "neutral",
+        "displayName": "Surface inverse",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-overlay-light": {
+        "role": "neutral",
+        "displayName": "Overlay light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0100 51.05)",
+          "oklch(0.2600 0.0203 51.05)",
+          "oklch(0.3800 0.0293 51.05)",
+          "oklch(0.4900 0.0326 51.05)",
+          "oklch(0.6100 0.0298 51.05)",
+          "oklch(0.7200 0.0221 51.05)",
+          "oklch(0.8400 0.0109 51.05)",
+          "oklch(0.9500 0.0020 51.05)"
+        ]
+      },
+      "rp-overlay-dark": {
+        "role": "neutral",
+        "displayName": "Overlay dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0000 0.00)",
+          "oklch(0.2600 0.0000 0.00)",
+          "oklch(0.3800 0.0000 0.00)",
+          "oklch(0.4900 0.0000 0.00)",
+          "oklch(0.6100 0.0000 0.00)",
+          "oklch(0.7200 0.0000 0.00)",
+          "oklch(0.8400 0.0000 0.00)",
+          "oklch(0.9500 0.0000 0.00)"
+        ]
+      },
+      "rp-overlay-marketing": {
+        "role": "neutral",
+        "displayName": "Overlay marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0000 0.00)",
+          "oklch(0.2600 0.0000 0.00)",
+          "oklch(0.3800 0.0000 0.00)",
+          "oklch(0.4900 0.0000 0.00)",
+          "oklch(0.6100 0.0000 0.00)",
+          "oklch(0.7200 0.0000 0.00)",
+          "oklch(0.8400 0.0000 0.00)",
+          "oklch(0.9500 0.0000 0.00)"
+        ]
+      },
+      "rp-text-primary-light": {
+        "role": "neutral",
+        "displayName": "Text primary light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0056 62.88)",
+          "oklch(0.2600 0.0113 62.88)",
+          "oklch(0.3800 0.0163 62.88)",
+          "oklch(0.4900 0.0182 62.88)",
+          "oklch(0.6100 0.0166 62.88)",
+          "oklch(0.7200 0.0123 62.88)",
+          "oklch(0.8400 0.0061 62.88)",
+          "oklch(0.9500 0.0011 62.88)"
+        ]
+      },
+      "rp-text-primary-dark": {
+        "role": "neutral",
+        "displayName": "Text primary dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0056 78.24)",
+          "oklch(0.2600 0.0114 78.24)",
+          "oklch(0.3800 0.0164 78.24)",
+          "oklch(0.4900 0.0182 78.24)",
+          "oklch(0.6100 0.0166 78.24)",
+          "oklch(0.7200 0.0123 78.24)",
+          "oklch(0.8400 0.0061 78.24)",
+          "oklch(0.9500 0.0011 78.24)"
+        ]
+      },
+      "rp-text-primary-marketing": {
+        "role": "neutral",
+        "displayName": "Text primary marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-text-secondary-light": {
+        "role": "neutral",
+        "displayName": "Text secondary light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0074 67.24)",
+          "oklch(0.2600 0.0150 67.24)",
+          "oklch(0.3800 0.0216 67.24)",
+          "oklch(0.4900 0.0240 67.24)",
+          "oklch(0.6100 0.0219 67.24)",
+          "oklch(0.7200 0.0163 67.24)",
+          "oklch(0.8400 0.0080 67.24)",
+          "oklch(0.9500 0.0015 67.24)"
+        ]
+      },
+      "rp-text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Text secondary dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0093 74.16)",
+          "oklch(0.2600 0.0190 74.16)",
+          "oklch(0.3800 0.0274 74.16)",
+          "oklch(0.4900 0.0305 74.16)",
+          "oklch(0.6100 0.0279 74.16)",
+          "oklch(0.7200 0.0206 74.16)",
+          "oklch(0.8400 0.0102 74.16)",
+          "oklch(0.9500 0.0019 74.16)"
+        ]
+      },
+      "rp-text-secondary-marketing": {
+        "role": "neutral",
+        "displayName": "Text secondary marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-text-inverse": {
+        "role": "neutral",
+        "displayName": "Text inverse",
+        "tonalRamp": [
+          "oklch(0.1500 0.0056 62.88)",
+          "oklch(0.2600 0.0113 62.88)",
+          "oklch(0.3800 0.0163 62.88)",
+          "oklch(0.4900 0.0182 62.88)",
+          "oklch(0.6100 0.0166 62.88)",
+          "oklch(0.7200 0.0123 62.88)",
+          "oklch(0.8400 0.0061 62.88)",
+          "oklch(0.9500 0.0011 62.88)"
+        ]
+      },
+      "rp-text-inverse-secondary": {
+        "role": "neutral",
+        "displayName": "Text inverse secondary",
+        "tonalRamp": [
+          "oklch(0.1500 0.0075 64.54)",
+          "oklch(0.2600 0.0152 64.54)",
+          "oklch(0.3800 0.0219 64.54)",
+          "oklch(0.4900 0.0244 64.54)",
+          "oklch(0.6100 0.0223 64.54)",
+          "oklch(0.7200 0.0165 64.54)",
+          "oklch(0.8400 0.0082 64.54)",
+          "oklch(0.9500 0.0015 64.54)"
+        ]
+      },
+      "rp-border-subtle-light": {
+        "role": "neutral",
+        "displayName": "Border subtle light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0082 76.77)",
+          "oklch(0.2600 0.0166 76.77)",
+          "oklch(0.3800 0.0239 76.77)",
+          "oklch(0.4900 0.0267 76.77)",
+          "oklch(0.6100 0.0244 76.77)",
+          "oklch(0.7200 0.0181 76.77)",
+          "oklch(0.8400 0.0089 76.77)",
+          "oklch(0.9500 0.0017 76.77)"
+        ]
+      },
+      "rp-border-subtle-dark": {
+        "role": "neutral",
+        "displayName": "Border subtle dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0064 57.94)",
+          "oklch(0.2600 0.0131 57.94)",
+          "oklch(0.3800 0.0188 57.94)",
+          "oklch(0.4900 0.0210 57.94)",
+          "oklch(0.6100 0.0192 57.94)",
+          "oklch(0.7200 0.0142 57.94)",
+          "oklch(0.8400 0.0070 57.94)",
+          "oklch(0.9500 0.0013 57.94)"
+        ]
+      },
+      "rp-border-subtle-marketing": {
+        "role": "neutral",
+        "displayName": "Border subtle marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-border-control-light": {
+        "role": "neutral",
+        "displayName": "Border control light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0107 70.18)",
+          "oklch(0.2600 0.0217 70.18)",
+          "oklch(0.3800 0.0313 70.18)",
+          "oklch(0.4900 0.0349 70.18)",
+          "oklch(0.6100 0.0319 70.18)",
+          "oklch(0.7200 0.0236 70.18)",
+          "oklch(0.8400 0.0117 70.18)",
+          "oklch(0.9500 0.0022 70.18)"
+        ]
+      },
+      "rp-border-control-dark": {
+        "role": "neutral",
+        "displayName": "Border control dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0108 70.14)",
+          "oklch(0.2600 0.0219 70.14)",
+          "oklch(0.3800 0.0316 70.14)",
+          "oklch(0.4900 0.0352 70.14)",
+          "oklch(0.6100 0.0322 70.14)",
+          "oklch(0.7200 0.0238 70.14)",
+          "oklch(0.8400 0.0118 70.14)",
+          "oklch(0.9500 0.0022 70.14)"
+        ]
+      },
+      "rp-border-control-marketing": {
+        "role": "neutral",
+        "displayName": "Border control marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0103 71.81)",
+          "oklch(0.2600 0.0210 71.81)",
+          "oklch(0.3800 0.0302 71.81)",
+          "oklch(0.4900 0.0337 71.81)",
+          "oklch(0.6100 0.0308 71.81)",
+          "oklch(0.7200 0.0228 71.81)",
+          "oklch(0.8400 0.0113 71.81)",
+          "oklch(0.9500 0.0021 71.81)"
+        ]
+      },
+      "rp-link-light": {
+        "role": "primary",
+        "displayName": "Link light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0434 46.23)",
+          "oklch(0.2600 0.0883 46.23)",
+          "oklch(0.3800 0.1272 46.23)",
+          "oklch(0.4900 0.1418 46.23)",
+          "oklch(0.6100 0.1295 46.23)",
+          "oklch(0.7200 0.0960 46.23)",
+          "oklch(0.8400 0.0475 46.23)",
+          "oklch(0.9500 0.0088 46.23)"
+        ]
+      },
+      "rp-link-dark": {
+        "role": "primary",
+        "displayName": "Link dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0429 51.54)",
+          "oklch(0.2600 0.0873 51.54)",
+          "oklch(0.3800 0.1258 51.54)",
+          "oklch(0.4900 0.1402 51.54)",
+          "oklch(0.6100 0.1280 51.54)",
+          "oklch(0.7200 0.0949 51.54)",
+          "oklch(0.8400 0.0469 51.54)",
+          "oklch(0.9500 0.0087 51.54)"
+        ]
+      },
+      "rp-link-marketing": {
+        "role": "primary",
+        "displayName": "Link marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0350 53.45)",
+          "oklch(0.2600 0.0711 53.45)",
+          "oklch(0.3800 0.1025 53.45)",
+          "oklch(0.4900 0.1142 53.45)",
+          "oklch(0.6100 0.1043 53.45)",
+          "oklch(0.7200 0.0773 53.45)",
+          "oklch(0.8400 0.0382 53.45)",
+          "oklch(0.9500 0.0071 53.45)"
+        ]
+      },
+      "rp-link-strong-light": {
+        "role": "primary",
+        "displayName": "Link strong light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0368 46.08)",
+          "oklch(0.2600 0.0748 46.08)",
+          "oklch(0.3800 0.1078 46.08)",
+          "oklch(0.4900 0.1202 46.08)",
+          "oklch(0.6100 0.1097 46.08)",
+          "oklch(0.7200 0.0813 46.08)",
+          "oklch(0.8400 0.0402 46.08)",
+          "oklch(0.9500 0.0074 46.08)"
+        ]
+      },
+      "rp-link-strong-dark": {
+        "role": "primary",
+        "displayName": "Link strong dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0429 51.54)",
+          "oklch(0.2600 0.0873 51.54)",
+          "oklch(0.3800 0.1258 51.54)",
+          "oklch(0.4900 0.1402 51.54)",
+          "oklch(0.6100 0.1280 51.54)",
+          "oklch(0.7200 0.0949 51.54)",
+          "oklch(0.8400 0.0469 51.54)",
+          "oklch(0.9500 0.0087 51.54)"
+        ]
+      },
+      "rp-link-strong-marketing": {
+        "role": "primary",
+        "displayName": "Link strong marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0350 53.45)",
+          "oklch(0.2600 0.0711 53.45)",
+          "oklch(0.3800 0.1025 53.45)",
+          "oklch(0.4900 0.1142 53.45)",
+          "oklch(0.6100 0.1043 53.45)",
+          "oklch(0.7200 0.0773 53.45)",
+          "oklch(0.8400 0.0382 53.45)",
+          "oklch(0.9500 0.0071 53.45)"
+        ]
+      },
+      "rp-focus-light": {
+        "role": "primary",
+        "displayName": "Focus light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0434 46.23)",
+          "oklch(0.2600 0.0883 46.23)",
+          "oklch(0.3800 0.1272 46.23)",
+          "oklch(0.4900 0.1418 46.23)",
+          "oklch(0.6100 0.1295 46.23)",
+          "oklch(0.7200 0.0960 46.23)",
+          "oklch(0.8400 0.0475 46.23)",
+          "oklch(0.9500 0.0088 46.23)"
+        ]
+      },
+      "rp-focus-dark": {
+        "role": "primary",
+        "displayName": "Focus dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0429 51.54)",
+          "oklch(0.2600 0.0873 51.54)",
+          "oklch(0.3800 0.1258 51.54)",
+          "oklch(0.4900 0.1402 51.54)",
+          "oklch(0.6100 0.1280 51.54)",
+          "oklch(0.7200 0.0949 51.54)",
+          "oklch(0.8400 0.0469 51.54)",
+          "oklch(0.9500 0.0087 51.54)"
+        ]
+      },
+      "rp-focus-marketing": {
+        "role": "primary",
+        "displayName": "Focus marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0429 51.54)",
+          "oklch(0.2600 0.0873 51.54)",
+          "oklch(0.3800 0.1258 51.54)",
+          "oklch(0.4900 0.1402 51.54)",
+          "oklch(0.6100 0.1280 51.54)",
+          "oklch(0.7200 0.0949 51.54)",
+          "oklch(0.8400 0.0469 51.54)",
+          "oklch(0.9500 0.0087 51.54)"
+        ]
+      },
+      "rp-focus-inverse": {
+        "role": "primary",
+        "displayName": "Focus inverse",
+        "tonalRamp": [
+          "oklch(0.1500 0.0100 51.05)",
+          "oklch(0.2600 0.0203 51.05)",
+          "oklch(0.3800 0.0293 51.05)",
+          "oklch(0.4900 0.0326 51.05)",
+          "oklch(0.6100 0.0298 51.05)",
+          "oklch(0.7200 0.0221 51.05)",
+          "oklch(0.8400 0.0109 51.05)",
+          "oklch(0.9500 0.0020 51.05)"
+        ]
+      },
+      "rp-action-fill": {
+        "role": "primary",
+        "displayName": "Action fill",
+        "tonalRamp": [
+          "oklch(0.1500 0.0429 51.54)",
+          "oklch(0.2600 0.0873 51.54)",
+          "oklch(0.3800 0.1258 51.54)",
+          "oklch(0.4900 0.1402 51.54)",
+          "oklch(0.6100 0.1280 51.54)",
+          "oklch(0.7200 0.0949 51.54)",
+          "oklch(0.8400 0.0469 51.54)",
+          "oklch(0.9500 0.0087 51.54)"
+        ]
+      },
+      "rp-action-hover": {
+        "role": "primary",
+        "displayName": "Action hover",
+        "tonalRamp": [
+          "oklch(0.1500 0.0350 53.45)",
+          "oklch(0.2600 0.0711 53.45)",
+          "oklch(0.3800 0.1025 53.45)",
+          "oklch(0.4900 0.1142 53.45)",
+          "oklch(0.6100 0.1043 53.45)",
+          "oklch(0.7200 0.0773 53.45)",
+          "oklch(0.8400 0.0382 53.45)",
+          "oklch(0.9500 0.0071 53.45)"
+        ]
+      },
+      "rp-action-text": {
+        "role": "primary",
+        "displayName": "Action text",
+        "tonalRamp": [
+          "oklch(0.1500 0.0100 51.05)",
+          "oklch(0.2600 0.0203 51.05)",
+          "oklch(0.3800 0.0293 51.05)",
+          "oklch(0.4900 0.0326 51.05)",
+          "oklch(0.6100 0.0298 51.05)",
+          "oklch(0.7200 0.0221 51.05)",
+          "oklch(0.8400 0.0109 51.05)",
+          "oklch(0.9500 0.0020 51.05)"
+        ]
+      },
+      "rp-selected-surface-light": {
+        "role": "neutral",
+        "displayName": "Selected surface light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-selected-surface-dark": {
+        "role": "neutral",
+        "displayName": "Selected surface dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0130 51.65)",
+          "oklch(0.2600 0.0264 51.65)",
+          "oklch(0.3800 0.0380 51.65)",
+          "oklch(0.4900 0.0424 51.65)",
+          "oklch(0.6100 0.0387 51.65)",
+          "oklch(0.7200 0.0287 51.65)",
+          "oklch(0.8400 0.0142 51.65)",
+          "oklch(0.9500 0.0026 51.65)"
+        ]
+      },
+      "rp-selected-surface-marketing": {
+        "role": "neutral",
+        "displayName": "Selected surface marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0130 51.65)",
+          "oklch(0.2600 0.0264 51.65)",
+          "oklch(0.3800 0.0380 51.65)",
+          "oklch(0.4900 0.0424 51.65)",
+          "oklch(0.6100 0.0387 51.65)",
+          "oklch(0.7200 0.0287 51.65)",
+          "oklch(0.8400 0.0142 51.65)",
+          "oklch(0.9500 0.0026 51.65)"
+        ]
+      },
+      "rp-selected-text-light": {
+        "role": "neutral",
+        "displayName": "Selected text light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0056 62.88)",
+          "oklch(0.2600 0.0113 62.88)",
+          "oklch(0.3800 0.0163 62.88)",
+          "oklch(0.4900 0.0182 62.88)",
+          "oklch(0.6100 0.0166 62.88)",
+          "oklch(0.7200 0.0123 62.88)",
+          "oklch(0.8400 0.0061 62.88)",
+          "oklch(0.9500 0.0011 62.88)"
+        ]
+      },
+      "rp-selected-text-dark": {
+        "role": "neutral",
+        "displayName": "Selected text dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-selected-text-marketing": {
+        "role": "neutral",
+        "displayName": "Selected text marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0116 77.62)",
+          "oklch(0.2600 0.0237 77.62)",
+          "oklch(0.3800 0.0341 77.62)",
+          "oklch(0.4900 0.0380 77.62)",
+          "oklch(0.6100 0.0347 77.62)",
+          "oklch(0.7200 0.0257 77.62)",
+          "oklch(0.8400 0.0127 77.62)",
+          "oklch(0.9500 0.0024 77.62)"
+        ]
+      },
+      "rp-success-text-light": {
+        "role": "semantic",
+        "displayName": "Success text light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0255 154.12)",
+          "oklch(0.2600 0.0520 154.12)",
+          "oklch(0.3800 0.0749 154.12)",
+          "oklch(0.4900 0.0834 154.12)",
+          "oklch(0.6100 0.0762 154.12)",
+          "oklch(0.7200 0.0565 154.12)",
+          "oklch(0.8400 0.0279 154.12)",
+          "oklch(0.9500 0.0052 154.12)"
+        ]
+      },
+      "rp-success-text-dark": {
+        "role": "semantic",
+        "displayName": "Success text dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0238 150.36)",
+          "oklch(0.2600 0.0485 150.36)",
+          "oklch(0.3800 0.0699 150.36)",
+          "oklch(0.4900 0.0779 150.36)",
+          "oklch(0.6100 0.0711 150.36)",
+          "oklch(0.7200 0.0527 150.36)",
+          "oklch(0.8400 0.0261 150.36)",
+          "oklch(0.9500 0.0048 150.36)"
+        ]
+      },
+      "rp-success-text-marketing": {
+        "role": "semantic",
+        "displayName": "Success text marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0238 150.36)",
+          "oklch(0.2600 0.0485 150.36)",
+          "oklch(0.3800 0.0699 150.36)",
+          "oklch(0.4900 0.0779 150.36)",
+          "oklch(0.6100 0.0711 150.36)",
+          "oklch(0.7200 0.0527 150.36)",
+          "oklch(0.8400 0.0261 150.36)",
+          "oklch(0.9500 0.0048 150.36)"
+        ]
+      },
+      "rp-success-surface-light": {
+        "role": "semantic",
+        "displayName": "Success surface light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0047 145.45)",
+          "oklch(0.2600 0.0095 145.45)",
+          "oklch(0.3800 0.0137 145.45)",
+          "oklch(0.4900 0.0153 145.45)",
+          "oklch(0.6100 0.0139 145.45)",
+          "oklch(0.7200 0.0103 145.45)",
+          "oklch(0.8400 0.0051 145.45)",
+          "oklch(0.9500 0.0009 145.45)"
+        ]
+      },
+      "rp-success-surface-dark": {
+        "role": "semantic",
+        "displayName": "Success surface dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0092 155.71)",
+          "oklch(0.2600 0.0187 155.71)",
+          "oklch(0.3800 0.0270 155.71)",
+          "oklch(0.4900 0.0301 155.71)",
+          "oklch(0.6100 0.0275 155.71)",
+          "oklch(0.7200 0.0204 155.71)",
+          "oklch(0.8400 0.0101 155.71)",
+          "oklch(0.9500 0.0019 155.71)"
+        ]
+      },
+      "rp-success-surface-marketing": {
+        "role": "semantic",
+        "displayName": "Success surface marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0092 155.71)",
+          "oklch(0.2600 0.0187 155.71)",
+          "oklch(0.3800 0.0270 155.71)",
+          "oklch(0.4900 0.0301 155.71)",
+          "oklch(0.6100 0.0275 155.71)",
+          "oklch(0.7200 0.0204 155.71)",
+          "oklch(0.8400 0.0101 155.71)",
+          "oklch(0.9500 0.0019 155.71)"
+        ]
+      },
+      "rp-warning-text-light": {
+        "role": "semantic",
+        "displayName": "Warning text light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0330 65.91)",
+          "oklch(0.2600 0.0671 65.91)",
+          "oklch(0.3800 0.0967 65.91)",
+          "oklch(0.4900 0.1078 65.91)",
+          "oklch(0.6100 0.0984 65.91)",
+          "oklch(0.7200 0.0729 65.91)",
+          "oklch(0.8400 0.0361 65.91)",
+          "oklch(0.9500 0.0067 65.91)"
+        ]
+      },
+      "rp-warning-text-dark": {
+        "role": "semantic",
+        "displayName": "Warning text dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0334 84.45)",
+          "oklch(0.2600 0.0680 84.45)",
+          "oklch(0.3800 0.0979 84.45)",
+          "oklch(0.4900 0.1091 84.45)",
+          "oklch(0.6100 0.0997 84.45)",
+          "oklch(0.7200 0.0739 84.45)",
+          "oklch(0.8400 0.0365 84.45)",
+          "oklch(0.9500 0.0068 84.45)"
+        ]
+      },
+      "rp-warning-text-marketing": {
+        "role": "semantic",
+        "displayName": "Warning text marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0334 84.45)",
+          "oklch(0.2600 0.0680 84.45)",
+          "oklch(0.3800 0.0979 84.45)",
+          "oklch(0.4900 0.1091 84.45)",
+          "oklch(0.6100 0.0997 84.45)",
+          "oklch(0.7200 0.0739 84.45)",
+          "oklch(0.8400 0.0365 84.45)",
+          "oklch(0.9500 0.0068 84.45)"
+        ]
+      },
+      "rp-warning-surface-light": {
+        "role": "semantic",
+        "displayName": "Warning surface light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0121 84.58)",
+          "oklch(0.2600 0.0247 84.58)",
+          "oklch(0.3800 0.0355 84.58)",
+          "oklch(0.4900 0.0396 84.58)",
+          "oklch(0.6100 0.0362 84.58)",
+          "oklch(0.7200 0.0268 84.58)",
+          "oklch(0.8400 0.0132 84.58)",
+          "oklch(0.9500 0.0025 84.58)"
+        ]
+      },
+      "rp-warning-surface-dark": {
+        "role": "semantic",
+        "displayName": "Warning surface dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0101 81.55)",
+          "oklch(0.2600 0.0206 81.55)",
+          "oklch(0.3800 0.0297 81.55)",
+          "oklch(0.4900 0.0331 81.55)",
+          "oklch(0.6100 0.0302 81.55)",
+          "oklch(0.7200 0.0224 81.55)",
+          "oklch(0.8400 0.0111 81.55)",
+          "oklch(0.9500 0.0021 81.55)"
+        ]
+      },
+      "rp-warning-surface-marketing": {
+        "role": "semantic",
+        "displayName": "Warning surface marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0101 81.55)",
+          "oklch(0.2600 0.0206 81.55)",
+          "oklch(0.3800 0.0297 81.55)",
+          "oklch(0.4900 0.0331 81.55)",
+          "oklch(0.6100 0.0302 81.55)",
+          "oklch(0.7200 0.0224 81.55)",
+          "oklch(0.8400 0.0111 81.55)",
+          "oklch(0.9500 0.0021 81.55)"
+        ]
+      },
+      "rp-error-text-light": {
+        "role": "semantic",
+        "displayName": "Error text light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0433 29.26)",
+          "oklch(0.2600 0.0882 29.26)",
+          "oklch(0.3800 0.1270 29.26)",
+          "oklch(0.4900 0.1416 29.26)",
+          "oklch(0.6100 0.1293 29.26)",
+          "oklch(0.7200 0.0958 29.26)",
+          "oklch(0.8400 0.0474 29.26)",
+          "oklch(0.9500 0.0088 29.26)"
+        ]
+      },
+      "rp-error-text-dark": {
+        "role": "semantic",
+        "displayName": "Error text dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0276 30.04)",
+          "oklch(0.2600 0.0561 30.04)",
+          "oklch(0.3800 0.0808 30.04)",
+          "oklch(0.4900 0.0900 30.04)",
+          "oklch(0.6100 0.0822 30.04)",
+          "oklch(0.7200 0.0609 30.04)",
+          "oklch(0.8400 0.0301 30.04)",
+          "oklch(0.9500 0.0056 30.04)"
+        ]
+      },
+      "rp-error-text-marketing": {
+        "role": "semantic",
+        "displayName": "Error text marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0276 30.04)",
+          "oklch(0.2600 0.0561 30.04)",
+          "oklch(0.3800 0.0808 30.04)",
+          "oklch(0.4900 0.0900 30.04)",
+          "oklch(0.6100 0.0822 30.04)",
+          "oklch(0.7200 0.0609 30.04)",
+          "oklch(0.8400 0.0301 30.04)",
+          "oklch(0.9500 0.0056 30.04)"
+        ]
+      },
+      "rp-error-surface-light": {
+        "role": "semantic",
+        "displayName": "Error surface light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0054 39.40)",
+          "oklch(0.2600 0.0110 39.40)",
+          "oklch(0.3800 0.0159 39.40)",
+          "oklch(0.4900 0.0177 39.40)",
+          "oklch(0.6100 0.0161 39.40)",
+          "oklch(0.7200 0.0120 39.40)",
+          "oklch(0.8400 0.0059 39.40)",
+          "oklch(0.9500 0.0011 39.40)"
+        ]
+      },
+      "rp-error-surface-dark": {
+        "role": "semantic",
+        "displayName": "Error surface dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0113 32.86)",
+          "oklch(0.2600 0.0230 32.86)",
+          "oklch(0.3800 0.0331 32.86)",
+          "oklch(0.4900 0.0369 32.86)",
+          "oklch(0.6100 0.0337 32.86)",
+          "oklch(0.7200 0.0250 32.86)",
+          "oklch(0.8400 0.0124 32.86)",
+          "oklch(0.9500 0.0023 32.86)"
+        ]
+      },
+      "rp-error-surface-marketing": {
+        "role": "semantic",
+        "displayName": "Error surface marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0113 32.86)",
+          "oklch(0.2600 0.0230 32.86)",
+          "oklch(0.3800 0.0331 32.86)",
+          "oklch(0.4900 0.0369 32.86)",
+          "oklch(0.6100 0.0337 32.86)",
+          "oklch(0.7200 0.0250 32.86)",
+          "oklch(0.8400 0.0124 32.86)",
+          "oklch(0.9500 0.0023 32.86)"
+        ]
+      },
+      "rp-info-text-light": {
+        "role": "semantic",
+        "displayName": "Info text light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0223 230.82)",
+          "oklch(0.2600 0.0454 230.82)",
+          "oklch(0.3800 0.0654 230.82)",
+          "oklch(0.4900 0.0729 230.82)",
+          "oklch(0.6100 0.0666 230.82)",
+          "oklch(0.7200 0.0493 230.82)",
+          "oklch(0.8400 0.0244 230.82)",
+          "oklch(0.9500 0.0045 230.82)"
+        ]
+      },
+      "rp-info-text-dark": {
+        "role": "semantic",
+        "displayName": "Info text dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0185 226.80)",
+          "oklch(0.2600 0.0376 226.80)",
+          "oklch(0.3800 0.0542 226.80)",
+          "oklch(0.4900 0.0604 226.80)",
+          "oklch(0.6100 0.0552 226.80)",
+          "oklch(0.7200 0.0409 226.80)",
+          "oklch(0.8400 0.0202 226.80)",
+          "oklch(0.9500 0.0037 226.80)"
+        ]
+      },
+      "rp-info-text-marketing": {
+        "role": "semantic",
+        "displayName": "Info text marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0185 226.80)",
+          "oklch(0.2600 0.0376 226.80)",
+          "oklch(0.3800 0.0542 226.80)",
+          "oklch(0.4900 0.0604 226.80)",
+          "oklch(0.6100 0.0552 226.80)",
+          "oklch(0.7200 0.0409 226.80)",
+          "oklch(0.8400 0.0202 226.80)",
+          "oklch(0.9500 0.0037 226.80)"
+        ]
+      },
+      "rp-info-surface-light": {
+        "role": "semantic",
+        "displayName": "Info surface light",
+        "tonalRamp": [
+          "oklch(0.1500 0.0031 228.89)",
+          "oklch(0.2600 0.0063 228.89)",
+          "oklch(0.3800 0.0091 228.89)",
+          "oklch(0.4900 0.0101 228.89)",
+          "oklch(0.6100 0.0092 228.89)",
+          "oklch(0.7200 0.0068 228.89)",
+          "oklch(0.8400 0.0034 228.89)",
+          "oklch(0.9500 0.0006 228.89)"
+        ]
+      },
+      "rp-info-surface-dark": {
+        "role": "semantic",
+        "displayName": "Info surface dark",
+        "tonalRamp": [
+          "oklch(0.1500 0.0073 228.50)",
+          "oklch(0.2600 0.0148 228.50)",
+          "oklch(0.3800 0.0214 228.50)",
+          "oklch(0.4900 0.0238 228.50)",
+          "oklch(0.6100 0.0218 228.50)",
+          "oklch(0.7200 0.0161 228.50)",
+          "oklch(0.8400 0.0080 228.50)",
+          "oklch(0.9500 0.0015 228.50)"
+        ]
+      },
+      "rp-info-surface-marketing": {
+        "role": "semantic",
+        "displayName": "Info surface marketing",
+        "tonalRamp": [
+          "oklch(0.1500 0.0073 228.50)",
+          "oklch(0.2600 0.0148 228.50)",
+          "oklch(0.3800 0.0214 228.50)",
+          "oklch(0.4900 0.0238 228.50)",
+          "oklch(0.6100 0.0218 228.50)",
+          "oklch(0.7200 0.0161 228.50)",
+          "oklch(0.8400 0.0080 228.50)",
+          "oklch(0.9500 0.0015 228.50)"
+        ]
+      }
+    },
+    "tonalRampNote": "All ramps are synthesized OKLCH panel previews derived from source hex colors, with reduced chroma toward black and white. They are not approved palette steps, contrast evidence or additional tokens. Alpha is omitted in ramp previews; the frontmatter preserves it.",
+    "typographyMeta": {
+      "text-display": {
+        "displayName": "Display",
+        "purpose": "Landing h1 only, max 22ch. Fluid: clamp(2.5rem, 6.1vw, 5rem)."
+      },
+      "text-hero-title": {
+        "displayName": "Hero title",
+        "purpose": "Hero h1 on the design site and other marketing bands, max 18ch. Fluid: clamp(2rem, 4.4vw, 3.1rem)."
+      },
+      "text-landing-heading": {
+        "displayName": "Landing heading",
+        "purpose": "Publishing band heading. Fluid: clamp(1.85rem, 3.6vw, 2.7rem)."
+      },
+      "text-page-title": {
+        "displayName": "Page title",
+        "purpose": "The one h1 of a workspace or reading page. Range 1.8–2.2rem."
+      },
+      "text-section-title": {
+        "displayName": "Section title",
+        "purpose": "Major sections; the heading above the landing site wall. Range 1.3–1.45rem."
+      },
+      "text-card-title": {
+        "displayName": "Card title",
+        "purpose": "Project names on landing site cards."
+      },
+      "text-subheading": {
+        "displayName": "Subheading",
+        "purpose": "Card titles, review details, grouped controls. Range 1.05–1.12rem."
+      },
+      "text-figure": {
+        "displayName": "Figure",
+        "purpose": "Quota and usage figures. A compact summary, never the dominant content. Tabular numerals."
+      },
+      "text-lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lead, max 36rem. Fluid: clamp(1.1rem, 1.6vw, 1.3rem)."
+      },
+      "text-body": {
+        "displayName": "Body",
+        "purpose": "Explanations, forms, articles. Measure 46–48rem."
+      },
+      "text-body-sm": {
+        "displayName": "Body sm",
+        "purpose": "Card and notice copy, disclosure content."
+      },
+      "text-metadata": {
+        "displayName": "Metadata",
+        "purpose": "Supplementary dates, channels, breadcrumbs, table captions."
+      },
+      "text-caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, error text, domains on site cards. The smallest size in the system."
+      },
+      "text-action": {
+        "displayName": "Action",
+        "purpose": "Button labels. A plain verb that names the outcome."
+      },
+      "text-nav": {
+        "displayName": "Nav",
+        "purpose": "Navigation links. The current item rises to 600."
+      },
+      "text-label": {
+        "displayName": "Label",
+        "purpose": "Field labels, disclosure summaries, eyebrows."
+      },
+      "text-table-cell": {
+        "displayName": "Table cell",
+        "purpose": "Table cells. Dense but readable."
+      },
+      "text-table-head": {
+        "displayName": "Table head",
+        "purpose": "Column headers."
+      },
+      "text-table-cell-compact": {
+        "displayName": "Table cell compact",
+        "purpose": "Table and record cells inside a compact data region. 0.875rem because a record row is itself a control."
+      },
+      "text-table-head-compact": {
+        "displayName": "Table head compact",
+        "purpose": "Column headers inside a compact data region."
+      },
+      "text-badge": {
+        "displayName": "Badge",
+        "purpose": "Badges and status words. Sentence case, never all caps."
+      },
+      "text-code": {
+        "displayName": "Code",
+        "purpose": "Code and prompt blocks."
+      },
+      "field-value": {
+        "displayName": "Field value",
+        "purpose": "Native field value; 1rem / 1.4, from components/components.css."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rp-ring-raised",
+        "value": "inset 0 0 0 1px #f3e2c92e",
+        "purpose": "Edge of a raised dark site card on the marketing ground (cane at 18%)."
+      },
+      {
+        "name": "rp-ring-quiet",
+        "value": "inset 0 0 0 1px #f3e2c973",
+        "purpose": "Outline of the quiet action on the marketing ground (cane at 45%)."
+      },
+      {
+        "name": "rp-ring-quiet-hover",
+        "value": "inset 0 0 0 1px #f3e2c9",
+        "purpose": "Quiet action outline on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rp-duration-fast",
+        "value": "150ms",
+        "purpose": "Implemented hover and focus response duration in components/components.css."
+      },
+      {
+        "name": "rp-duration-base",
+        "value": "180ms",
+        "purpose": "Declared response upper bound; not a shared entrance animation."
+      },
+      {
+        "name": "rp-duration-settle",
+        "value": "700ms",
+        "purpose": "Declared landing introduction guidance; not workspace or documentation behavior."
+      },
+      {
+        "name": "rp-ease",
+        "value": "ease",
+        "purpose": "The component response easing curve."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rp-bp-reflow",
+        "value": "20rem"
+      },
+      {
+        "name": "rp-bp-phone",
+        "value": "40rem"
+      },
+      {
+        "name": "rp-bp-docs-nav",
+        "value": "52rem"
+      },
+      {
+        "name": "rp-bp-tablet",
+        "value": "56rem"
+      },
+      {
+        "name": "rp-bp-desktop",
+        "value": "64rem"
+      },
+      {
+        "name": "rp-bp-docs-toc",
+        "value": "75rem"
+      }
+    ],
+    "layers": [
+      {
+        "name": "rp-z-sticky",
+        "value": "10",
+        "purpose": "Sticky table of contents and headers.",
+        "status": "proposed"
+      },
+      {
+        "name": "rp-z-skip-link",
+        "value": "100",
+        "purpose": "The skip-to-content link, above all page chrome.",
+        "status": "implemented"
+      },
+      {
+        "name": "rp-z-overlay",
+        "value": "1000",
+        "purpose": "Scrim behind a modal confirmation.",
+        "status": "proposed"
+      },
+      {
+        "name": "rp-z-dialog",
+        "value": "1100",
+        "purpose": "The modal confirmation itself.",
+        "status": "proposed"
+      }
+    ],
+    "specimenNote": "HTML/CSS adapted from the reference components with ds class names and source-value CSS-variable fallbacks. Theme-dependent frontmatter component assignments show light defaults; semantic CSS roles remain theme-aware. Quiet and inverse buttons include their required preview grounds. Snippets are static documentation, not product integrations. Lexend must be loaded by the host from the repository fonts; the system font fallback works without it."
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action in a section; Caramel with Molasses text.",
+      "html": "<button class=\"ds-button\" type=\"button\">Aprovar mudança</button>",
+      "css": ".ds-button {\n  display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-space-2, 0.5rem);\n  min-height: var(--rp-control-height, 2.75rem); padding: 0.65rem 1.15rem;\n  border: var(--rp-border-width-strong, 1.5px) solid transparent; border-radius: var(--rp-radius-action, 0.75rem);\n  background: var(--rp-action-fill, #e8884a); color: var(--rp-action-text, #2b1a10);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.95rem;line-height:1.35;font-weight:600; text-decoration: none; cursor: pointer;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-button:hover { background: var(--rp-action-hover, #f0a26f); }\n.ds-button:active { background: var(--rp-action-fill, #e8884a); }\n.ds-button:disabled, .ds-button[aria-disabled=\"true\"] {\n  cursor: default; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); box-shadow: none;\n}\n.ds-button[aria-busy=\"true\"] { cursor: progress; }\n:where(.ds-button):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A secondary choice with a visible control outline.",
+      "html": "<button class=\"ds-button ds-button--secondary\" type=\"button\">Negar pedido</button>",
+      "css": ".ds-button {\n  display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-space-2, 0.5rem);\n  min-height: var(--rp-control-height, 2.75rem); padding: 0.65rem 1.15rem;\n  border: var(--rp-border-width-strong, 1.5px) solid transparent; border-radius: var(--rp-radius-action, 0.75rem);\n  background: var(--rp-action-fill, #e8884a); color: var(--rp-action-text, #2b1a10);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.95rem;line-height:1.35;font-weight:600; text-decoration: none; cursor: pointer;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-button:hover { background: var(--rp-action-hover, #f0a26f); }\n.ds-button:active { background: var(--rp-action-fill, #e8884a); }\n.ds-button--secondary { background: transparent; border-color: var(--rp-border-control, #8c7b68); color: var(--rp-text-primary, #221a13); }\n.ds-button--secondary:hover, .ds-button--secondary:active { background: var(--rp-surface-raised, #f5efe6); }\n.ds-button:disabled, .ds-button[aria-disabled=\"true\"] {\n  cursor: default; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); box-shadow: none;\n}\n.ds-button[aria-busy=\"true\"] { cursor: progress; }\n:where(.ds-button):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }"
+    },
+    {
+      "name": "Plain button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "A low-emphasis cancel or dismiss action.",
+      "html": "<button class=\"ds-button ds-button--plain\" type=\"button\">Cancelar</button>",
+      "css": ".ds-button {\n  display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-space-2, 0.5rem);\n  min-height: var(--rp-control-height, 2.75rem); padding: 0.65rem 1.15rem;\n  border: var(--rp-border-width-strong, 1.5px) solid transparent; border-radius: var(--rp-radius-action, 0.75rem);\n  background: var(--rp-action-fill, #e8884a); color: var(--rp-action-text, #2b1a10);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.95rem;line-height:1.35;font-weight:600; text-decoration: none; cursor: pointer;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-button:hover { background: var(--rp-action-hover, #f0a26f); }\n.ds-button:active { background: var(--rp-action-fill, #e8884a); }\n.ds-button--plain { background: transparent; color: var(--rp-text-primary, #221a13); }\n.ds-button--plain:hover, .ds-button--plain:active { background: var(--rp-surface-raised, #f5efe6); }\n.ds-button:disabled, .ds-button[aria-disabled=\"true\"] {\n  cursor: default; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); box-shadow: none;\n}\n.ds-button[aria-busy=\"true\"] { cursor: progress; }\n:where(.ds-button):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }"
+    },
+    {
+      "name": "Danger button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "An immediate destructive action after an explicit cancel.",
+      "html": "<button class=\"ds-button ds-button--danger\" type=\"button\">Revogar acesso</button>",
+      "css": ".ds-button {\n  display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-space-2, 0.5rem);\n  min-height: var(--rp-control-height, 2.75rem); padding: 0.65rem 1.15rem;\n  border: var(--rp-border-width-strong, 1.5px) solid transparent; border-radius: var(--rp-radius-action, 0.75rem);\n  background: var(--rp-action-fill, #e8884a); color: var(--rp-action-text, #2b1a10);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.95rem;line-height:1.35;font-weight:600; text-decoration: none; cursor: pointer;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-button:hover { background: var(--rp-action-hover, #f0a26f); }\n.ds-button:active { background: var(--rp-action-fill, #e8884a); }\n.ds-button--danger { background: var(--rp-error-surface, #fbece7); border-color: var(--rp-error-text, #9e352a); color: var(--rp-error-text, #9e352a); }\n.ds-button--danger:hover, .ds-button--danger:active { background: var(--rp-error-text, #9e352a); color: var(--rp-error-surface, #fbece7); }\n.ds-button:disabled, .ds-button[aria-disabled=\"true\"] {\n  cursor: default; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); box-shadow: none;\n}\n.ds-button[aria-busy=\"true\"] { cursor: progress; }\n:where(.ds-button):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A Cane action with an inset hairline, on a marketing ground only.",
+      "html": "<div class=\"ds-marketing\"><button class=\"ds-button ds-button--quiet\" type=\"button\">Conhecer a comunidade</button></div>",
+      "css": ".ds-button {\n  display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-space-2, 0.5rem);\n  min-height: var(--rp-control-height, 2.75rem); padding: 0.65rem 1.15rem;\n  border: var(--rp-border-width-strong, 1.5px) solid transparent; border-radius: var(--rp-radius-action, 0.75rem);\n  background: var(--rp-action-fill, #e8884a); color: var(--rp-action-text, #2b1a10);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.95rem;line-height:1.35;font-weight:600; text-decoration: none; cursor: pointer;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-button:hover { background: var(--rp-action-hover, #f0a26f); }\n.ds-button:active { background: var(--rp-action-fill, #e8884a); }\n.ds-button--quiet { background: transparent; color: var(--rp-cane-100, #f3e2c9); box-shadow: var(--rp-ring-quiet, inset 0 0 0 1px #f3e2c973); }\n.ds-button--quiet:hover, .ds-button--quiet:active { background: transparent; box-shadow: var(--rp-ring-quiet-hover, inset 0 0 0 1px #f3e2c9); }\n.ds-button:disabled, .ds-button[aria-disabled=\"true\"] {\n  cursor: default; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); box-shadow: none;\n}\n.ds-button[aria-busy=\"true\"] { cursor: progress; }\n:where(.ds-button):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }\n.ds-marketing { --rp-surface-page: #2b1a10; --rp-surface-raised: #3b2416; --rp-surface-shell: #22140c; --rp-surface-code: #3b2416; --rp-overlay: #000000b3; --rp-text-primary: #f3e2c9; --rp-text-secondary: #f3e2c9c7; --rp-border-subtle: #f3e2c92e; --rp-border-control: #c9b8a4; --rp-link: #f0a26f; --rp-link-strong: #f0a26f; --rp-focus: #e8884a; --rp-selected-surface: #3b2416; --rp-selected-text: #f3e2c9; --rp-success-text: #a2d5ac; --rp-success-surface: #203126; --rp-warning-text: #f1ca79; --rp-warning-surface: #352b19; --rp-error-text: #ffb4a7; --rp-error-surface: #39221d; --rp-info-text: #9dcfe5; --rp-info-surface: #1e2d34; background: var(--rp-surface-page); color: var(--rp-text-primary); padding: 1.25rem; }"
+    },
+    {
+      "name": "Inverse button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "A Molasses action on the Cane publishing band only.",
+      "html": "<div class=\"ds-inverse-ground\"><button class=\"ds-button ds-button--inverse\" type=\"button\">Ler a documentação</button></div>",
+      "css": ".ds-button {\n  display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-space-2, 0.5rem);\n  min-height: var(--rp-control-height, 2.75rem); padding: 0.65rem 1.15rem;\n  border: var(--rp-border-width-strong, 1.5px) solid transparent; border-radius: var(--rp-radius-action, 0.75rem);\n  background: var(--rp-action-fill, #e8884a); color: var(--rp-action-text, #2b1a10);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.95rem;line-height:1.35;font-weight:600; text-decoration: none; cursor: pointer;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease), color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-button:hover { background: var(--rp-action-hover, #f0a26f); }\n.ds-button:active { background: var(--rp-action-fill, #e8884a); }\n.ds-button--inverse { background: var(--rp-molasses-950, #2b1a10); color: var(--rp-cane-100, #f3e2c9); }\n.ds-button--inverse:hover, .ds-button--inverse:active { background: var(--rp-molasses-900, #3b2416); }\n.ds-button--inverse:focus-visible { outline-color: var(--rp-focus-inverse, #2b1a10); }\n.ds-button:disabled, .ds-button[aria-disabled=\"true\"] {\n  cursor: default; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); box-shadow: none;\n}\n.ds-button[aria-busy=\"true\"] { cursor: progress; }\n:where(.ds-button):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }\n.ds-inverse-ground { background: var(--rp-surface-inverse, #f3e2c9); color: var(--rp-text-inverse, #221a13); padding: var(--rp-space-5, 1.25rem); }"
+    },
+    {
+      "name": "Labelled field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Native input with visible label and associated help; source invalid, read-only and disabled styles are included.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-site-name\">Nome do site</label><input class=\"ds-input\" id=\"ds-site-name\" type=\"text\" value=\"Oficina da comunidade\" aria-describedby=\"ds-site-hint\"><p class=\"ds-field__hint\" id=\"ds-site-hint\">Use um nome que a comunidade reconheça.</p></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.375rem; max-width: var(--rp-field-max, 30rem); font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); }\n.ds-field__label { color: var(--rp-text-primary, #221a13); font-size:0.875rem;line-height:1.4;font-weight:500; }\n.ds-field__hint { margin: 0; color: var(--rp-text-secondary, #6f6357); font-size:0.8rem;line-height:1.4;font-weight:400; }\n.ds-field__error { margin: 0; color: var(--rp-error-text, #9e352a); font-size:0.8rem;line-height:1.4;font-weight:400; font-weight: 500; }\n.ds-input {\n  display: block; width: 100%; min-height: var(--rp-control-height, 2.75rem); padding: 0.625rem 0.75rem;\n  border: var(--rp-border-width, 1px) solid var(--rp-border-control, #8c7b68); border-radius: var(--rp-radius-input, 0.5rem);\n  background: var(--rp-surface-page, #fcfaf6); color: var(--rp-text-primary, #221a13);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size: 1rem; line-height: 1.4; font-weight: 400;\n  transition: border-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-input::placeholder { color: var(--rp-text-secondary, #6f6357); opacity: 1; }\n.ds-input[aria-invalid=\"true\"] { border-color: var(--rp-error-text, #9e352a); border-width: 2px; padding: calc(0.625rem - 1px) calc(0.75rem - 1px); }\n.ds-input:disabled { cursor: not-allowed; background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357); border-color: var(--rp-border-subtle, #d8ccbb); }\n.ds-input[readonly] { background: var(--rp-surface-raised, #f5efe6); }\ntextarea.ds-input { min-height: 6rem; resize: vertical; line-height: 1.55; }\n.ds-input--mono { font-family: var(--rp-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace); font-size: 0.9375rem; }\n.ds-input:focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }"
+    },
+    {
+      "name": "Wrapping navigation",
+      "kind": "nav",
+      "refersTo": "navigation-item",
+      "description": "Native navigation with a selected destination, visible focus and wrapping links.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Seções de exemplo\"><a href=\"#ds-example-overview\" id=\"ds-example-overview\" aria-current=\"location\">Visão geral</a><a href=\"#ds-example-sites\" id=\"ds-example-sites\">Sites</a><a href=\"#ds-example-activity\" id=\"ds-example-activity\">Atividade</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rp-space-1, 0.25rem); font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); }\n.ds-rail { display: flex; flex-direction: column; gap: var(--rp-space-1, 0.25rem); font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); }\n.ds-nav a, .ds-rail a {\n  display: flex; align-items: center; min-height: var(--rp-control-height, 2.75rem); padding: 0.4rem 0.8rem; border-radius: var(--rp-radius-input, 0.5rem);\n  color: var(--rp-text-primary, #221a13); text-decoration: none; font-size:0.9375rem;line-height:1.4;font-weight:500;\n  transition: background-color var(--rp-duration-fast, 150ms) var(--rp-ease, ease);\n}\n.ds-nav a:hover, .ds-rail a:hover { background: var(--rp-surface-raised, #f5efe6); }\n.ds-nav a[aria-current], .ds-rail a[aria-current] { background: var(--rp-selected-surface, #f3e2c9); color: var(--rp-selected-text, #221a13); font-weight: 600; }\n.ds-nav a:focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }\n@media (prefers-reduced-motion: reduce) { [class^=\"ds-\"], [class*=\" ds-\"] { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }"
+    },
+    {
+      "name": "Status badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Noninteractive status word. The neutral state means missing observations, not verified health.",
+      "html": "<span class=\"ds-badge\">Sem dados</span>",
+      "css": ".ds-badge {\n  display: inline-flex; align-items: center; gap: 0.375rem; max-width: 100%; padding: 0.2rem 0.5rem;\n  border: var(--rp-border-width, 1px) solid var(--rp-border-subtle, #d8ccbb); border-radius: var(--rp-radius-chip, 0.375rem);\n  background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-secondary, #6f6357);\n  font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.8rem;line-height:1.3;font-weight:500;\n}\n.ds-badge--success { background: var(--rp-success-surface, #e9f2e9); color: var(--rp-success-text, #28613e); border-color: transparent; }\n.ds-badge--warning { background: var(--rp-warning-surface, #fff1d5); color: var(--rp-warning-text, #875000); border-color: transparent; }\n.ds-badge--error { background: var(--rp-error-surface, #fbece7); color: var(--rp-error-text, #9e352a); border-color: transparent; }\n.ds-badge--info { background: var(--rp-info-surface, #e9f1f5); color: var(--rp-info-text, #245e78); border-color: transparent; }\n.ds-badge__symbol { font-weight: 600; }"
+    },
+    {
+      "name": "Raised card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One subject grouped with tint and a hairline; links use the stronger role.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card__title\">Oficina da comunidade</h3><p class=\"ds-card__body\">Um espaço para compartilhar projetos e aprender em conjunto.</p><div class=\"ds-card__links\"><a class=\"ds-link ds-link--strong ds-link--standalone\" href=\"#ds-card-details\" id=\"ds-card-details\">Abrir detalhes</a></div></article>",
+      "css": ".ds-card {\n  display: flex; flex-direction: column; gap: 0.65rem; padding: var(--rp-space-5, 1.25rem);\n  border: var(--rp-border-width, 1px) solid var(--rp-border-subtle, #d8ccbb); border-radius: var(--rp-radius-card, 0.875rem);\n  background: var(--rp-surface-raised, #f5efe6); color: var(--rp-text-primary, #221a13); font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif);\n}\n.ds-card__title { margin: 0; font-size:1.1rem;line-height:1.35;font-weight:600; }\n.ds-card__body { margin: 0; color: var(--rp-text-secondary, #6f6357); font-size:0.9375rem;line-height:1.55;font-weight:400; }\n.ds-card__links { display: flex; flex-wrap: wrap; gap: 0 var(--rp-space-4, 1rem); margin-top: auto; padding-top: var(--rp-space-2, 0.5rem); }\n.ds-link { color: var(--rp-link, #b5541c); font-family: inherit; text-decoration: underline; text-underline-offset: 0.2em; border-radius: var(--rp-radius-chip, 0.375rem); }\n.ds-link:hover { color: var(--rp-link-strong, #914215); }\n.ds-link--strong { color: var(--rp-link-strong, #914215); font-weight: 500; }\n.ds-link--standalone { display: inline-flex; align-items: center; min-height: var(--rp-control-height, 2.75rem); font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); font-size:0.9375rem;line-height:1.4;font-weight:500; }\n.ds-link:focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus, #b5541c); outline-offset: var(--rp-focus-offset, 3px); }"
+    },
+    {
+      "name": "Community site card",
+      "kind": "card",
+      "refersTo": "site-card-caramel",
+      "description": "A single project link in the Caramel editorial treatment. This color is not a health or category label.",
+      "html": "<ul class=\"ds-wall\"><li class=\"ds-site-card ds-site-card--caramel\"><a href=\"https://oficina.example/\"><span class=\"ds-site-card__name\">Oficina da comunidade</span><span class=\"ds-site-card__description\">Projetos de quem aprende junto.</span><span class=\"ds-site-card__domain\">oficina.example</span></a></li></ul>",
+      "css": ":where(.ds-site-card > a):focus-visible { outline: var(--rp-focus-width, 3px) solid var(--rp-focus-inverse, #2b1a10); outline-offset: var(--rp-focus-offset, 3px); }\n.ds-wall { display: grid; grid-template-columns: 1fr; gap: var(--rp-space-3, 0.75rem); margin: 0; padding: 0; list-style: none; }\n@media (min-width: 40.0625rem) { .ds-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-wall > :first-child { grid-column: span 2; } }\n@media (min-width: 56.0625rem) { .ds-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ds-wall > .ds-site-card--wide { grid-column: span 2; } }\n.ds-site-card { display: flex; min-width: 0; border-radius: var(--rp-radius-card, 0.875rem); font-family: var(--rp-font-sans, Lexend, system-ui, -apple-system, sans-serif); }\n.ds-site-card > a { display: flex; flex-direction: column; gap: var(--rp-space-2, 0.5rem); flex: 1; min-width: 0; min-height: 9.5rem; padding: var(--rp-space-5, 1.25rem); border-radius: inherit; color: inherit; text-decoration: none; }\n@media (min-width: 40.0625rem) { .ds-site-card > a { min-height: 11.5rem; } }\n.ds-site-card__edition { font-size:0.8rem;line-height:1.4;font-weight:400; font-weight: 500; }\n.ds-site-card__name { font-size:1.2rem;line-height:1.2;font-weight:600; }\n.ds-site-card > a:hover .ds-site-card__name { text-decoration: underline; text-underline-offset: 3px; }\n.ds-site-card__description { font-size:0.9375rem;line-height:1.55;font-weight:400; line-height: 1.4; }\n.ds-site-card__domain { margin-top: auto; padding-top: var(--rp-space-3, 0.75rem); font-size:0.8rem;line-height:1.4;font-weight:400; overflow-wrap: anywhere; }\n.ds-site-card--cane { background: var(--rp-cane-100, #f3e2c9); color: var(--rp-ink-950, #221a13); }\n.ds-site-card--cane :is(.ds-site-card__edition, .ds-site-card__description, .ds-site-card__domain) { color: var(--rp-ink-700, #4f4338); }\n.ds-site-card--dark { background: var(--rp-molasses-900, #3b2416); color: var(--rp-cane-100, #f3e2c9); box-shadow: var(--rp-ring-raised, inset 0 0 0 1px #f3e2c92e); }\n.ds-site-card--dark :is(.ds-site-card__edition, .ds-site-card__description, .ds-site-card__domain) { color: var(--rp-sand-300, #c9b8a4); }\n.ds-site-card--caramel { background: var(--rp-caramel-500, #e8884a); color: var(--rp-molasses-950, #2b1a10); }\n.ds-site-card--caramel :is(.ds-site-card__edition, .ds-site-card__description, .ds-site-card__domain) { color: var(--rp-molasses-800, #4a2e1c); }\n.ds-site-card--cane > a:focus-visible, .ds-site-card--caramel > a:focus-visible { outline-color: var(--rp-focus-inverse, #2b1a10); }\n.ds-site-card--dark > a:focus-visible { outline-color: var(--rp-cane-100, #f3e2c9); }\n"
+    }
+  ],
+  "narrative": {
+    "northStar": "The rapadura block — warm, solid, simple",
+    "overview": "Rapadura's identity comes from the block of raw cane sugar: Molasses grounds, Caramel emphasis, Cane surfaces and open Lexend lettering. The character is warm, plain and calm. Useful space and restrained emphasis make community projects welcoming and operational details easy to read.\n\nButtons, cards and fields have soft corners, clear boundaries and calm feedback. Depth comes from tint, hairlines and modal scrims. Reading pages and workspaces share the identity without inheriting the landing page's composition or large display type.",
+    "keyCharacteristics": [
+      "One Caramel accent within a warm neutral palette.",
+      "Lexend for human reading; system monospace for commands and identifiers.",
+      "Flat surfaces, rounded rectangles and explicit focus outlines.",
+      "Responsive layouts that preserve readable type and meaningful labels.",
+      "Status words that distinguish waiting, applied results and missing observations."
+    ],
+    "rules": [
+      {
+        "name": "The Caramel Ground Rule",
+        "body": "Caramel supports dark text. Never put white text on it or use brand Caramel for normal text on light surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Rule",
+        "body": "Ordinary components use semantic roles; fixed identity and landing site-card treatments use the established palette combinations. Keep text, control borders and focus colors paired with their documented surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Ladder Rule",
+        "body": "Display uses 500; headings and actions use 600; labels use 500; prose and data use 400. Nothing exceeds 600. Current navigation and notice titles use 600 for emphasis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use the existing tint and border pair to group content; do not add a drop shadow to make a surface feel raised.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do consume semantic roles from `tokens.json` and check each text/background pair in all relevant themes.",
+      "Do keep Lexend, the established weight ladder, sentence case and the original brand mark.",
+      "Do preserve visible labels, keyboard order, explicit status words and the shared focus outline.",
+      "Do keep 44px controls as the default and confine compact density to data regions.",
+      "Do let names and identifiers wrap, preserving essential detail at 320 CSS pixels.",
+      "Do distinguish documented reference behavior, proposed contracts and demonstrated deployed behavior."
+    ],
+    "donts": [
+      "Don't use white text on Caramel or brand Caramel as normal text on a light surface.",
+      "Don't add drop shadows, pill-shaped buttons or a decorative second typeface.",
+      "Don't exceed weight 600, shrink interactive labels below 0.875rem or set interface labels in all caps.",
+      "Don't use a subtle separator as the sole input boundary or communicate status through color alone.",
+      "Don't imply success from approval, registration, missing observations or an unconfirmed operation.",
+      "Don't copy a review specimen over a newer token or component contract, or imply that the reference system is already deployed."
+    ]
+  }
+}
