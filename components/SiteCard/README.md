@@ -27,7 +27,7 @@ The destination, the project name, one line of description, the domain as visibl
 - One card, one destination. No nested buttons or second links.
 - The three colours are brand treatments, not categories, health or success states.
 - A past edition is marked with text. A year label describes content age, never availability. Call a site "upcoming" only when a maintainer has verified the date.
-- Heights are minimums (11.5rem, 9.5rem on phones), never clipping limits. Names and domains wrap.
+- Heights are minimums (11rem, 9.5rem on phones), never clipping limits. Names and domains wrap.
 - The domain is never the only link label.
 - Focus is molasses on cane and caramel cards, cane on dark cards.
 - Marketing theme only.

@@ -23,7 +23,7 @@ A state is a word, plus a tone, plus an optional symbol. Current navigation is a
 
 ## Targets
 
-Prefer 44px (`rp-control-height`). The hard floor is 24 by 24px (`rp-target-min`), WCAG 2.2 AA with its spacing exceptions. A whole site card or choice row is one target.
+Prefer 44px (`rp-control-height`), and hold 44 by 44px in both dimensions on standalone and footer links so narrow labels (such as a single-letter social link) remain comfortable tap targets. The hard floor is 24 by 24px (`rp-target-min`), WCAG 2.2 AA with its spacing exceptions. A whole site card or choice row is one target.
 
 ## Forms
 

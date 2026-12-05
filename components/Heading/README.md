@@ -8,7 +8,7 @@ Headings set the weight ladder: the larger the type, the lighter it is set.
 |---|---|---|---|
 | `rp-heading--display` | `text-display` | 500 | Landing h1 only, max 22ch. |
 | `rp-heading--hero` | `text-hero-title` | 500 | Hero h1 on marketing bands, max 18ch. |
-| `rp-heading--landing` | `text-landing-heading` | 500 | Publishing band heading. |
+| `rp-heading--landing` | `text-landing-heading` | 500 | Publishing band heading, max 20ch. |
 | `rp-heading--page` | `text-page-title` | 600 | The one h1 of a workspace or reading page. |
 | `rp-heading--section` | `text-section-title` | 600 | Major sections. |
 | `rp-heading--sub` | `text-subheading` | 600 | Cards, review details, grouped controls. |
@@ -20,6 +20,6 @@ Always combine with `rp-heading`, which removes the margin and balances the line
 ## Rules
 
 - One h1 per page. Keep heading levels in order; the class sets the look, the element sets the level.
-- Display styles belong to the landing and hero bands. Never use them in the workspace.
+- Display styles belong to the landing and hero bands. Never use them in the workspace, and never let shared reading-heading defaults shrink a display heading or leave extra margin inside a spaced header row.
 - No weight above 600 anywhere. No all caps.
 - Sentence case. The community name is "PHP Com Rapadura".
