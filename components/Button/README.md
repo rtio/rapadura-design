@@ -20,6 +20,7 @@ A button changes state; its label names the outcome with a plain verb.
 | `rp-button--inverse` | On `rp-surface-inverse` only: molasses fill, cane text. |
 | `rp-button--compact` | 36px, for row actions in a compact data region and the copy action in a code bar. Inside `data-density="compact"` every button takes this size. |
 | `rp-actions` | The row that holds buttons, 12px apart, wrapping. |
+| `rp-actions--stack-phone` | Modifier on `rp-actions` that stacks landing hero buttons at full width at 40rem and below. |
 
 ## States
 

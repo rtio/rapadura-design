@@ -45,7 +45,7 @@ Use whitespace and dividers before putting every paragraph in its own card. Do n
 
 ## Sizes
 
-- `rp-control-height` 44px for buttons, inputs, selects and navigation links, so neighbours line up. `rp-control-height-compact` 36px only for row actions in a compact data region and the copy button in a code bar.
+- `rp-control-height` 44px for buttons, inputs, selects and navigation links, so neighbours line up, and in both dimensions on standalone and footer links. `rp-control-height-compact` 36px only for row actions in a compact data region and the copy button in a code bar.
 - `rp-target-min` 24px is the hard floor for anything clickable.
 - `rp-field-max` 30rem for a form field.
 
@@ -85,7 +85,7 @@ Data-heavy workspace pages fit more by three moves, in this order.
 | Token | Value | What changes |
 |---|---|---|
 | `rp-bp-reflow` | 20rem | The floor: no page-wide horizontal scroll |
-| `rp-bp-phone` | 40rem | One-column site wall, 1rem landing gutter, rail becomes a wrapping row |
+| `rp-bp-phone` | 40rem | One-column site wall, 1rem landing gutter, full-width stacked hero actions, rail becomes a wrapping row |
 | `rp-bp-docs-nav` | 52rem | Documentation becomes one column |
 | `rp-bp-tablet` | 56rem | Above it the site wall has four columns; below, two |
 | `rp-bp-desktop` | 64rem | The reading shell's table of contents moves into the flow |
