@@ -4,16 +4,19 @@ A status list reports availability only from current evidence, with its observat
 
 ## Classes
 
-`rp-status-list` (a `ul`) of `rp-status-row` items: the service name and a Badge. `rp-history` is the 14-interval strip: `i[data-state="up"]` full and solid, `i[data-state="down"]` short and solid, a bare `i` dashed and empty.
+`rp-status-list` (a `ul`) of `rp-status-row` items: the service name and a Badge. `rp-history` has one bar per day of the selected 30- or 90-day period: `i[data-state="up"]` full and solid, `i[data-state="down"]` short and solid, a bare `i` dashed and empty.
+
+Place the range endpoints and observed total in `rp-history-caption` below the bars. The total moves to its own line on phones.
 
 ## You provide
 
-The observation time and coverage for each service, a text total for the period, and an `aria-label` on the history that states the counts.
+Supply the observation time, coverage, and the number of successful and failed checks. Label the history with its service, period and counts. Keep the date range and observed percentage visible below it.
 
 ## Rules
 
 - Evidence before success: no current observation means "Sem dados", never a green fill.
-- Unknown intervals stay empty and are excluded from the observed percentage.
+- Divide successful checks by all observed checks. A day with any failed check uses the short warning bar. Days without observations stay empty and contribute nothing to the denominator.
+- Keep the key and coverage note inside the service group that owns the history. Collapsing the group hides the explanation with the chart.
 - The three interval states differ in shape as well as colour.
 - Only the production allowlist appears. Never a private hostname, an owner or token identifier, or a secret-bearing URL.
 - Registration state, release state and service health are separate; this component shows health only.

@@ -1,10 +1,25 @@
-<div class="demo">
-<div class="rp-stack" style="max-width:36rem">
-  <ul class="rp-status-list">
-    <li class="rp-status-row"><span>Portal da comunidade</span><span class="rp-badge rp-badge--success"><span class="rp-badge__symbol" aria-hidden="true">✓</span>Disponível · observado há 2 min</span></li>
-    <li class="rp-status-row"><span>Publicação de apps</span><span class="rp-badge"><span class="rp-badge__symbol" aria-hidden="true">?</span>Sem verificação configurada</span></li>
-  </ul>
-  <div class="rp-history" role="img" aria-label="Portal da comunidade, últimos 14 intervalos: 9 disponíveis, 1 indisponível, 4 sem observação"><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i></i><i></i><i data-state="up"></i><i data-state="down"></i><i data-state="up"></i><i data-state="up"></i><i></i><i></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i></div>
-  <p class="rp-hint">9 de 10 intervalos observados disponíveis. Intervalos sem dados ficam vazios e não entram como sucesso.</p>
-</div>
+<div class="demo" lang="pt-BR">
+  <div class="rp-stack" style="max-width:36rem">
+    <p class="rp-hint">Exemplo · Última observação: <time datetime="2026-12-05T09:10:00-03:00">5 de dezembro de 2026, 09:10</time></p>
+    <details open class="rp-disclosure">
+      <summary>Sites de produção</summary>
+      <div class="rp-disclosure__body rp-stack">
+        <ul class="rp-status-list">
+          <li class="rp-status-row"><span>Portal da comunidade</span><span class="rp-badge rp-badge--success">Operacional</span></li>
+        </ul>
+        <div class="rp-history" role="img" aria-label="Portal da comunidade, últimos 30 dias: 200 verificações observadas, 1 falha">
+          <i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i>
+          <i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i>
+          <i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="down"></i>
+          <i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i>
+          <i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i><i data-state="up"></i>
+        </div>
+        <p class="rp-history-caption rp-hint">
+          <span>30 dias atrás</span><strong>99,5% · 200 verificações</strong><span>Hoje</span>
+        </p>
+        <p class="rp-hint">Barra cheia: operacional. Barra curta: interrupção. Contorno tracejado: sem dados. Dias sem observação ficam fora do cálculo.</p>
+      </div>
+    </details>
+  </div>
 </div>
