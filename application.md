@@ -254,8 +254,9 @@ observation immediately before the overview so readers know how fresh it is.
 
 Group the 30- and 90-day history links together and mark the selected period.
 Keep the links usable without JavaScript. Each production service has one bar
-per day. Show the date range, observed availability and check count below the
-bars. On narrow screens, put the date labels on one line and center the
+per day. Show the date range and check count below the bars. Show observed
+availability as a percentage when there are checks and as “Sem dados”
+(or the localized equivalent) when there are none. On narrow screens, put the date labels on one line and center the
 percentage and count below them. Keep the legend and coverage note inside the
 production-sites disclosure. When a rounded group clips its contents, draw
 the summary’s keyboard focus outline inside the group.

@@ -10,7 +10,7 @@ Place the range endpoints and observed total in `rp-history-caption` below the b
 
 ## You provide
 
-Supply the observation time, coverage, and the number of successful and failed checks. Label the history with its service, period, check counts and gaps in observation. Keep the date range and observed percentage visible below it.
+Supply the observation time, coverage, and the number of successful and failed checks. Label the history with its service, period, check counts and gaps in observation. Keep the date range and check count visible below the chart. Show the observed percentage when the period contains checks. For an empty period, show the localized no-data label and a zero count, for example “Sem dados · 0 verificações” in Portuguese.
 
 ## Rules
 
