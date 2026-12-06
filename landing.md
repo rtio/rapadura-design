@@ -1,4 +1,4 @@
-Last updated: 2026-11-30 20:30
+Last updated: 2026-12-05 00:35
 
 # Landing visual foundations and recommendations
 
@@ -124,8 +124,8 @@ belongs to code examples in documentation.
 
 | Role | Existing size | Line height / use |
 |---|---|---|
-| Display | `clamp(2.5rem, 6.1vw, 5rem)` | 1.02; landing h1 only; max 22ch |
-| Section heading | `clamp(1.85rem, 3.6vw, 2.7rem)` | 1.08; publishing band |
+| Display | `clamp(2.25rem, 6.1vw, 4.5rem)` | 1.06; landing h1 only; max 22ch |
+| Section heading | `clamp(2rem, 3.6vw, 2.7rem)` | 1.12; publishing band; max 20ch |
 | Directory heading | 1.45rem | Retain current hierarchy above the wall |
 | Card title | 1.2rem | 1.2; short project names |
 | Lead | `clamp(1.1rem, 1.6vw, 1.3rem)` | 1.5; max 36rem |
@@ -152,10 +152,11 @@ exceptions. Do not mechanically change every margin to fit the scale.
   border to distinguish its surface.
 - Above 56rem: four columns, selected editorial cards span two.
 - Above 40rem through 56rem: two columns, first card spans both.
-- At 40rem and below: one column, all cards have natural width.
+- At 40rem and below: one column, all cards have natural width, and the hero action pair stacks at full width.
+- The directory heading carries zero bottom margin inside its spaced header row.
 - The publishing explanation and footer collapse at 56rem. Preserve DOM reading
   order; avoid CSS reordering that disagrees with keyboard navigation.
-- Card heights are minimums (11.5rem desktop, 9.5rem mobile), not clipping limits.
+- Card heights are minimums (11rem desktop, 9.5rem mobile), not clipping limits.
 
 ## Component contracts
 
@@ -233,7 +234,9 @@ focus and reduced-motion handling. Add a skip-to-content link. Keep DOM order
 logical and consider headings within site cards if testing shows navigation by
 headings would help directory visitors.
 
-For explicit controls, prefer a 44px usable target height. WCAG AA's
+For explicit controls, prefer a 44px usable target height, and hold 44 by 44px
+in both dimensions on standalone and footer links so narrow labels (such as `X`)
+stay comfortable to tap. WCAG AA's
 [SC 2.5.8 minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 is 24 by 24 CSS pixels with exceptions, including spacing; the source alone
 does not prove a target-size failure. Keep focus outlines unclipped on cards.

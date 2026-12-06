@@ -322,6 +322,19 @@ class DesignSiteBuildTest(unittest.TestCase):
         for size in set(re.findall(r"font-size:\s*([0-9.]+rem)", css)):
             self.assertIn(size, scale | lockup, f"components.css uses {size}, which is not a text style size")
 
+    def test_standalone_and_footer_links_hold_44px_in_both_dimensions(self):
+        components_css = (ROOT / "components" / "components.css").read_text(encoding="utf-8")
+        standalone = re.search(r"\.rp-link--standalone\s*\{([^}]+)\}", components_css)
+        self.assertIsNotNone(standalone)
+        self.assertIn("min-height: var(--rp-control-height)", standalone.group(1))
+        self.assertIn("min-width: var(--rp-control-height)", standalone.group(1))
+
+        site_css = (ROOT / "site" / "style.css").read_text(encoding="utf-8")
+        footer = re.search(r"\.footer-links a\s*\{([^}]+)\}", site_css)
+        self.assertIsNotNone(footer)
+        self.assertIn("min-height: 44px", footer.group(1))
+        self.assertIn("min-width: 44px", footer.group(1))
+
     def test_artifact_fits_kubernetes_configmap_budget(self):
         binary_data = {}
         for path in sorted(self.out.rglob("*")):

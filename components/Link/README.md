@@ -8,7 +8,7 @@ A link navigates; it is always underlined and names its destination.
 |---|---|
 | `rp-link` | Inline link in `rp-link` on `rp-surface-page`; hover `rp-link-strong`. |
 | `rp-link--strong` | On `rp-surface-raised`, where light `rp-link` is only 4.32:1. Weight 500. |
-| `rp-link--standalone` | A link on its own line: 44px tall target. |
+| `rp-link--standalone` | A link on its own line (including footer links): at least 44 by 44px target in both dimensions. |
 | `rp-skip-link` | The skip-to-content link, first in the document, visible on focus. |
 
 ## Rules

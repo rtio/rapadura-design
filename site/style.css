@@ -671,6 +671,7 @@ iframe.example {
   color: var(--rp-text-primary);
   text-decoration: none;
   min-height: 44px;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
 }
