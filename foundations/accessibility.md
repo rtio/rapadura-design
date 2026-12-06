@@ -9,7 +9,7 @@ These are the floors every screen and component meets. They are acceptance crite
 - Known limits: light `rp-link` is for `rp-surface-page` only (use `rp-link-strong` on raised, shell and code surfaces); nothing but `rp-action-text` and `rp-molasses-800` goes on caramel.
 - Recheck anything placed over a gradient or an image.
 
-## Colour is never alone
+## Color is never alone
 
 A state is a word, plus a tone, plus an optional symbol. Current navigation is a surface and weight 600. An invalid field is a thicker outline and an error in words. History intervals differ in shape. Links keep their underline.
 
@@ -23,7 +23,7 @@ A state is a word, plus a tone, plus an optional symbol. Current navigation is a
 
 ## Targets
 
-Prefer 44px (`rp-control-height`). The hard floor is 24 by 24px (`rp-target-min`), WCAG 2.2 AA with its spacing exceptions. A whole site card or choice row is one target.
+Prefer 44px (`rp-control-height`), and hold 44 by 44px in both dimensions on standalone and footer links so narrow labels (such as a single-letter social link) remain comfortable tap targets. The hard floor is 24 by 24px (`rp-target-min`), WCAG 2.2 AA with its spacing exceptions. A whole site card or choice row is one target.
 
 ## Forms
 

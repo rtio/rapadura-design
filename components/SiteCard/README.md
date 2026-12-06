@@ -12,7 +12,7 @@ A site card is one community project as a single link: name, description, option
 | `rp-site-card--dark` | Molasses ground with an inset hairline, cane text. |
 | `rp-site-card--caramel` | Caramel ground, molasses text. Sparingly, for editorial emphasis. |
 | `rp-site-card--wide` | Spans two columns on the four-column wall. |
-| `rp-site-card__edition`, `__name`, `__description`, `__domain` | The parts, in that order. |
+| `rp-site-card__edition`, `rp-site-card__name`, `rp-site-card__description`, `rp-site-card__domain` | The parts, in that order. |
 
 ## States
 
@@ -25,9 +25,9 @@ The destination, the project name, one line of description, the domain as visibl
 ## Rules
 
 - One card, one destination. No nested buttons or second links.
-- The three colours are brand treatments, not categories, health or success states.
+- The three colors are brand treatments, not categories, health or success states.
 - A past edition is marked with text. A year label describes content age, never availability. Call a site "upcoming" only when a maintainer has verified the date.
-- Heights are minimums (11.5rem, 9.5rem on phones), never clipping limits. Names and domains wrap.
+- Heights are minimums (11rem, 9.5rem on phones), never clipping limits. Names and domains wrap.
 - The domain is never the only link label.
 - Focus is molasses on cane and caramel cards, cane on dark cards.
 - Marketing theme only.

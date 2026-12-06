@@ -12,4 +12,4 @@ A usage chart pairs simple bars with the same values as text, labelled with peri
 - An interval with no data is a dashed empty bar (`data-empty`), never a zero bar. Zero, no activity, missing data and a percentage with no denominator are different states.
 - Never mix usage with health in one chart.
 - Comparisons name their baseline.
-- One series in `rp-link`. There is no multi-colour chart palette.
+- One series in `rp-link`. There is no multi-color chart palette.

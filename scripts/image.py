@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = {
     'index.html',
+    '404.html',
     'application/index.html',
     'landing/index.html',
     'specimens/application.html',

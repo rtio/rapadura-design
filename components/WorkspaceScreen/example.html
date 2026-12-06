@@ -1,13 +1,13 @@
 <div class="demo">
 <div style="margin:-24px">
 <a class="rp-skip-link" href="#main">Ir para o conteúdo</a>
-<header class="rp-header">
+<header class="rp-header" aria-label="Cabeçalho de exemplo do painel">
   <a class="rp-brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#e8884a"/><path d="M25 23h14l5 18H20z" fill="#2b1a10" stroke="#2b1a10" stroke-width="6" stroke-linejoin="round"/></svg><span>Rapadura Network</span></a>
   <div class="demo-row"><a class="rp-link rp-link--standalone" href="#docs">Documentação</a><span class="rp-identity">Conta de exemplo · membro</span><button class="rp-button rp-button--plain" type="button">Sair</button></div>
 </header>
 <div class="rp-container" style="padding-top:24px;padding-bottom:48px"><div class="rp-shell">
   <nav class="rp-rail" aria-label="Seções da conta"><a href="#top" aria-current="location">Visão geral</a><a href="#sites">Sites</a><a href="#agentes">Máquinas e agentes</a><a href="#atividade">Atividade</a><a href="#pedidos">Pedidos</a></nav>
-  <main class="rp-stack" id="main" style="gap:24px">
+  <main class="rp-stack" id="main" aria-label="Conteúdo do exemplo de painel" style="gap:24px">
     <div><h1 class="rp-heading rp-heading--page">Minha conta</h1><p class="rp-prose rp-muted" style="margin-top:4px">Seus sites, agentes e próximos passos.</p></div>
     <div class="rp-notice rp-notice--warning" role="status"><strong class="rp-notice__title">Uma mudança espera por você.</strong><p>Seu agente preparou uma nova versão de meetup.example. Nada foi publicado ainda.</p><a href="#revisar">Revisar a mudança</a></div>
     <div class="rp-stats">
@@ -37,12 +37,14 @@
 </div>
       <p class="rp-hint">Estado do cadastro; sem medição de saúde. Histórico, publicação e domínios continuam na CLI e no agente.</p></section>
     <section class="rp-stack" id="agentes" aria-labelledby="h-ag" style="gap:12px"><h2 class="rp-heading rp-heading--section" id="h-ag">Máquinas e agentes</h2>
-      <div class="rp-table-wrap"><table class="rp-table">
-        <thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Escopo</th><th scope="col">Criado</th><th scope="col">Último uso</th><th scope="col">Expira</th><th scope="col"><span class="rp-muted">Ação</span></th></tr></thead>
-        <tbody><tr><th scope="row">Agente de demonstração</th><td>Token de agente</td><td>meetup.example</td><td>3 nov 2026</td><td>Há 12 min · 14:05</td><td>3 fev 2027</td><td><button class="rp-button rp-button--secondary" type="button" aria-label="Revogar acesso de Agente de demonstração">Revogar acesso</button></td></tr>
-        <tr><th scope="row">Notebook de exemplo</th><td>Token de máquina</td><td>Todos os meus sites</td><td>12 out 2026</td><td>Há 3 semanas</td><td>Não expira</td><td><button class="rp-button rp-button--secondary" type="button" aria-label="Revogar acesso de Notebook de exemplo">Revogar acesso</button></td></tr></tbody></table></div></section>
+      <div class="rp-table-wrap" tabindex="0" role="region" aria-label="Tabela de máquinas e agentes"><table class="rp-table">
+        <caption>Tokens emitidos para suas máquinas e agentes autorizados.</caption>
+        <thead><tr><th scope="col">Nome</th><th scope="col">Escopo</th><th scope="col">Criado e expira</th><th scope="col">Último uso</th><th scope="col"><span class="rp-muted">Ação</span></th></tr></thead>
+        <tbody><tr><th scope="row">Agente de demonstração<small>Token de agente</small></th><td>meetup.example</td><td>3 nov 2026<small>Expira em 3 fev 2027</small></td><td>Há 12 min · 14:05</td><td><button class="rp-button rp-button--secondary" type="button" aria-label="Revogar acesso de Agente de demonstração">Revogar acesso</button></td></tr>
+        <tr><th scope="row">Notebook de exemplo<small>Token de máquina</small></th><td>Todos os meus sites</td><td>12 out 2026<small>Não expira</small></td><td>Há 3 semanas</td><td><button class="rp-button rp-button--secondary" type="button" aria-label="Revogar acesso de Notebook de exemplo">Revogar acesso</button></td></tr></tbody></table></div></section>
     <section class="rp-stack" id="atividade" aria-labelledby="h-at" style="gap:12px"><h2 class="rp-heading rp-heading--section" id="h-at">Atividade</h2>
-      <div class="rp-table-wrap"><table class="rp-table">
+      <div class="rp-table-wrap" tabindex="0" role="region" aria-label="Tabela de atividade"><table class="rp-table">
+        <caption>Registro recente das ações realizadas neste espaço de trabalho.</caption>
         <thead><tr><th scope="col">Quando</th><th scope="col">Ação</th><th scope="col">Alvo</th><th scope="col">Resultado</th><th scope="col">Canal</th></tr></thead>
         <tbody><tr><td>Há 12 min · 14:05</td><td>Pedido de publicação</td><th scope="row">meetup.example</th><td><span class="rp-badge rp-badge--warning">Esperando aprovação</span></td><td>Agente</td></tr>
         <tr><td>Ontem · 18:40</td><td>Segredo definido</td><th scope="row">oficina.example</th><td><span class="rp-badge">Salvo para a próxima publicação</span></td><td>Navegador</td></tr>

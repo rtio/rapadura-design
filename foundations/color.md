@@ -1,4 +1,4 @@
-# Colour
+# Color
 
 Warm browns and one caramel. Ten palette primitives never change; the semantic roles bound to them change with the theme. Components use roles only.
 
@@ -9,7 +9,7 @@ Warm browns and one caramel. Ten palette primitives never change; the semantic r
 | `rp-molasses-950` | #2b1a10 | Landing canvas; text on caramel |
 | `rp-molasses-900` | #3b2416 | Raised marketing surfaces; dark selected surface |
 | `rp-molasses-800` | #4a2e1c | Supporting text on caramel cards |
-| `rp-caramel-500` | #e8884a | The brand colour: primary action, the mark |
+| `rp-caramel-500` | #e8884a | The brand color: primary action, the mark |
 | `rp-caramel-400` | #f0a26f | Action hover; links on the marketing ground |
 | `rp-cane-100` | #f3e2c9 | Text on molasses; the inverse band |
 | `rp-sand-300` | #c9b8a4 | Supporting text on raised dark cards |
@@ -41,7 +41,7 @@ Three steps, told apart by tint: `rp-surface-shell` (footer, one step down), `rp
 - Caramel is a ground with molasses on top: `rp-action-fill` under `rp-action-text` is 6.40:1.
 - White on caramel is 2.61:1. Never use it, on a button or anywhere else.
 - On light surfaces caramel is never text or a thin mark. Links there are `rp-link` (#b5541c), a darker cut of the same hue.
-- On dark and marketing grounds caramel is also the link and focus colour.
+- On dark and marketing grounds caramel is also the link and focus color.
 - One primary action per section. Caramel cards on the landing are sparing editorial emphasis.
 
 ## Links and focus
@@ -59,7 +59,7 @@ Three steps, told apart by tint: `rp-surface-shell` (footer, one step down), `rp
 | Unknown | `rp-text-secondary` on `rp-surface-raised` | ? or – | No data, not verified |
 
 - The word always comes with the tone. A dot or a hue alone means nothing.
-- Brand card colours are never health categories.
+- Brand card colors are never health categories.
 - Success and error differ in lightness as well as hue in every theme, and each carries its word and symbol.
 - In the marketing theme the feedback pairs take the dark values, whatever the OS scheme.
 

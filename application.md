@@ -1,39 +1,18 @@
-Last updated: 2026-11-30 20:30
+Last updated: 2026-12-06 13:20
 
 # Application-wide visual design system
 
-## Current implementation
+## How the system maps to product code
 
-The Catalyst unification replaces the historical renderer paths listed in this
-specification. Author Rapadura-owned controls and headings through
-`frontend/src/ui`: Button, ButtonLink, Link, Heading, Input, Select, Textarea,
-Checkbox, Table and Badge adapt the licensed Catalyst source. Use explicit
-button variants (`primary`, `secondary`, `danger`, `plain`), heading levels and
-native form attributes. Keep layout in Tailwind utilities and the brand palette,
-typography and light/dark roles in `ui/theme.css` tokens. Avoid separate CSS
-implementations of shared controls.
+Three clear layers divide visual design specifications from production product code:
 
-PageShell, Card, Field and inline Notice are first-party semantic compositions;
-Catalyst has no Card, and its modal Alert does not replace a live status/alert
-region. See `frontend/src/ui/catalyst/NOTICE.md` for provenance and adaptations.
+- **Token authority (`rtio/rapadura-design` · `tokens.json`)**: owns every palette primitive, semantic theme role (`light`, `dark`, `marketing`), typography scale, radius, spacing step, size, border and layer. Compiles to `/assets/tokens.css`, synced into both `rtio/rapadura` (`frontend/src/ui/theme.css`) and `rtio/rapadura-docs` (`theme/assets/tokens.css`).
+- **Reference markup & stylesheets (`components/components.css` · `rp-*`)**: framework-free semantic HTML and CSS reference patterns showing DOM structure, ARIA attributes, accessible labels and theme tokens with zero runtime JavaScript dependencies.
+- **Production React & Catalyst implementation (`rtio/rapadura` · `frontend/src/ui/`)**: first-party React and adapted Tailwind Plus Catalyst primitives (`Button`, `ButtonLink`, `Link`, `Heading`, `Input`, `Select`, `Textarea`, `Checkbox`, `Table`, `Badge`, plus composed `PageShell`, `AppShell`, `Card`, `Field`, `Notice`, `ConfirmAction`, `Disclosure`, `CopyButton`, `EmptyState`, `Pagination` and `BrandMark`).
 
-Application, landing, public profile, Explore, docs, status and hosted trivia
-sources live under `frontend/src/`. Critical native pages are authored under
-`frontend/src/server-pages/` and compiled into `internal/gateway/webui/`; Go
-supplies escaped request data and retains native authorization/POST handling.
-The optional native secret module only clears password fields and confirms
-removal. It does not fetch, persist or transmit secret values.
+All application, landing, public profile showcase, Explore, documentation, status and hosted recipe sources live under `frontend/src/`. Sensitive native pages (`frontend/src/server-pages/` compiled into `internal/gateway/webui/`) retain Go-supplied server escaping, native `POST`/CSRF protection and full zero-JavaScript completion. Legacy Go HTML page templates are retired, and exported tenant recipes retain independent customizable designs without Catalyst source. See [`DESIGN.md`](https://github.com/rtio/rapadura-design/blob/main/DESIGN.md) and `rtio/rapadura` (`README.md`, "Browser releases").
 
-The old Go-authored page templates and UI selection flags are retired. GET
-legacy bookmarks redirect to canonical routes; retired writes are refused.
-Missing client assets provide canonical recovery, while critical native forms
-remain complete without them. Exported tenant recipes retain independent
-customizable designs and must never include licensed Catalyst source.
-
-The sections below preserve the original design analysis and historical source
-baseline. Current build/deployment contracts are in the `rtio/rapadura` repository
-(`README.md`, "Browser releases").
-No source update here establishes production deployment or human acceptance.
+The sections below preserve the baseline surface audit, screen contracts, state vocabulary and accessibility floors.
 
 ## Intent and scope
 

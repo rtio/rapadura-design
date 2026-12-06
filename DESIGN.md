@@ -88,9 +88,9 @@ colors:
 typography:
   text-display:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
-    fontSize: "5rem"
+    fontSize: "4.5rem"
     fontWeight: 500
-    lineHeight: 1.02
+    lineHeight: 1.06
     letterSpacing: "-0.035em"
   text-hero-title:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
@@ -102,7 +102,7 @@ typography:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
     fontSize: "2.7rem"
     fontWeight: 500
-    lineHeight: 1.08
+    lineHeight: 1.12
     letterSpacing: "-0.025em"
   text-page-title:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
@@ -161,6 +161,17 @@ typography:
     fontSize: "0.95rem"
     fontWeight: 600
     lineHeight: 1.35
+  text-brand:
+    fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  text-brand-sub:
+    fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    lineHeight: 1.4
   text-nav:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
     fontSize: "0.9375rem"
@@ -327,7 +338,7 @@ Buttons, cards and fields have soft corners, clear boundaries and calm feedback.
 - Responsive layouts that preserve readable type and meaningful labels.
 - Status words that distinguish waiting, applied results and missing observations.
 
-Captured from this repository on 2026-12-05. This is an extracted guide for first-party Rapadura interfaces, not a specification for independently hosted tenant sites. It does not establish that reference components or proposed application contracts are deployed.
+Captured from this repository on 2026-12-06. This is an extracted guide for first-party Rapadura interfaces, not a specification for independently hosted tenant sites. It does not establish that reference components or proposed application contracts are deployed.
 
 **Source precedence:** [tokens.json](tokens.json) owns values; [reference components](components/components.css) own markup and states; [foundations](foundations/color.md) own visual rules. [application.md](application.md) and [landing.md](landing.md) describe additional screen contracts. The standalone HTML specimens are older review artifacts. Regenerate this guide and [.impeccable/design.json](.impeccable/design.json) when those sources change; do not create a separate token authority here.
 
@@ -382,16 +393,16 @@ Lexend is wide and open. Larger lettering takes less weight, while prose stays l
 
 | Role | Source style | Application |
 |---|---|---|
-| Display | `text-display` | Landing h1, `clamp(2.5rem, 6.1vw, 5rem)`, max 22ch |
+| Display | `text-display` | Landing h1, `clamp(2.25rem, 6.1vw, 4.5rem)`, max 22ch |
 | Hero | `text-hero-title` | Marketing hero, `clamp(2rem, 4.4vw, 3.1rem)`, max 18ch |
-| Landing heading | `text-landing-heading` | Publishing band, `clamp(1.85rem, 3.6vw, 2.7rem)` |
+| Landing heading | `text-landing-heading` | Publishing band, `clamp(2rem, 3.6vw, 2.7rem)`, max 20ch |
 | Page title | `text-page-title` | One workspace or reading h1 |
 | Section and subheading | `text-section-title`, `text-subheading` | Major sections and grouped controls |
 | Card title | `text-card-title` | Community project names |
 | Figure | `text-figure` | Compact resource summaries, with tabular numerals |
 | Lead | `text-lead` | `clamp(1.1rem, 1.6vw, 1.3rem)`, max 36rem |
 | Body and supporting copy | `text-body`, `text-body-sm` | Explanations, articles, cards and notices |
-| Interface | `text-action`, `text-nav`, `text-label` | Buttons, navigation and visible field labels |
+| Interface | `text-action`, `text-brand`, `text-brand-sub`, `text-nav`, `text-label` | Buttons, brand lockup, navigation and visible field labels |
 | Data | Table and compact table styles | Ranked columns and readable dense records |
 | Metadata and caption | `text-metadata`, `text-caption`, `text-badge` | Supplementary information and noninteractive status words |
 | Code | `text-code` | Commands, digests, keys and fingerprints |
@@ -476,7 +487,7 @@ Cards group one subject with a title, description and related action: raised gro
 
 ### Community site cards
 
-One project is one whole-card link: edition when relevant, name, description and visible domain. Cane, dark Molasses and Caramel treatments are editorial emphasis, never category or health codes. Hover underlines the name. Content and domains wrap; minimum height is 9.5rem on phones and 11.5rem above. Do not nest actions inside the link. See [SiteCard](components/SiteCard/README.md).
+One project is one whole-card link: edition when relevant, name, description and visible domain. Cane, dark Molasses and Caramel treatments are editorial emphasis, never category or health codes. Hover underlines the name. Content and domains wrap; minimum height is 9.5rem on phones and 11rem above. Do not nest actions inside the link. See [SiteCard](components/SiteCard/README.md).
 
 ### Records, tables and facts
 
@@ -488,7 +499,7 @@ Disclosures use native `details` and a clear open/closed marker. Confirmation de
 
 ### Motion and feedback
 
-Response transitions name their changed properties, run 150–180ms and use `ease`. The 700ms settling introduction is landing-specific guidance, not a reusable workspace entrance. Reading and workspace pages do not animate on load. Reduced-motion preference removes transitions, animations and smooth scrolling. A status remains understandable without motion, color or hover. See [motion and layers](foundations/motion-layers.md).
+Response transitions name their changed properties, run 150–180ms and use `ease`. The 700ms settling introduction and gentle ambient sunbeams are landing-specific guidance gated by `prefers-reduced-motion: no-preference`, not reusable workspace animations. Reading and workspace pages do not animate on load. Reduced-motion preference removes transitions, animations and smooth scrolling. A status remains understandable without motion, color or hover. See [motion and layers](foundations/motion-layers.md).
 
 ## Do's and Don'ts
 
