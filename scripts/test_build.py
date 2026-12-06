@@ -339,6 +339,13 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertIn("min-width: var(--rp-control-height)", footer.group(1))
         self.assertIn("text-decoration: underline", footer.group(1))
 
+        toggle_btn = re.search(r"\.theme-toggle button\s*\{([^}]+)\}", site_css)
+        self.assertIsNotNone(toggle_btn)
+        self.assertIn("min-height: var(--rp-control-height)", toggle_btn.group(1))
+        crumb = re.search(r"\.breadcrumb a\s*\{([^}]+)\}", site_css)
+        self.assertIsNotNone(crumb)
+        self.assertIn("min-height: var(--rp-control-height)", crumb.group(1))
+
     def test_accessibility_and_markup_contracts(self):
         landing_doc = (self.out / "landing" / "index.html").read_text(encoding="utf-8")
         for pre in re.findall(r"<pre\b[^>]*>", landing_doc):
@@ -357,6 +364,11 @@ class DesignSiteBuildTest(unittest.TestCase):
         not_found = (self.out / "404.html").read_text(encoding="utf-8")
         self.assertIn("Page not found", not_found)
         self.assertNotIn('order: -1', (ROOT / "site" / "style.css").read_text(encoding="utf-8"))
+        site_css = (ROOT / "site" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("minmax(min(19rem, 100%), 1fr)", site_css)
+        self.assertIn("minmax(min(15rem, 100%), 1fr)", site_css)
+        tools_js = (ROOT / "site" / "example-tools.js").read_text(encoding="utf-8")
+        self.assertIn("navigator.clipboard?.writeText", tools_js)
         app_spec = (ROOT / "application-design-system.html").read_text(encoding="utf-8")
         self.assertIn('id="skin-auto"', app_spec)
         self.assertIn('autocomplete="new-password"', app_spec)

@@ -1,5 +1,5 @@
 const D=document,Q=(e,s)=>e.querySelector(s),A=(e,s)=>e.querySelectorAll(s),C=t=>D.createElement(t),sa=(e,k,v)=>e.setAttribute(k,v);
-function cp(t,e,s,ok,fl){navigator.clipboard.writeText(t).then(()=>s.textContent=ok,()=>{e.focus();const r=D.createRange();r.selectNodeContents(e);const g=getSelection();g.removeAllRanges();g.addRange(r);s.textContent=fl;});}
+function cp(t,e,s,ok,fl){const fb=()=>{e.focus();const r=D.createRange();r.selectNodeContents(e);const g=getSelection();if(g){g.removeAllRanges();g.addRange(r);}s.textContent=fl;};if(!navigator.clipboard?.writeText){fb();return;}navigator.clipboard.writeText(t).then(()=>s.textContent=ok,fb);}
 A(D,'.component:not([data-fixed-theme])').forEach(sec=>{
   const f=Q(sec,'iframe.example'),det=Q(sec,'.example-source'),h=Q(sec,'h2');
   if(!f||!det)return;

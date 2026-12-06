@@ -290,7 +290,7 @@ pre code {
 }
 
 .card-grid--balanced {
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
 }
 
 .notice-heading {
@@ -301,7 +301,7 @@ pre code {
 
 .notice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 0.85rem;
 }
 
@@ -498,7 +498,7 @@ iframe.example {
   color: var(--rp-text-secondary);
 }
 .theme-toggle button {
-  min-height: 36px;
+  min-height: var(--rp-control-height);
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--rp-border-control);
   border-radius: var(--rp-radius-input);
@@ -589,7 +589,7 @@ iframe.example {
 .breadcrumb a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: var(--rp-control-height);
   padding: 0.25rem 0;
 }
 
