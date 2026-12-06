@@ -65,21 +65,29 @@ HOME_TYPE_STYLES = [
     "text-code",
 ]
 
-EXAMPLE_CSS = (
+EXAMPLE_CSS_BASE = (
     "html,body{margin:0}"
     ".demo{padding:24px;background:var(--rp-surface-page);color:var(--rp-text-primary);font-family:var(--rp-font-sans)}"
-    ".demo-rows{display:grid;gap:20px}"
-    ".demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}"
-    ".demo-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px;align-items:start}"
-    ".demo-label{margin:0 0 8px;font:400 0.8rem/1.4 var(--rp-font-sans);color:var(--rp-text-secondary)}"
-    ".demo-raised{padding:16px;border-radius:var(--rp-radius-card);background:var(--rp-surface-raised)}"
 )
+
+EXAMPLE_CSS_RULES = (
+    ("demo-rows", ".demo-rows{display:grid;gap:20px}"),
+    ("demo-row", ".demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}"),
+    ("demo-cols", ".demo-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:16px;align-items:start}"),
+    ("demo-label", ".demo-label{margin:0 0 8px;font:400 0.8rem/1.4 var(--rp-font-sans);color:var(--rp-text-secondary)}"),
+    ("demo-raised", ".demo-raised{padding:16px;border-radius:var(--rp-radius-card);background:var(--rp-surface-raised)}"),
+)
+
+
+def example_css(source: str) -> str:
+    return EXAMPLE_CSS_BASE + "".join(rule for cls, rule in EXAMPLE_CSS_RULES if re.search(rf"\b{cls}\b", source))
 
 EXAMPLE_RESIZE_JS = (
     "document.querySelectorAll('iframe.example').forEach(f=>{const r=()=>{try{const b=f.contentDocument?.body;"
     "if(b)f.style.height=Math.ceil(b.getBoundingClientRect().height)+'px';}catch{}};"
     "const w=()=>{r();const d=f.contentDocument;if(d&&!d._rpFrag){d._rpFrag=1;"
-    "d.addEventListener('click',e=>{const a=e.target instanceof Element&&e.target.closest('a[href^=\"#\"]');"
+    "d.addEventListener('click',e=>{const E=d.defaultView?.Element,n=e.target;"
+    "const el=E&&n instanceof E?n:n&&n.parentElement,a=el&&el.closest('a[href^=\"#\"]');"
     "if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1),t=id&&d.getElementById(id);"
     "if(t){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus();t.scrollIntoView();}});}"
     "if(window.ResizeObserver&&d?.body)new ResizeObserver(r).observe(d.body);};"
@@ -1115,7 +1123,7 @@ def example_frame(component: dict) -> str:
         f"<title>{component['name']}</title>"
         '<link rel="stylesheet" href="/assets/tokens.css">'
         '<link rel="stylesheet" href="/assets/components.css">'
-        f"<style>{EXAMPLE_CSS}</style></head><body>{body}{script}</body></html>"
+        f"<style>{example_css(body + chr(10) + js)}</style></head><body>{body}{script}</body></html>"
     )
     return (
         f'<iframe class="example" title="{html.escape(component["name"])} live example" loading="lazy" '

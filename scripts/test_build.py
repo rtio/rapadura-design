@@ -391,6 +391,8 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertIn('href="https://rapadura.net/termos"', landing_ex)
         code_doc = (self.out / "components" / "code" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Liste os sites que posso gerenciar e as ações permitidas.\nNão altere nada", code_doc)
+        screens_doc_full = (self.out / "components" / "screens" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("d.defaultView?.Element", screens_doc_full)
         comp_index = (self.out / "components" / "index.html").read_text(encoding="utf-8")
         self.assertIn("navigator.clipboard?.writeText", comp_index)
 
