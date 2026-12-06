@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the generated design.rapadura.net static site."""
 import base64
+import html
 import hashlib
 import json
 from pathlib import Path
@@ -193,6 +194,25 @@ class DesignSiteBuildTest(unittest.TestCase):
                 for name in attr.split():
                     if name.startswith("rp-"):
                         self.assertIn(name, classes, f"{component['name']} uses undefined class {name}")
+
+    def test_catalog_jumps_and_reusable_source_match_registry(self):
+        groups, components = builder.load_components(ROOT)
+        index = (self.out / "components/index.html").read_text()
+        for group in groups:
+            slug = group.lower()
+            self.assertIn(f'href="#{slug}"', index)
+            self.assertIn(f'id="{slug}"', index)
+            family = (self.out / "components" / slug / "index.html").read_text()
+            members = [component for component in components if component["group"] == group]
+            for component in members:
+                name = component["name"].lower()
+                self.assertIn(f'href="/components/{slug}/#{name}"', index)
+                if len(members) > 1:
+                    self.assertIn(f'href="#{name}"', family)
+                source = component["example"].rstrip()
+                if component["script"]:
+                    source += "\n<script>\n" + component["script"].rstrip() + "\n</script>"
+                self.assertIn(f'<code>{html.escape(source, quote=False)}</code>', family)
 
     # --- The system must obey its own rules. A wrong design system leads to wrong development.
 

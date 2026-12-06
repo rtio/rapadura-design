@@ -129,3 +129,33 @@ html { scrollbar-gutter: stable; }
   outline: 3px solid var(--rp-focus);
   outline-offset: 3px;
 }
+
+.skip-link:hover { color: var(--rp-action-text); }
+
+.site-header .nav-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  color: var(--rp-text-primary);
+  background: var(--rp-surface-raised);
+  border: 1px solid var(--rp-border-control);
+  border-radius: var(--rp-radius-input);
+  font: 500 0.9375rem/1.4 var(--rp-font-sans);
+  cursor: pointer;
+}
+
+.site-header .nav-toggle:focus-visible {
+  outline: 3px solid var(--rp-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 64rem) {
+  .site-header .nav-toggle:not([hidden]) { display: inline-block; }
+  .site-header .nav-toggle:not([hidden])[aria-expanded="false"] + .site-nav { display: none; }
+  .site-header .site-nav { flex-basis: 100%; }
+  .site-header .header-inner { column-gap: 0.5rem; }
+}
+
+@media (max-width: 24rem) {
+  .site-header .brand-sub { display: none; }
+}
