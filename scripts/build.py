@@ -78,7 +78,11 @@ EXAMPLE_CSS = (
 EXAMPLE_RESIZE_JS = (
     "document.querySelectorAll('iframe.example').forEach(f=>{const r=()=>{try{const b=f.contentDocument?.body;"
     "if(b)f.style.height=Math.ceil(b.getBoundingClientRect().height)+'px';}catch{}};"
-    "const w=()=>{r();if(window.ResizeObserver&&f.contentDocument?.body)new ResizeObserver(r).observe(f.contentDocument.body);};"
+    "const w=()=>{r();const d=f.contentDocument;if(d&&!d._rpFrag){d._rpFrag=1;"
+    "d.addEventListener('click',e=>{const a=e.target instanceof Element&&e.target.closest('a[href^=\"#\"]');"
+    "if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1),t=id&&d.getElementById(id);"
+    "if(t){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus();t.scrollIntoView();}});}"
+    "if(window.ResizeObserver&&d?.body)new ResizeObserver(r).observe(d.body);};"
     "f.onload=w;if(f.contentDocument?.readyState==='complete')w();});"
 )
 
@@ -700,11 +704,11 @@ def compact_js(js: str) -> str:
 
 
 def compact_html(doc: str) -> str:
-    parts = re.split(r"(<pre\b[^>]*>.*?</pre>|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>)", doc, flags=re.S | re.I)
+    parts = re.split(r'(<pre\b[^>]*>.*?</pre>|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|srcdoc="[^"]*")', doc, flags=re.S | re.I)
     out = []
     for part in parts:
         low = part.lower()
-        if low.startswith("<pre"):
+        if low.startswith(("<pre", "srcdoc=")):
             out.append(part)
         elif low.startswith("<style"):
             m = re.match(r"(<style\b[^>]*>)(.*?)(</style>)$", part, flags=re.S | re.I)
@@ -737,8 +741,9 @@ MOBILE_TOC_JS = (
 SETUP_COPY_JS = (
     "document.querySelectorAll('[data-copy-code]').forEach(c=>{"
     "const b=c.querySelector('[data-copy-target]'),k=c.querySelector('code'),s=c.querySelector('[role=status]');"
-    "b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(k.textContent).then("
-    "()=>s.textContent='Stylesheet links copied.',()=>{k.parentElement.focus();s.textContent='Select text and copy.';});});"
+    "const fb=()=>{k.parentElement.focus();s.textContent='Select text and copy.';};"
+    "b.hidden=false;b.onclick=()=>{if(!navigator.clipboard?.writeText){fb();return;}"
+    "navigator.clipboard.writeText(k.textContent).then(()=>s.textContent='Stylesheet links copied.',fb);};});"
 )
 
 

@@ -514,7 +514,7 @@ iframe.example {
   color: var(--rp-selected-text);
   font-weight: 600;
 }
-.example-source { margin: -0.75rem 0 1.5rem; }
+.example-source { margin: 0 0 1.5rem; }
 .example-source pre { max-height: 26rem; margin: 0.5rem 0; }
 .source-actions, .setup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0.75rem 0; }
 .source-actions button, .setup-actions button {
@@ -660,13 +660,13 @@ iframe.example {
 
 .foundation-visual-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   gap: 1rem;
 }
 
 .foundation-swatch-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
   gap: 0.75rem;
 }
 
@@ -843,7 +843,14 @@ iframe.example {
 }
 
 @media (max-width: 64rem) {
-  .doc-toc { display: none; }
+  .doc-shell:has(.mobile-toc, .component-jumps) .doc-toc { display: none; }
+
+  .doc-toc {
+    position: static;
+    border-left: 0;
+    border-top: 1px solid var(--rp-border-subtle);
+    padding: 1.25rem 0 0;
+  }
 
   .doc-shell {
     grid-template-columns: minmax(0, 1fr);
