@@ -19,7 +19,7 @@ The lockup is the mark followed by the wordmark "Rapadura Network" as live text.
 | Wordmark | Lexend 600, 1.05rem, tracking -0.01em, in `rp-text-primary` |
 | Sub-site suffix | "/ design" in Lexend 400, 0.9rem, `rp-text-secondary` |
 
-The wordmark is always two words, both capitalised. The community it belongs to is written "PHP Com Rapadura".
+The wordmark is always two words, both capitalized. The community it belongs to is written "PHP Com Rapadura".
 
 ## Space and size
 
@@ -40,7 +40,7 @@ Clear space and minimum sizes are proposals, not yet tested on real surfaces.
 
 ## Never
 
-- Recolour, outline, tilt, stretch or add a shadow to the mark.
+- Recolor, outline, tilt, stretch or add a shadow to the mark.
 - Redraw it, or use the trapezoid without its tile as a logo.
 - Typeset the wordmark in another face or in all caps.
 - Give the mark an accessible name when the wordmark is beside it; there it is decorative.

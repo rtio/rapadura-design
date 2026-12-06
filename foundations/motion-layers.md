@@ -6,7 +6,7 @@ Motion is brief and never required to understand a state. Layers follow one shor
 
 | Custom property | Value | Use |
 |---|---|---|
-| `--rp-duration-fast` | 150ms | Hover and focus responses: background, border and text colour |
+| `--rp-duration-fast` | 150ms | Hover and focus responses: background, border and text color |
 | `--rp-duration-base` | 180ms | The upper bound for a response transition |
 | `--rp-duration-settle` | 700ms | The landing introduction only |
 | `--rp-ease` | ease | The one curve |
@@ -15,7 +15,7 @@ These live in `components/components.css`; they are not in `tokens.json`.
 
 - Name the properties that change. Never `transition: all`.
 - Response transitions run 150 to 180ms. Nothing in the workspace or documentation animates on load.
-- The 700ms settling animation belongs to the landing introduction. Do not carry a stagger into other pages.
+- The 700ms settling animation belongs to the landing introduction. On the community landing page (`rapadura.net`), gentle 17s/29s background sunbeam drift and subtle card hover transforms (`translateY`) run only when `prefers-reduced-motion: no-preference` is satisfied and never add continuous drop-shadow hover painting or scroll-blocking reveals on workspace or reading surfaces. Do not carry landing ambient effects or staggers into workspace or documentation pages.
 - No status depends on motion. A pending state is a word and a tone, not a pulse; no invented progress bars or completion percentages.
 - No fabricated spinner on an initial document load. A busy label appears only while a real request is in flight.
 - With `prefers-reduced-motion: reduce` there is no animation, no transition and no smooth scrolling.

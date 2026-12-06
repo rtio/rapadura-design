@@ -152,10 +152,17 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 64rem) {
   .site-header .nav-toggle:not([hidden]) { display: inline-block; }
   .site-header .nav-toggle:not([hidden])[aria-expanded="false"] + .site-nav { display: none; }
-  .site-header .site-nav { flex-basis: 100%; }
+  .site-header .site-nav {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rp-border-subtle);
+  }
+  .site-header .site-nav a { align-items: flex-start; }
   .site-header .header-inner { column-gap: 0.5rem; }
 }
 
 @media (max-width: 24rem) {
-  .site-header .brand-sub { display: none; }
+  .site-header .brand > span { display: flex; flex-wrap: wrap; gap: 0 0.35rem; font-size: 0.95rem; }
 }

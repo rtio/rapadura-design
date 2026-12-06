@@ -1,6 +1,6 @@
 # Badge
 
-A badge is a short status word, with an optional symbol, that never relies on colour.
+A badge is a short status word, with an optional symbol, that never relies on color.
 
 ## Classes
 

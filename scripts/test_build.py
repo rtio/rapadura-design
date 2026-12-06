@@ -14,6 +14,7 @@ import build as builder
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_FILES = {
     "index.html",
+    "404.html",
     "application/index.html",
     "landing/index.html",
     "specimens/application.html",
@@ -68,7 +69,7 @@ class DesignSiteBuildTest(unittest.TestCase):
 
     def test_internal_links_and_assets_resolve(self):
         html_files = [p for p in self.out.rglob("*.html") if p.is_file()]
-        self.assertEqual(len(html_files), 25)
+        self.assertEqual(len(html_files), 26)
 
         for page in html_files:
             content = page.read_text(encoding="utf-8")
@@ -97,7 +98,7 @@ class DesignSiteBuildTest(unittest.TestCase):
             built = (self.out / rel).read_text(encoding="utf-8")
             self.assertNotIn("data:font/woff2;base64,", built)
             self.assertIn("/assets/fonts/lexend-latin.woff2", built)
-            self.assertIn('<header class="site-header">', built)
+            self.assertIn('<header class="site-header"', built)
             self.assertIn('href="/assets/header.css"', built)
             self.assertNotIn("rp-specimen-bar", built)
             self.assertIn("max-width:var(--rp-container-reading);margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
@@ -148,7 +149,9 @@ class DesignSiteBuildTest(unittest.TestCase):
             self.assertIsNotNone(header, page.relative_to(self.out))
             self.assertIn('href="/assets/tokens.css"', text)
             self.assertIn('href="/assets/header.css"', text)
-            self.assertEqual(len(re.findall(r'aria-current="page"', header.group(0))), 1, page.relative_to(self.out))
+            rel = page.relative_to(self.out).as_posix()
+            expected_current = 0 if rel == "404.html" else 1
+            self.assertEqual(len(re.findall(r'aria-current="page"', header.group(0))), expected_current, rel)
             shape = re.sub(r' aria-current="page"| data-rp-theme="marketing"', "", header.group(0))
             nav_shapes.add(shape)
         self.assertEqual(len(nav_shapes), 1, "header markup differs between pages")
@@ -314,13 +317,54 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertEqual(seen, set(styles), "the weight table and tokens.json list different text styles")
 
     def test_component_type_values_come_from_the_text_styles(self):
-        """Font sizes written in components.css must exist in tokens.json (plus the brand lockup sizes)."""
+        """Font sizes written in components.css must exist in tokens.json (plus the disclosure glyph)."""
         tokens = builder.load_tokens(ROOT)
         scale = {style["fontSize"] for style in builder.text_styles(tokens).values()}
-        lockup = {"1.05rem", "0.9rem", "1.25rem"}  # wordmark, its suffix, the disclosure glyph
+        glyphs = {"1.25rem"}  # disclosure '+' glyph
         css = re.sub(r"clamp\([^)]*\)", "", (ROOT / "components" / "components.css").read_text(encoding="utf-8"))
         for size in set(re.findall(r"font-size:\s*([0-9.]+rem)", css)):
-            self.assertIn(size, scale | lockup, f"components.css uses {size}, which is not a text style size")
+            self.assertIn(size, scale | glyphs, f"components.css uses {size}, which is not a text style size")
+
+    def test_standalone_and_footer_links_hold_44px_in_both_dimensions(self):
+        components_css = (ROOT / "components" / "components.css").read_text(encoding="utf-8")
+        standalone = re.search(r"\.rp-link--standalone\s*\{([^}]+)\}", components_css)
+        self.assertIsNotNone(standalone)
+        self.assertIn("min-height: var(--rp-control-height)", standalone.group(1))
+        self.assertIn("min-width: var(--rp-control-height)", standalone.group(1))
+
+        site_css = (ROOT / "site" / "style.css").read_text(encoding="utf-8")
+        footer = re.search(r"\.footer-links a\s*\{([^}]+)\}", site_css)
+        self.assertIsNotNone(footer)
+        self.assertIn("min-height: var(--rp-control-height)", footer.group(1))
+        self.assertIn("min-width: var(--rp-control-height)", footer.group(1))
+        self.assertIn("text-decoration: underline", footer.group(1))
+
+    def test_accessibility_and_markup_contracts(self):
+        landing_doc = (self.out / "landing" / "index.html").read_text(encoding="utf-8")
+        for pre in re.findall(r"<pre\b[^>]*>", landing_doc):
+            self.assertIn('tabindex="0"', pre)
+            self.assertIn('role="region"', pre)
+        screens_doc = (self.out / "components" / "screens" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("On this page", screens_doc)
+        ws = (ROOT / "components" / "WorkspaceScreen" / "example.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'<div class="rp-table-wrap"[^>]*tabindex="0"[^>]*role="region"', ws)), 2)
+        self.assertEqual(len(re.findall(r"<caption>", ws)), 2)
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("hero-eyebrow", home)
+        llms = (self.out / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("/foundations/tokens/", llms)
+        self.assertIn("/components/screens/", llms)
+        not_found = (self.out / "404.html").read_text(encoding="utf-8")
+        self.assertIn("Page not found", not_found)
+        self.assertNotIn('order: -1', (ROOT / "site" / "style.css").read_text(encoding="utf-8"))
+        app_spec = (ROOT / "application-design-system.html").read_text(encoding="utf-8")
+        self.assertIn('id="skin-auto"', app_spec)
+        self.assertIn('autocomplete="new-password"', app_spec)
+        confirm = (ROOT / "components" / "Confirmation" / "example.html").read_text(encoding="utf-8")
+        self.assertEqual(confirm.count("<div"), confirm.count("</div>"))
+        heading_ex = (ROOT / "components" / "Heading" / "example.html").read_text(encoding="utf-8")
+        self.assertLessEqual(len(re.findall(r"<h1\b", heading_ex)), 1)
+        self.assertNotIn("rp-eyebrow", heading_ex)
 
     def test_artifact_fits_kubernetes_configmap_budget(self):
         binary_data = {}

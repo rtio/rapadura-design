@@ -112,9 +112,10 @@ button,summary{cursor:pointer}
 :focus-visible{outline:3px solid var(--ring,#b5541c);outline-offset:3px}
 .intro,.caption,.footnote{font-size:.82rem;color:var(--muted-foreground,#6f6357);max-width:74ch}
 .intro{margin-bottom:14px}
-.chooser{display:inline-flex;align-items:center;min-height:44px;margin:0 18px 12px 6px;font-size:.9rem}
-input[name="skin"]{accent-color:var(--primary,#b5541c)}
+.chooser{display:inline-flex;align-items:center;min-height:44px;margin:0 18px 12px 6px;font-size:.9rem;cursor:pointer}
+input[name="skin"]{width:24px;height:24px;vertical-align:middle;accent-color:var(--primary,#b5541c);cursor:pointer}
 .catalog{--s-page:#fcfaf6;--s-panel:#f5efe6;--s-text:#221a13;--s-muted:#6f6357;--s-border:#d8ccbb;--s-control:#8c7b68;--s-code:#f3ece2;--s-link:#b5541c;--s-selected:#f3e2c9;--s-selected-text:#221a13;--s-success:#28613e;--s-success-bg:#e9f2e9;--s-warning:#875000;--s-warning-bg:#fff1d5;--s-error:#9e352a;--s-error-bg:#fbece7;--s-info:#245e78;--s-info-bg:#e9f1f5}
+@media(prefers-color-scheme:dark){#skin-auto:checked~.catalog{--s-page:#171310;--s-panel:#1d1814;--s-text:#efe7db;--s-muted:#a69886;--s-border:#3d322a;--s-control:#857461;--s-code:#1b1613;--s-link:#e8884a;--s-selected:#3b2416;--s-selected-text:#f3e2c9;--s-success:#a2d5ac;--s-success-bg:#203126;--s-warning:#f1ca79;--s-warning-bg:#352b19;--s-error:#ffb4a7;--s-error-bg:#39221d;--s-info:#9dcfe5;--s-info-bg:#1e2d34}}
 #skin-dark:checked~.catalog{--s-page:#171310;--s-panel:#1d1814;--s-text:#efe7db;--s-muted:#a69886;--s-border:#3d322a;--s-control:#857461;--s-code:#1b1613;--s-link:#e8884a;--s-selected:#3b2416;--s-selected-text:#f3e2c9;--s-success:#a2d5ac;--s-success-bg:#203126;--s-warning:#f1ca79;--s-warning-bg:#352b19;--s-error:#ffb4a7;--s-error-bg:#39221d;--s-info:#9dcfe5;--s-info-bg:#1e2d34}
 .catalog>details{border-top:1px solid var(--border,#d8ccbb);padding-top:10px;margin-top:16px}
 .catalog>details:first-child{margin-top:0}
@@ -149,7 +150,7 @@ input[name="skin"]{accent-color:var(--primary,#b5541c)}
 .notice.error{color:var(--s-error);background:var(--s-error-bg)}
 .notice.neutral{color:var(--s-muted);background:var(--s-panel)}
 .notice strong{font-weight:600}
-.notice a{color:inherit;display:inline-block;margin-top:7px}
+.notice a{color:inherit;display:inline-flex;align-items:center;min-height:44px;margin-top:4px;margin-bottom:-8px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .stat{border-bottom:1px solid var(--s-border);padding-bottom:12px}
 .stat strong{font-size:1.3rem;font-weight:600;display:block}
@@ -180,7 +181,8 @@ input[name="skin"]{accent-color:var(--primary,#b5541c)}
 .error-text{font-size:.8rem;color:var(--s-error);margin-top:7px}
 .context{display:flex;flex-wrap:wrap;gap:8px 20px;padding-bottom:14px;border-bottom:1px solid var(--s-border);margin-bottom:16px;color:var(--s-muted);font-size:.8rem}
 .plan,.confirm{padding:14px;border:1px solid var(--s-border);border-radius:8px;margin-top:16px}
-.plan>summary,.confirm>summary{min-height:44px;font-weight:500}
+.plan>summary,.confirm>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:500}
+.plan[open]>summary,.confirm[open]>summary{margin-bottom:4px}
 .confirm p{margin-top:12px}
 .facts{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:10px 16px;margin:14px 0 0;font-size:.82rem}
 .facts dt{color:var(--s-muted)}
@@ -219,7 +221,8 @@ h1,h2,h3,h4,strong,b{font-weight:600}.specimen-title{margin:0 0 .75rem;font-size
 <main>
 <h1 class="specimen-title">Application visual specimen</h1>
 <p class="intro">The landing identity, extended across account work, approvals, secrets, documentation and authorization. Every example is synthetic. This design reference sends no application requests and changes no permissions.</p>
-<input type="radio" name="skin" id="skin-light" checked><label class="chooser" for="skin-light">Workspace light</label>
+<input type="radio" name="skin" id="skin-auto" checked><label class="chooser" for="skin-auto">Follow OS preference</label>
+<input type="radio" name="skin" id="skin-light"><label class="chooser" for="skin-light">Workspace light</label>
 <input type="radio" name="skin" id="skin-dark"><label class="chooser" for="skin-dark">Workspace dark</label>
 <div class="catalog">
 <details open id="account">
@@ -270,7 +273,7 @@ h1,h2,h3,h4,strong,b{font-weight:600}.specimen-title{margin:0 0 .75rem;font-size
 <div class="context"><span>App: oficina.example</span><span>App de contêiner · exemplo</span></div><h2>Definir um segredo</h2>
 <p>O app recebe o segredo em execução. O build não recebe o valor. Depois de salvar, ninguém pode consultar o valor pela interface.</p>
 <label class="field-label" for="demo-key">Nome</label><input class="field" id="demo-key" value="MAIL_PASSWORD" spellcheck="false" autocomplete="off" aria-describedby="key-hint"><p class="hint" id="key-hint">Letras maiúsculas, números e sublinhado; comece com uma letra.</p>
-<label class="field-label" for="demo-value">Novo valor</label><input class="field" type="password" id="demo-value" autocomplete="off" spellcheck="false" aria-describedby="value-hint" placeholder="Use apenas um valor fictício"><p class="hint" id="value-hint">Demonstração local. Nenhum valor é enviado, salvo ou mostrado de volta.</p>
+<label class="field-label" for="demo-value">Novo valor</label><input class="field" type="password" id="demo-value" autocomplete="new-password" spellcheck="false" aria-describedby="value-hint" placeholder="Use apenas um valor fictício"><p class="hint" id="value-hint">Demonstração local. Nenhum valor é enviado, salvo ou mostrado de volta.</p>
 <div class="actions"><button class="button" type="button" data-secret-demo>Definir segredo</button></div>
 <div class="notice neutral"><strong>Exemplo de resultado: salvo para a próxima publicação.</strong><p>Não diga “Aplicado” quando o app ainda não recebeu a mudança. Em um app compartilhado, o pedido também pode esperar aprovação.</p></div>
 <dl class="facts"><dt>Nome</dt><dd><code>MAIL_PASSWORD</code></dd><dt>Fingerprint</dt><dd><code>0123456789ab</code> · exemplo sintético</dd><dt>Valor salvo</dt><dd>Não disponível para leitura</dd></dl>

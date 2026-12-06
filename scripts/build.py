@@ -37,12 +37,23 @@ SHARED_FONT_CSS = (
 
 FOUNDATIONS = [
     ("logo", "Logo", "The block mark, the lockup, clear space and what never to do."),
-    ("color", "Colour", "Palette, themes, surfaces, caramel rules, feedback pairs and measured contrast."),
+    ("color", "Color", "Palette, themes, surfaces, caramel rules, feedback pairs and measured contrast."),
     ("typography", "Typography", "Lexend, the weight ladder, the scale, setting type and case."),
     ("shape-space-layout", "Shape, space and layout", "Radii, hairlines instead of shadows, spacing, density, shells and breakpoints."),
     ("motion-layers", "Motion and layers", "Brief response transitions, reduced motion and the one layer ladder."),
     ("voice", "Voice", "Portuguese, sentence case, buttons that name the outcome and exact outcome vocabulary."),
     ("accessibility", "Accessibility", "Contrast, keyboard and focus, targets, forms, status messages, reflow and motion."),
+]
+
+HOME_ROLE_TOKENS = [
+    "rp-surface-page",
+    "rp-surface-raised",
+    "rp-surface-shell",
+    "rp-text-primary",
+    "rp-text-secondary",
+    "rp-link",
+    "rp-link-strong",
+    "rp-focus",
 ]
 
 HOME_TYPE_STYLES = [
@@ -65,13 +76,10 @@ EXAMPLE_CSS = (
 )
 
 EXAMPLE_RESIZE_JS = (
-    "(function(){function fit(f){try{var b=f.contentDocument&&f.contentDocument.body;"
-    "if(b){f.style.height=Math.ceil(b.getBoundingClientRect().height)+'px';}}catch(e){}}"
-    "document.querySelectorAll('iframe.example').forEach(function(f){function watch(){fit(f);"
-    "if('ResizeObserver' in window&&f.contentDocument&&f.contentDocument.body){"
-    "new ResizeObserver(function(){fit(f);}).observe(f.contentDocument.body);}}"
-    "f.addEventListener('load',watch);"
-    "if(f.contentDocument&&f.contentDocument.readyState==='complete'){watch();}});})();"
+    "document.querySelectorAll('iframe.example').forEach(f=>{const r=()=>{try{const b=f.contentDocument?.body;"
+    "if(b)f.style.height=Math.ceil(b.getBoundingClientRect().height)+'px';}catch{}};"
+    "const w=()=>{r();if(window.ResizeObserver&&f.contentDocument?.body)new ResizeObserver(r).observe(f.contentDocument.body);};"
+    "f.onload=w;if(f.contentDocument?.readyState==='complete')w();});"
 )
 
 TOKEN_FAMILIES = [
@@ -281,6 +289,7 @@ def render_markdown(md_text: str) -> tuple[str, str, str, list[tuple[int, str, s
     i = start
     n = len(lines)
     table_count = 0
+    last_heading = ""
 
     while i < n:
         line = lines[i]
@@ -300,7 +309,11 @@ def render_markdown(md_text: str) -> tuple[str, str, str, list[tuple[int, str, s
             if i < n:
                 i += 1
             lang_attr = f' class="language-{html.escape(lang, quote=True)}"' if lang else ""
-            out.append(f"<pre><code{lang_attr}>{html.escape(chr(10).join(code_lines))}</code></pre>")
+            code_label = f"{last_heading} code example" if last_heading else "Code example"
+            out.append(
+                f'<pre tabindex="0" role="region" aria-label="{html.escape(code_label, quote=True)}">'
+                f"<code{lang_attr}>{html.escape(chr(10).join(code_lines))}</code></pre>"
+            )
             continue
 
         heading = re.match(r"^(#{1,4})\s+(.*)$", line)
@@ -309,9 +322,11 @@ def render_markdown(md_text: str) -> tuple[str, str, str, list[tuple[int, str, s
             raw_text = heading.group(2).strip()
             if level == 1 and title == "Specification":
                 title = raw_text
+                last_heading = raw_text
                 i += 1
                 continue
             sid = slugify(raw_text, seen_slugs)
+            last_heading = re.sub(r"`([^`]+)`", r"\1", raw_text)
             if level in (2, 3):
                 toc.append((level, sid, raw_text))
             out.append(f'<h{level} id="{sid}">{render_inline(raw_text)}</h{level}>')
@@ -332,8 +347,13 @@ def render_markdown(md_text: str) -> tuple[str, str, str, list[tuple[int, str, s
                 padded = row + [""] * (len(headers) - len(row))
                 tds = "".join(f"<td>{render_inline(c)}</td>" for c in padded[: len(headers)])
                 body_rows.append(f"<tr>{tds}</tr>")
+            table_label = (
+                f"{last_heading} table {table_count}"
+                if last_heading and last_heading != title
+                else f"Specification table {table_count}"
+            )
             out.append(
-                f'<div class="table-wrap" tabindex="0" role="region" aria-label="Specification table {table_count}">'
+                f'<div class="table-wrap" tabindex="0" role="region" aria-label="{html.escape(table_label, quote=True)}">'
                 f"<table><thead><tr>{th_html}</tr></thead><tbody>{''.join(body_rows)}</tbody></table></div>"
             )
             continue
@@ -429,7 +449,7 @@ def page_header(current: str, marketing: bool = False) -> str:
 
     theme = ' data-rp-theme="marketing"' if marketing else ""
     return f"""<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"{theme}>
+<header class="site-header" aria-label="Design system header"{theme}>
   <div class="container header-inner">
     <a class="brand" href="/">{BRAND_SVG}<span>Rapadura Network <span class="brand-sub">/ design</span></span></a>
     <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="design-nav">Menu</button>
@@ -439,27 +459,10 @@ def page_header(current: str, marketing: bool = False) -> str:
       {nav_link('/components/', 'Components', 'components')}
       {nav_link('/application/', 'Application', 'application')}
       {nav_link('/landing/', 'Landing', 'landing')}
-      {nav_link('/specimens/application.html', 'App specimen', 'app-specimen')}
-      {nav_link('/specimens/landing.html', 'Landing specimen', 'landing-specimen')}
     </nav>
   </div>
 </header>
-<script>
-(() => {{
-  const button = document.querySelector('.nav-toggle');
-  button.hidden = false;
-  button.addEventListener('click', () => {{
-    button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') === 'false'));
-  }});
-  const nav = document.getElementById('design-nav');
-  nav.parentElement.addEventListener('keydown', event => {{
-    if (event.key === 'Escape' && button.offsetWidth && button.getAttribute('aria-expanded') === 'true') {{
-      button.setAttribute('aria-expanded', 'false');
-      button.focus();
-    }}
-  }});
-}})();
-</script>"""
+<script>(()=>{{const b=document.querySelector('.nav-toggle'),n=b.nextElementSibling,s='aria-expanded',g=()=>b.getAttribute(s)==='true';b.hidden=false;b.onclick=()=>b.setAttribute(s,!g());n.parentNode.onkeydown=e=>{{if(e.key==='Escape'&&b.offsetWidth&&g()){{b.setAttribute(s,false);b.focus();}}}};document.addEventListener('click',e=>{{if(g()&&!n.parentNode.contains(e.target))b.setAttribute(s,false);}});}})();</script>"""
 
 
 def page_footer() -> str:
@@ -503,12 +506,14 @@ def palette_names(tokens: dict) -> list[str]:
     return [t["name"] for t in tokens["color"]["tokens"] if t["usage"].startswith("Palette.")]
 
 
-def role_table(tokens: dict, *, with_usage: bool) -> str:
+def role_table(tokens: dict, *, with_usage: bool, names: list[str] | None = None) -> str:
     themes = tokens["color"]["themes"]
     palette = set(palette_names(tokens))
     rows = []
     for token in tokens["color"]["tokens"]:
         if token["name"] in palette:
+            continue
+        if names is not None and token["name"] not in names:
             continue
         cells = "".join(f"<td>{color_cell(resolve_color(tokens, token['name'], t['id']))}</td>" for t in themes)
         usage = f"<td>{html.escape(token['usage'])}</td>" if with_usage else ""
@@ -540,7 +545,7 @@ def type_rows(tokens: dict, names: list[str] | None = None) -> str:
 
 def render_home(tokens: dict) -> str:
     swatches = color_swatches(tokens, palette_names(tokens))
-    roles = role_table(tokens, with_usage=False)
+    roles = role_table(tokens, with_usage=True, names=HOME_ROLE_TOKENS)
     home_type = type_rows(tokens, HOME_TYPE_STYLES)
 
     return f"""{page_head(
@@ -550,10 +555,9 @@ def render_home(tokens: dict) -> str:
     )}
 <body>
 {page_header('home', marketing=True)}
-<main id="main">
+<main id="main" aria-label="Design system overview">
   <section class="hero" data-rp-theme="marketing">
     <div class="container">
-      <p class="hero-eyebrow">Rapadura Network · Visual Design System</p>
       <h1>One identity across expressive landing and calm workspace.</h1>
       <p class="hero-lead">Molasses, cane, caramel and self-hosted Lexend adapted for community discovery, readable documentation and high-trust operational surfaces.</p>
       <div class="actions">
@@ -568,12 +572,12 @@ def render_home(tokens: dict) -> str:
     <div class="container">
       <div class="section-head">
         <h2>Start here</h2>
-        <p>Specifications define tokens, screen contracts, state vocabulary and accessibility rules. Specimens show synthetic interactive layouts with zero backend requests.</p>
+        <p>Tokens in <code>tokens.json</code> feed two compatible implementations: reference HTML/CSS (<code>rp-</code>) documented here, and adapted React/Catalyst components under <code>frontend/src/ui/</code> in <code>rtio/rapadura</code>.</p>
       </div>
-      <div class="card-grid">
+      <div class="card-grid card-grid--balanced">
         <article class="card">
           <h3>Foundations</h3>
-          <p>Logo, colour, typography, shape and space, motion and layers, voice and accessibility, plus every token rendered from <code>tokens.json</code>.</p>
+          <p>Logo, color, typography, shape and space, motion and layers, voice and accessibility, plus every token compiled from <code>tokens.json</code>.</p>
           <div class="card-links">
             <a href="/foundations/">Read foundations</a>
             <a href="/foundations/tokens/">All tokens</a>
@@ -581,37 +585,30 @@ def render_home(tokens: dict) -> str:
         </article>
         <article class="card">
           <h3>Components</h3>
-          <p>Reference HTML and CSS for buttons, status, forms, surfaces, data, navigation and code, each shown live with its guidelines, and two composed screens.</p>
+          <p>Reference HTML and CSS for buttons, status, forms, surfaces, data, navigation and code, shown live in light and dark themes beside composed screens.</p>
           <div class="card-links">
             <a href="/components/">Browse components</a>
             <a href="/components/screens/">See the screens</a>
           </div>
         </article>
         <article class="card">
-          <h3>Application-wide specification</h3>
-          <p>Light and dark workspace roles, shell architecture, account inventory, approvals, write-only secrets, documentation, OAuth consent, errors and public status contracts.</p>
+          <h3>Application specification</h3>
+          <p>Light and dark workspace roles, shell architecture, account inventory, approvals, write-only secrets, OAuth consent, errors and public status contracts.</p>
           <div class="card-links">
             <a href="/application/">Read specification</a>
-            <a href="/specimens/application.html">View specimen</a>
+            <a href="/components/screens/#workspacescreen">WorkspaceScreen</a>
           </div>
         </article>
         <article class="card">
           <h3>Landing foundations</h3>
-          <p>Original Rapadura Network brand primitives, palette contrast measurements, expressive display type scale and community directory layout foundations.</p>
+          <p>Rapadura Network brand primitives, measured contrast, expressive display type scale, cane publishing band and community directory layout rules.</p>
           <div class="card-links">
             <a href="/landing/">Read foundations</a>
-            <a href="/specimens/landing.html">View specimen</a>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Implementation boundary</h3>
-          <p>This repository owns the specifications, tokens, reference components and this site. First-party React and adapted Catalyst components stay in <code>rtio/rapadura</code> under <code>frontend/src/ui/</code>.</p>
-          <div class="card-links">
-            <a href="{REPO_URL}">rtio/rapadura-design</a>
-            <a href="https://agents.rapadura.net/docs/">Member docs</a>
+            <a href="/components/screens/#landingscreen">LandingScreen</a>
           </div>
         </article>
       </div>
+      <p class="section-more">Machine files &amp; prototypes: <a href="/assets/tokens.css">tokens.css</a> · <a href="{REPO_URL}/blob/main/tokens.json">tokens.json</a> · <a href="{REPO_URL}/blob/main/DESIGN.md">DESIGN.md</a> · <a href="/specimens/application.html">App specimen (archive)</a> · <a href="/specimens/landing.html">Landing specimen (archive)</a></p>
     </div>
   </section>
 
@@ -647,10 +644,12 @@ def render_home(tokens: dict) -> str:
   <section class="section" id="roles">
     <div class="container">
       <div class="section-head">
-        <h2>Semantic roles and feedback</h2>
+        <h2>Core semantic roles</h2>
         <p>Workspace surfaces follow the visitor's OS light/dark preference. Marketing surfaces apply <code>data-rp-theme="marketing"</code>.</p>
       </div>
       {roles}
+      <p class="section-more"><a href="/foundations/tokens/#roles">View all 34 semantic color roles across themes</a></p>
+      <h3 class="notice-heading">Semantic feedback</h3>
       <div class="notice-grid" role="group" aria-label="Semantic feedback samples">
         <div class="notice success"><strong>✓ Success · applied &amp; verified</strong><p>Use only when an authoritative receipt confirms the change is live.</p></div>
         <div class="notice warning"><strong>◷ Attention · waiting</strong><p>Pending approvals, held builds and queued work keep distinct labels.</p></div>
@@ -680,6 +679,69 @@ def render_home(tokens: dict) -> str:
 """
 
 
+_BLOCK_RE = re.compile(
+    r"(</?(?:!doctype|html|head|body|header|footer|main|nav|section|article|aside|div|ul|ol|li|dl|dt|dd|table|thead|tbody|tfoot|tr|th|td|caption|colgroup|col|figure|figcaption|details|summary|h[1-6]|p|iframe|meta|link|title|form|fieldset|legend|select|option|optgroup|svg|g|path|rect|circle|line|polyline|polygon)\b[^>]*>)",
+    re.I,
+)
+
+
+def compact_css(css: str) -> str:
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"[ \t]*\n[ \t]*", "", css)
+    css = re.sub(r"\s*([{};,])\s*", r"\1", css)
+    css = re.sub(r":\s+(?!dark\))", ":", css)
+    css = re.sub(r";\}", "}", css)
+    return css
+
+
+def compact_js(js: str) -> str:
+    lines = [re.sub(r"^\s*//.*$", "", ln).strip() for ln in js.splitlines()]
+    return " ".join(ln for ln in lines if ln)
+
+
+def compact_html(doc: str) -> str:
+    parts = re.split(r"(<pre\b[^>]*>.*?</pre>|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>)", doc, flags=re.S | re.I)
+    out = []
+    for part in parts:
+        low = part.lower()
+        if low.startswith("<pre"):
+            out.append(part)
+        elif low.startswith("<style"):
+            m = re.match(r"(<style\b[^>]*>)(.*?)(</style>)$", part, flags=re.S | re.I)
+            out.append(m.group(1) + compact_css(m.group(2)) + m.group(3) if m else part)
+        elif low.startswith("<script"):
+            m = re.match(r"(<script\b[^>]*>)(.*?)(</script>)$", part, flags=re.S | re.I)
+            out.append(m.group(1) + compact_js(m.group(2)) + m.group(3) if m else part)
+        else:
+            p = re.sub(r"<!--.*?-->", "", part, flags=re.S)
+            p = re.sub(r"[ \t]+", " ", p)
+            p = re.sub(r"[ \t]*\n+[ \t]*", "\n", p)
+            p = re.sub(_BLOCK_RE.pattern + r"\n+", r"\1", p, flags=re.I)
+            p = re.sub(r"\n+(?=" + _BLOCK_RE.pattern + r")", "", p, flags=re.I)
+            p = p.replace("\n", " ")
+            out.append(p)
+    return "".join(out)
+
+
+MOBILE_TOC_JS = (
+    "(()=>{const l=document.querySelector('.doc-toc ul'),a=document.querySelector('.doc-article');"
+    "if(!l||!a||a.querySelector('.component-jumps'))return;"
+    "const k=a.querySelector('.specimen-banner')||a.querySelector('.doc-meta')||a.querySelector('h1');"
+    "if(!k)return;const m=document.createElement('nav');m.className='component-jumps mobile-toc';"
+    "m.setAttribute('aria-label','On this page');const d=document.createElement('details'),"
+    "s=document.createElement('summary');s.textContent='On this page';d.append(s,l.cloneNode(true));"
+    "m.appendChild(d);k.after(m);})();"
+)
+
+
+SETUP_COPY_JS = (
+    "document.querySelectorAll('[data-copy-code]').forEach(c=>{"
+    "const b=c.querySelector('[data-copy-target]'),k=c.querySelector('code'),s=c.querySelector('[role=status]');"
+    "b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(k.textContent).then("
+    "()=>s.textContent='Stylesheet links copied.',()=>{k.parentElement.focus();s.textContent='Select text and copy.';});});"
+)
+
+
 def render_spec_page(
     md_text: str,
     *,
@@ -687,6 +749,8 @@ def render_spec_page(
     canonical_path: str,
     crumb: str,
     description: str,
+    screen_href: str,
+    screen_label: str,
     specimen_href: str,
     specimen_label: str,
 ) -> str:
@@ -703,7 +767,7 @@ def render_spec_page(
     return f"""{page_head(f'{title} — Rapadura Design System', description, canonical_path)}
 <body>
 {page_header(nav_key)}
-<main id="main" class="container doc-shell">
+<main id="main" aria-label="{html.escape(title, quote=True)}" class="container doc-shell">
   <article class="doc-article">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Design System</a>
@@ -714,10 +778,13 @@ def render_spec_page(
     {meta_html}
     <div class="specimen-banner">
       <div>
-        <strong>Interactive visual specimen</strong>
-        <p>Inspect synthetic light, dark and marketing examples alongside this specification.</p>
+        <strong>Reference screen components</strong>
+        <p>Inspect the canonical light and dark screen markup, or compare with the archived prototype.</p>
       </div>
-      <a class="btn" href="{specimen_href}">{html.escape(specimen_label)}</a>
+      <div class="specimen-banner__actions">
+        <a class="btn" href="{screen_href}">{html.escape(screen_label)}</a>
+        <a href="{specimen_href}">{html.escape(specimen_label)}</a>
+      </div>
     </div>
     {body_html}
   </article>
@@ -729,6 +796,7 @@ def render_spec_page(
   </aside>
 </main>
 {page_footer()}
+{f"<script>{MOBILE_TOC_JS}</script>" if toc_items else ""}
 </body>
 </html>
 """
@@ -739,12 +807,16 @@ def transform_specimen(
     *,
     nav_key: str,
     canonical_path: str,
+    crumb: str,
+    canonical_target: str,
+    canonical_label: str,
 ) -> str:
     """Adapt a standalone HTML specimen for serving from design.rapadura.net."""
+    updated = re.sub(r"/\*[^*]*Embedded Lexend font license.*?\*/\s*", "", raw_html, count=1, flags=re.S)
     updated = re.sub(
         r'@font-face\{[^}]*data:font/woff2;base64,[^}]*\}',
         SHARED_FONT_CSS,
-        raw_html,
+        updated,
         count=1,
     )
 
@@ -765,13 +837,40 @@ def transform_specimen(
         '--foreground:#efe7db;--muted-foreground:#a69886;--border:#3d322a;'
         '--ring:#e8884a;--primary:#e8884a}}'
         'html,body{background:inherit}'
-        'main{width:100%;max-width:var(--rp-container-reading);margin:0 auto;padding:2rem 1.25rem 3.5rem}'
+        'body{min-height:100vh;display:flex;flex-direction:column}'
+        'main{flex:1;width:100%;max-width:var(--rp-container-reading);margin:0 auto;padding:2rem 1.25rem 3.5rem}'
+        '.specimen-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 .4rem;font-size:.875rem;color:var(--rp-text-secondary);margin-bottom:1rem}'
+        '.specimen-crumb a{display:inline-flex;align-items:center;min-height:36px;color:var(--rp-link)}'
+        '.specimen-archive{margin:0 0 1.25rem;padding:.9rem 1rem;border:1px solid var(--rp-border-subtle);border-radius:var(--rp-radius-input);background:var(--rp-surface-raised);color:var(--rp-text-secondary);font-size:.9rem}'
+        '.specimen-archive strong{color:var(--rp-text-primary);font-weight:600}'
+        '.specimen-archive a{color:var(--rp-link-strong);font-weight:500}'
+        '.site-footer{border-top:1px solid var(--rp-border-subtle);background:var(--rp-surface-shell);padding:1.75rem 0;font-size:.875rem;color:var(--rp-text-secondary)}'
+        '.site-footer .container{width:100%;max-width:var(--rp-container-reading);margin:0 auto;padding:0 1.25rem}'
+        '.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem}'
+        '.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;margin:0;padding:0}'
+        '.footer-links a{color:var(--rp-link-strong);min-height:44px;min-width:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}'
+        '.site-footer a{color:var(--rp-link-strong)}'
         '</style>'
     )
     updated = updated.replace("</head>", head_inject + "\n</head>", 1)
     # The same header as every other page, so nothing moves when navigating to a specimen.
     updated = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + page_header(nav_key), updated, count=1)
-    updated = re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', updated, count=1)
+    archive_intro = (
+        '<nav class="specimen-crumb" aria-label="Breadcrumb"><a href="/">Design System</a>'
+        f'<span aria-hidden="true">/</span><span>{html.escape(crumb)}</span></nav>'
+        '<aside class="specimen-archive" aria-label="Archive prototype notice">'
+        '<strong>Archived pre-component prototype (November 2026).</strong> '
+        'Retained for design context; canonical tokens and markup live in '
+        f'<a href="{canonical_target}">{html.escape(canonical_label)}</a>.</aside>'
+    )
+    updated = re.sub(
+        r"<main(?![^>]*\bid=)",
+        f'<main id="main" aria-label="{html.escape(crumb, quote=True)}"',
+        updated,
+        count=1,
+    )
+    updated = re.sub(r"(<main[^>]*>)", lambda m: m.group(1) + "\n" + archive_intro, updated, count=1)
+    updated = updated.replace("</body>", page_footer() + "\n</body>", 1)
     return updated
 
 
@@ -786,6 +885,8 @@ def render_doc_page(
     description: str,
     wide: bool = False,
     script: str = "",
+    sibling_nav: str = "",
+    mobile_toc: bool = True,
 ) -> str:
     """A reading page: breadcrumb, one h1, body and an optional table of contents."""
     crumb_html = '<a href="/">Design System</a>'
@@ -810,17 +911,19 @@ def render_doc_page(
         else ""
     )
     shell_class = "container doc-shell" + (" doc-shell-wide" if wide else "") + ("" if toc else " doc-shell-full")
-    script_html = f"\n<script>{script}</script>" if script else ""
+    toc_script = MOBILE_TOC_JS if toc and mobile_toc else ""
+    combined_script = "\n".join(part for part in (toc_script, script) if part)
+    script_html = f"\n<script>{combined_script}</script>" if combined_script else ""
     return f"""{page_head(f'{title} — Rapadura Design System', description, canonical_path)}
 <body>
 {page_header(nav_key)}
-<main id="main" class="{shell_class}">
+<main id="main" aria-label="{html.escape(title, quote=True)}" class="{shell_class}">
   <article class="doc-article">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       {crumb_html}
     </nav>
     <h1>{html.escape(title)}</h1>
-    {body_html}
+    {body_html}{sibling_nav}
   </article>{aside}
 </main>
 {page_footer()}{script_html}
@@ -842,7 +945,7 @@ def render_foundations_index() -> str:
     cards.append(
         card(
             "Tokens",
-            "Every colour, text style, space, radius, size, layer and breakpoint, rendered from tokens.json.",
+            "Every color, text style, space, radius, size, layer and breakpoint, rendered from tokens.json.",
             [("/foundations/tokens/", "See all tokens")],
         )
     )
@@ -858,21 +961,67 @@ def render_foundations_index() -> str:
         nav_key="foundations",
         canonical_path="/foundations/",
         crumbs=[("Foundations", None)],
-        description="Logo, colour, typography, shape, motion, voice and accessibility foundations of the Rapadura design system.",
+        description="Logo, color, typography, shape, motion, voice and accessibility foundations of the Rapadura design system.",
         wide=True,
     )
 
 
-def render_foundation_page(md_text: str, slug: str, description: str) -> str:
+def foundation_visual(slug: str, tokens: dict) -> str:
+    if slug == "logo":
+        return (
+            '<div class="foundation-visual" aria-label="Brand lockup specimens"><div class="foundation-visual-grid">'
+            '<div class="foundation-specimen-card"><span class="type-label">Light &amp; dark reading ground</span>'
+            f'<div class="foundation-specimen-brand">{BRAND_SVG}<span>Rapadura Network <span class="brand-sub">/ design</span></span></div></div>'
+            '<div class="foundation-specimen-card" data-rp-theme="marketing"><span class="type-label">Marketing ground</span>'
+            f'<div class="foundation-specimen-brand">{BRAND_SVG}<span>Rapadura Network</span></div></div>'
+            '<div class="foundation-specimen-card" style="background:var(--rp-surface-inverse);color:var(--rp-text-inverse)"><span class="type-label" style="color:var(--rp-text-inverse-secondary)">Inverse Cane band</span>'
+            f'<div class="foundation-specimen-brand">{BRAND_SVG}<span>Rapadura Network</span></div></div>'
+            '</div></div>'
+        )
+    if slug == "color":
+        dots = "".join(
+            f'<span class="foundation-swatch-pill"><span class="token-dot" style="background:{html.escape(resolve_color(tokens, t["name"], theme_ids(tokens)[0]))}" aria-hidden="true"></span><code>--{html.escape(t["name"])}</code></span>'
+            for t in tokens["color"]["tokens"]
+            if t["name"] in palette_names(tokens)
+        )
+        return f'<div class="foundation-visual" aria-label="Brand palette primitives"><div class="foundation-swatch-row">{dots}</div></div>'
+    if slug == "typography":
+        return f'<div class="foundation-visual" aria-label="Weight ladder and type scale specimens"><div class="type-list">{type_rows(tokens, ["text-display", "text-page-title", "text-section-title", "text-body", "text-code"])}</div></div>'
+    if slug == "shape-space-layout":
+        radii = "".join(
+            f'<div class="foundation-specimen-card"><div class="token-box" style="border-radius:{html.escape(t["value"])}" aria-hidden="true"></div>'
+            f'<code>--{html.escape(t["name"])}</code><span class="type-label">{html.escape(t["value"])}</span></div>'
+            for t in tokens["radius"]["tokens"]
+        )
+        return f'<div class="foundation-visual" aria-label="Shape radius scale"><div class="foundation-visual-grid">{radii}</div></div>'
+    return ""
+
+
+def render_sibling_nav(items: list[tuple[str, str]], current_href: str) -> str:
+    idx = next((i for i, (href, _) in enumerate(items) if href == current_href), -1)
+    if idx < 0:
+        return ""
+    prev_link = f'<a href="{items[idx - 1][0]}">← {html.escape(items[idx - 1][1])}</a>' if idx > 0 else "<span></span>"
+    next_link = (
+        f'<a href="{items[idx + 1][0]}">{html.escape(items[idx + 1][1])} →</a>'
+        if idx + 1 < len(items)
+        else ""
+    )
+    return f'<nav class="sibling-nav" aria-label="Adjacent chapters">{prev_link}{next_link}</nav>'
+
+
+def render_foundation_page(md_text: str, slug: str, description: str, tokens: dict, chapters: list[tuple[str, str]]) -> str:
     title, _, body_html, toc = render_markdown(md_text)
+    visual = foundation_visual(slug, tokens)
     return render_doc_page(
         title=title,
-        body_html=body_html,
+        body_html=visual + body_html,
         toc=toc,
         nav_key="foundations",
         canonical_path=f"/foundations/{slug}/",
         crumbs=[("Foundations", "/foundations/"), (title, None)],
         description=description,
+        sibling_nav=render_sibling_nav(chapters, f"/foundations/{slug}/"),
     )
 
 
@@ -889,7 +1038,7 @@ def token_table(family: dict, label: str, visual) -> str:
     )
 
 
-def render_tokens_page(tokens: dict) -> str:
+def render_tokens_page(tokens: dict, chapters: list[tuple[str, str]]) -> str:
     toc = [(2, "palette", "Palette"), (2, "roles", "Semantic roles"), (2, "type", "Text styles")]
     parts = [
         '<p class="doc-lead">Generated from <code>tokens.json</code>, the single source for every value on this site. '
@@ -929,6 +1078,7 @@ def render_tokens_page(tokens: dict) -> str:
         crumbs=[("Foundations", "/foundations/"), ("Tokens", None)],
         description="Every Rapadura design token: palette, semantic roles per theme, text styles, spacing, radius, sizes, layers and breakpoints.",
         wide=True,
+        sibling_nav=render_sibling_nav(chapters, "/foundations/tokens/"),
     )
 
 
@@ -950,7 +1100,9 @@ def load_components(root: Path) -> tuple[list[str], list[dict]]:
 
 
 def example_frame(component: dict) -> str:
-    script = f"<script>{component['script']}</script>" if component["script"] else ""
+    js = compact_js(component["script"]) if component["script"] else ""
+    script = f"<script>{js}</script>" if js else ""
+    body = compact_html(component["example"])
     document = (
         '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -958,7 +1110,7 @@ def example_frame(component: dict) -> str:
         f"<title>{component['name']}</title>"
         '<link rel="stylesheet" href="/assets/tokens.css">'
         '<link rel="stylesheet" href="/assets/components.css">'
-        f"<style>{EXAMPLE_CSS}</style></head><body>{component['example']}{script}</body></html>"
+        f"<style>{EXAMPLE_CSS}</style></head><body>{body}{script}</body></html>"
     )
     return (
         f'<iframe class="example" title="{html.escape(component["name"])} live example" loading="lazy" '
@@ -976,7 +1128,11 @@ def component_section(component: dict) -> str:
     _, _, summary_html, _ = render_markdown(summary)
     _, _, rest_html, _ = render_markdown(rest)
     rest_html = re.sub(r'<h(\d) id="', rf'<h\1 id="{slug}-', rest_html)
-    rest_html = rest_html.replace('aria-label="Specification table ', f'aria-label="{component["name"]} table ')
+    rest_html = re.sub(
+        r'<div class="table-wrap" tabindex="0" role="region" aria-label="([^"]+)"',
+        rf'<div class="table-wrap" tabindex="0" role="region" aria-label="{html.escape(component["name"], quote=True)} — \1"',
+        rest_html,
+    )
     source = component["example"].rstrip()
     if component["script"]:
         source += "\n<script>\n" + component["script"].rstrip() + "\n</script>"
@@ -990,8 +1146,9 @@ def component_section(component: dict) -> str:
         'The downloaded page includes the example layout and loads its stylesheets from design.rapadura.net.</p>'
         '</details>'
     )
+    fixed_attr = ' data-fixed-theme="marketing"' if component["name"] in ("SiteCard", "LandingScreen") else ""
     return (
-        f'<section class="component" aria-labelledby="{slug}">'
+        f'<section class="component" aria-labelledby="{slug}"{fixed_attr}>'
         f'<h2 id="{slug}">{html.escape(component["name"])}</h2>'
         f"{summary_html}\n{example_frame(component)}\n{source_html}\n{rest_html}</section>"
     )
@@ -1002,11 +1159,11 @@ def component_summary(component: dict) -> str:
     return text.split("\n", 1)[0].strip()
 
 
-def component_jumps(label: str, destinations: list[tuple[str, str]]) -> str:
+def component_jumps(label: str, destinations: list[tuple[str, str]], *, cls: str = "component-jumps") -> str:
     links = "".join(f'<li><a href="#{slug}">{html.escape(name)}</a></li>' for slug, name in destinations)
     return (
-        f'<nav class="component-jumps" aria-label="{label}">'
-        f'<details><summary>{label}</summary><ul>{links}</ul></details></nav>'
+        f'<nav class="{cls}" aria-label="{html.escape(label, quote=True)}">'
+        f'<details><summary>{html.escape(label)}</summary><ul>{links}</ul></details></nav>'
     )
 
 
@@ -1031,7 +1188,10 @@ def render_components_index(groups: list[str], components: list[dict]) -> str:
         '<p>Save <a href="/assets/tokens.css" download>tokens.css</a> and '
         '<a href="/assets/components.css" download>components.css</a> in your site’s '
         '<code>/assets/</code> directory. Add these lines to your page head in order.</p>'
-        f'<pre tabindex="0" aria-label="Stylesheet links"><code>{html.escape(styles, quote=False)}</code></pre>'
+        '<div data-copy-code>'
+        f'<pre tabindex="0" role="region" aria-label="Stylesheet links"><code>{html.escape(styles, quote=False)}</code></pre>'
+        '<div class="setup-actions"><button type="button" data-copy-target hidden>Copy HTML links</button>'
+        '<span role="status"></span></div></div>'
         '<p>For Lexend, put the <a href="/assets/fonts/lexend-latin.woff2" download>Latin</a> and '
         '<a href="/assets/fonts/lexend-latin-ext.woff2" download>extended Latin</a> fonts and '
         '<a href="/assets/fonts/OFL.txt" download>their license</a> in <code>/assets/fonts/</code>.</p>'
@@ -1048,26 +1208,54 @@ def render_components_index(groups: list[str], components: list[dict]) -> str:
         title="Components", body_html=body, toc=[], nav_key="components", canonical_path="/components/",
         crumbs=[("Components", None)],
         description="Live reference components of the Rapadura design system, grouped by family.",
-        wide=True,
+        wide=True, script=SETUP_COPY_JS,
     )
 
 
-def render_component_group(group: str, components: list[dict], example_tools: str) -> str:
+def render_component_group(group: str, groups: list[str], components: list[dict], example_tools: str) -> str:
     members = [c for c in components if c["group"] == group]
     destinations = [(c["name"].lower(), c["name"]) for c in members]
     body = component_jumps("Jump to component", destinations) if len(members) > 1 else ""
     body += "\n".join(component_section(c) for c in members)
+    group_links = [(f"/components/{g.lower()}/", g) for g in groups]
     return render_doc_page(
         title=group,
         body_html=body,
-        toc=[(2, slug, label) for slug, label in destinations] if len(members) > 1 and group != "Screens" else [],
+        toc=[(2, slug, label) for slug, label in destinations] if len(members) > 1 else [],
         nav_key="components",
         canonical_path=f"/components/{group.lower()}/",
         crumbs=[("Components", f"/components/#{group.lower()}"), (group, None)],
         description=f"{group} components of the Rapadura design system, shown live with their guidelines: "
         + ", ".join(c["name"] for c in members) + ".",
-        wide=True, script=EXAMPLE_RESIZE_JS + "\n" + example_tools,
+        wide=True, script=EXAMPLE_RESIZE_JS + " " + example_tools,
+        sibling_nav=render_sibling_nav(group_links, f"/components/{group.lower()}/"),
+        mobile_toc=False,
     )
+
+
+def render_404() -> str:
+    return f"""{page_head(
+        'Page not found — Rapadura Design System',
+        'Requested page was not found on design.rapadura.net.',
+        '/404.html',
+    )}
+<body>
+{page_header('')}
+<main id="main" aria-label="Page not found" class="container doc-shell doc-shell-full">
+  <article class="doc-article">
+    <h1>Page not found</h1>
+    <p class="doc-lead">This page does not exist or moved during a specification update.</p>
+    <div class="actions">
+      <a class="btn" href="/">Design System Overview</a>
+      <a class="btn secondary" href="/foundations/">Foundations</a>
+      <a class="btn secondary" href="/components/">Components</a>
+    </div>
+  </article>
+</main>
+{page_footer()}
+</body>
+</html>
+"""
 
 
 def build(root: Path, out: Path) -> None:
@@ -1078,86 +1266,110 @@ def build(root: Path, out: Path) -> None:
     (out / "landing").mkdir()
     (out / "specimens").mkdir()
     shutil.copytree(root / "assets", out / "assets")
-    shutil.copy2(root / "site" / "style.css", out / "assets" / "style.css")
-    shutil.copy2(root / "site" / "header.css", out / "assets" / "header.css")
-    shutil.copy2(root / "components" / "components.css", out / "assets" / "components.css")
+    (out / "assets" / "style.css").write_text(
+        compact_css((root / "site" / "style.css").read_text(encoding="utf-8")), encoding="utf-8"
+    )
+    (out / "assets" / "header.css").write_text(
+        compact_css((root / "site" / "header.css").read_text(encoding="utf-8")), encoding="utf-8"
+    )
+    (out / "assets" / "components.css").write_text(
+        compact_css((root / "components" / "components.css").read_text(encoding="utf-8")), encoding="utf-8"
+    )
 
     tokens = load_tokens(root)
-    (out / "assets" / "tokens.css").write_text(render_tokens_css(tokens), encoding="utf-8")
+    (out / "assets" / "tokens.css").write_text(compact_css(render_tokens_css(tokens)), encoding="utf-8")
 
-    (out / "index.html").write_text(render_home(tokens), encoding="utf-8")
+    def write_html(path: Path, content: str) -> None:
+        path.write_text(compact_html(content), encoding="utf-8")
+
+    write_html(out / "index.html", render_home(tokens))
 
     pages = ["/foundations/", "/foundations/tokens/", "/components/"]
+    chapters = [(f"/foundations/{slug}/", title) for slug, title, _ in FOUNDATIONS] + [("/foundations/tokens/", "Tokens")]
     (out / "foundations").mkdir()
-    (out / "foundations" / "index.html").write_text(render_foundations_index(), encoding="utf-8")
+    write_html(out / "foundations" / "index.html", render_foundations_index())
     (out / "foundations" / "tokens").mkdir()
-    (out / "foundations" / "tokens" / "index.html").write_text(render_tokens_page(tokens), encoding="utf-8")
+    write_html(out / "foundations" / "tokens" / "index.html", render_tokens_page(tokens, chapters))
     for slug, _, description in FOUNDATIONS:
         md_text = (root / "foundations" / f"{slug}.md").read_text(encoding="utf-8")
         (out / "foundations" / slug).mkdir()
-        (out / "foundations" / slug / "index.html").write_text(
-            render_foundation_page(md_text, slug, description), encoding="utf-8"
+        write_html(
+            out / "foundations" / slug / "index.html",
+            render_foundation_page(md_text, slug, description, tokens, chapters),
         )
         pages.append(f"/foundations/{slug}/")
 
     groups, components = load_components(root)
     (out / "components").mkdir()
-    (out / "components" / "index.html").write_text(render_components_index(groups, components), encoding="utf-8")
-    example_tools = (root / "site" / "example-tools.js").read_text(encoding="utf-8")
+    example_tools = compact_js((root / "site" / "example-tools.js").read_text(encoding="utf-8"))
+    write_html(out / "components" / "index.html", render_components_index(groups, components))
     for group in groups:
         (out / "components" / group.lower()).mkdir()
-        (out / "components" / group.lower() / "index.html").write_text(
-            render_component_group(group, components, example_tools), encoding="utf-8"
+        write_html(
+            out / "components" / group.lower() / "index.html",
+            render_component_group(group, groups, components, example_tools),
         )
         pages.append(f"/components/{group.lower()}/")
 
     app_md = (root / "application.md").read_text(encoding="utf-8")
-    (out / "application" / "index.html").write_text(
+    write_html(
+        out / "application" / "index.html",
         render_spec_page(
             app_md,
             nav_key="application",
             canonical_path="/application/",
             crumb="Application specification",
             description="Application-wide visual design system specification for Rapadura Network first-party surfaces.",
+            screen_href="/components/screens/#workspacescreen",
+            screen_label="Explore WorkspaceScreen",
             specimen_href="/specimens/application.html",
-            specimen_label="Open application specimen",
+            specimen_label="Open archived prototype",
         ),
-        encoding="utf-8",
     )
 
     landing_md = (root / "landing.md").read_text(encoding="utf-8")
-    (out / "landing" / "index.html").write_text(
+    write_html(
+        out / "landing" / "index.html",
         render_spec_page(
             landing_md,
             nav_key="landing",
             canonical_path="/landing/",
             crumb="Landing foundations",
             description="Visual foundations, palette measurements, and typography rules for the Rapadura Network landing page.",
+            screen_href="/components/screens/#landingscreen",
+            screen_label="Explore LandingScreen",
             specimen_href="/specimens/landing.html",
-            specimen_label="Open landing specimen",
+            specimen_label="Open archived prototype",
         ),
-        encoding="utf-8",
     )
 
     app_spec_html = (root / "application-design-system.html").read_text(encoding="utf-8")
-    (out / "specimens" / "application.html").write_text(
+    write_html(
+        out / "specimens" / "application.html",
         transform_specimen(
             app_spec_html,
-            nav_key="app-specimen",
+            nav_key="application",
             canonical_path="/specimens/application.html",
+            crumb="App specimen (archive)",
+            canonical_target="/components/screens/#workspacescreen",
+            canonical_label="WorkspaceScreen",
         ),
-        encoding="utf-8",
     )
 
     landing_spec_html = (root / "landing-design-system.html").read_text(encoding="utf-8")
-    (out / "specimens" / "landing.html").write_text(
+    write_html(
+        out / "specimens" / "landing.html",
         transform_specimen(
             landing_spec_html,
-            nav_key="landing-specimen",
+            nav_key="landing",
             canonical_path="/specimens/landing.html",
+            crumb="Landing specimen (archive)",
+            canonical_target="/components/screens/#landingscreen",
+            canonical_label="LandingScreen",
         ),
-        encoding="utf-8",
     )
+
+    write_html(out / "404.html", render_404())
 
     (out / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n",
@@ -1180,25 +1392,37 @@ def build(root: Path, out: Path) -> None:
     )
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
+    foundation_links = "\n".join(f"- [{title}]({BASE_URL}/foundations/{slug}/)" for slug, title, _ in FOUNDATIONS)
+    component_links = "\n".join(f"- [{g}]({BASE_URL}/components/{g.lower()}/)" for g in groups)
     (out / "llms.txt").write_text(
         f"""# Rapadura Design System
 
 > Visual design system specifications, brand tokens, typography, and interactive visual specimens for Rapadura Network (PHP Com Rapadura).
 
-## Pages
+## Core Pages
 
 - [Overview]({BASE_URL}/)
-- [Foundations: logo, colour, typography, shape, motion, voice, accessibility]({BASE_URL}/foundations/)
+- [Foundations: logo, color, typography, shape, motion, voice, accessibility]({BASE_URL}/foundations/)
 - [All tokens]({BASE_URL}/foundations/tokens/)
 - [Components, live with guidelines]({BASE_URL}/components/)
 - [Application-wide specification]({BASE_URL}/application/)
 - [Landing visual foundations]({BASE_URL}/landing/)
-- [Application interactive specimen]({BASE_URL}/specimens/application.html)
-- [Landing interactive specimen]({BASE_URL}/specimens/landing.html)
+- [Application interactive specimen (archived prototype)]({BASE_URL}/specimens/application.html)
+- [Landing interactive specimen (archived prototype)]({BASE_URL}/specimens/landing.html)
+
+## Foundations Chapters
+
+{foundation_links}
+
+## Component Families
+
+{component_links}
 
 ## Source repository
 
 - [rtio/rapadura-design]({REPO_URL})
+- [DESIGN.md]({REPO_URL}/blob/main/DESIGN.md)
+- [PRODUCT.md]({REPO_URL}/blob/main/PRODUCT.md)
 - [Tokens (JSON)]({REPO_URL}/blob/main/tokens.json)
 - [Component styles (CSS)]({REPO_URL}/blob/main/components/components.css)
 - [Application specification (Markdown)]({REPO_URL}/blob/main/application.md)

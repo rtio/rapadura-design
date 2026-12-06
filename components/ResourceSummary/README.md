@@ -14,6 +14,6 @@ The figure with its denominator, the unit and retention context in the label, an
 
 - The figure carries the meaning; the meter is decorative support (`role="img"` with a label).
 - Zero, unavailable and unlimited are three different states. Never invent a percentage when there is no limit.
-- Near and full never rely on the bar colour: the label says "perto do limite" or "limite atingido".
+- Near and full never rely on the bar color: the label says "perto do limite" or "limite atingido".
 - Live bytes, retained bytes, action volume and availability are different measures. Do not mix them in one figure.
 - Quota numbers are a compact summary, not the dominant content of the screen.

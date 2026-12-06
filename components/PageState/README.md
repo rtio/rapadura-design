@@ -1,6 +1,6 @@
 # PageState
 
-A page state says what is absent and gives one authorised next step.
+A page state says what is absent and gives one authorized next step.
 
 ## Classes
 

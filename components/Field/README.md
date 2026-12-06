@@ -23,7 +23,7 @@ The label text, the `id` and `for`, the hint and the error message, and the serv
 ## Rules
 
 - The outline is `rp-border-control` (at least 3:1). `rp-border-subtle` is never the only outline of an input.
-- An invalid field gets a 2px `rp-error-text` outline and the error in words. Colour alone is not an error message.
+- An invalid field gets a 2px `rp-error-text` outline and the error in words. Color alone is not an error message.
 - On a validation failure keep safe input (a key name) and clear any secret value.
 - A placeholder is an example, never the label.
 - 44px tall, so it lines up with the buttons beside it.
