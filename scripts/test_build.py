@@ -390,9 +390,15 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertIn('href="https://rapadura.net/privacidade"', landing_ex)
         self.assertIn('href="https://rapadura.net/termos"', landing_ex)
         code_doc = (self.out / "components" / "code" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Liste os sites que posso gerenciar e as ações permitidas.\nNão altere nada", code_doc)
+        code_srcdocs = re.findall(r'srcdoc="([^"]*)"', code_doc)
+        self.assertTrue(code_srcdocs)
+        self.assertTrue(any("Liste os sites que posso gerenciar e as ações permitidas.\nNão altere nada" in s for s in code_srcdocs))
         screens_doc_full = (self.out / "components" / "screens" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("d.defaultView?.Element", screens_doc_full)
+        for fragment_token in ("_rpFrag", "d.defaultView?.Element", "e.preventDefault()", "t.focus()", "t.scrollIntoView()"):
+            self.assertIn(fragment_token, screens_doc_full)
+            self.assertIn(fragment_token, code_doc)
+        self.assertIn("minmax(min(15rem,100%),1fr)", builder.example_css('<div class="demo-cols"></div>'))
+        self.assertNotIn(".demo-cols", builder.example_css('<div class="demo"></div>'))
         comp_index = (self.out / "components" / "index.html").read_text(encoding="utf-8")
         self.assertIn("navigator.clipboard?.writeText", comp_index)
 
