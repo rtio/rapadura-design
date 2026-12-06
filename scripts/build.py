@@ -432,7 +432,8 @@ def page_header(current: str, marketing: bool = False) -> str:
 <header class="site-header"{theme}>
   <div class="container header-inner">
     <a class="brand" href="/">{BRAND_SVG}<span>Rapadura Network <span class="brand-sub">/ design</span></span></a>
-    <nav class="site-nav" aria-label="Design system">
+    <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="design-nav">Menu</button>
+    <nav class="site-nav" id="design-nav" aria-label="Design system">
       {nav_link('/', 'Overview', 'home')}
       {nav_link('/foundations/', 'Foundations', 'foundations')}
       {nav_link('/components/', 'Components', 'components')}
@@ -442,7 +443,23 @@ def page_header(current: str, marketing: bool = False) -> str:
       {nav_link('/specimens/landing.html', 'Landing specimen', 'landing-specimen')}
     </nav>
   </div>
-</header>"""
+</header>
+<script>
+(() => {{
+  const button = document.querySelector('.nav-toggle');
+  button.hidden = false;
+  button.addEventListener('click', () => {{
+    button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') === 'false'));
+  }});
+  const nav = document.getElementById('design-nav');
+  nav.parentElement.addEventListener('keydown', event => {{
+    if (event.key === 'Escape' && button.offsetWidth && button.getAttribute('aria-expanded') === 'true') {{
+      button.setAttribute('aria-expanded', 'false');
+      button.focus();
+    }}
+  }});
+}})();
+</script>"""
 
 
 def page_footer() -> str:
@@ -960,10 +977,23 @@ def component_section(component: dict) -> str:
     _, _, rest_html, _ = render_markdown(rest)
     rest_html = re.sub(r'<h(\d) id="', rf'<h\1 id="{slug}-', rest_html)
     rest_html = rest_html.replace('aria-label="Specification table ', f'aria-label="{component["name"]} table ')
+    source = component["example"].rstrip()
+    if component["script"]:
+        source += "\n<script>\n" + component["script"].rstrip() + "\n</script>"
+    source_html = (
+        '<details class="example-source"><summary>View HTML</summary>'
+        '<div class="source-actions"><button type="button" data-copy-example hidden>Copy HTML</button>'
+        '<button type="button" data-download-example hidden>Download full example</button>'
+        '<span role="status"></span></div>'
+        f'<pre tabindex="0" aria-label="{html.escape(component["name"])} HTML"><code>{html.escape(source, quote=False)}</code></pre>'
+        '<p>Use the markup with the <a href="/components/#stylesheet-setup">component stylesheets</a>. '
+        'The downloaded page includes the example layout and loads its stylesheets from design.rapadura.net.</p>'
+        '</details>'
+    )
     return (
         f'<section class="component" aria-labelledby="{slug}">'
         f'<h2 id="{slug}">{html.escape(component["name"])}</h2>'
-        f"{summary_html}\n{example_frame(component)}\n{rest_html}</section>"
+        f"{summary_html}\n{example_frame(component)}\n{source_html}\n{rest_html}</section>"
     )
 
 
@@ -972,55 +1002,71 @@ def component_summary(component: dict) -> str:
     return text.split("\n", 1)[0].strip()
 
 
+def component_jumps(label: str, destinations: list[tuple[str, str]]) -> str:
+    links = "".join(f'<li><a href="#{slug}">{html.escape(name)}</a></li>' for slug, name in destinations)
+    return (
+        f'<nav class="component-jumps" aria-label="{label}">'
+        f'<details><summary>{label}</summary><ul>{links}</ul></details></nav>'
+    )
+
+
 def render_components_index(groups: list[str], components: list[dict]) -> str:
-    cards = []
+    families = []
     for group in groups:
-        members = [c for c in components if c["group"] == group]
         slug = group.lower()
         items = "".join(
             f'<li><a href="/components/{slug}/#{c["name"].lower()}">{html.escape(c["name"])}</a>'
-            f"<span>{html.escape(component_summary(c))}</span></li>"
-            for c in members
+            f'<span>{render_inline(component_summary(c))}</span></li>'
+            for c in components if c["group"] == group
         )
-        cards.append(
-            f'<section class="component-group"><h2><a href="/components/{slug}/">{html.escape(group)}</a></h2>'
+        families.append(
+            f'<section class="component-group"><h2 id="{slug}" tabindex="-1">'
+            f'<a href="/components/{slug}/">{html.escape(group)}</a></h2>'
             f'<ul class="component-list">{items}</ul></section>'
         )
+    styles = ('<link rel="stylesheet" href="/assets/tokens.css">\n'
+              '<link rel="stylesheet" href="/assets/components.css">')
+    setup = (
+        '<section class="component-setup"><h2 id="stylesheet-setup">Stylesheet setup</h2>'
+        '<p>Save <a href="/assets/tokens.css" download>tokens.css</a> and '
+        '<a href="/assets/components.css" download>components.css</a> in your site’s '
+        '<code>/assets/</code> directory. Add these lines to your page head in order.</p>'
+        f'<pre tabindex="0" aria-label="Stylesheet links"><code>{html.escape(styles, quote=False)}</code></pre>'
+        '<p>For Lexend, put the <a href="/assets/fonts/lexend-latin.woff2" download>Latin</a> and '
+        '<a href="/assets/fonts/lexend-latin-ext.woff2" download>extended Latin</a> fonts and '
+        '<a href="/assets/fonts/OFL.txt" download>their license</a> in <code>/assets/fonts/</code>.</p>'
+        '<p>Components use <code>rp-</code> classes. Interactive examples include their own script. '
+        'The application’s React components live in <code>rtio/rapadura</code>.</p></section>'
+    )
     body = (
-        '<p class="doc-lead">Reference components in plain HTML and CSS. Every example on these pages is live, '
-        "themed by the same tokens as the rest of the site, and follows your light or dark preference.</p>"
-        '<p>Load <code>/assets/tokens.css</code>, then <code>/assets/components.css</code>, and use the '
-        "<code>rp-</code> classes. There is no JavaScript bundle. The application's own React components stay in "
-        "<code>rtio/rapadura</code>.</p>" + "".join(cards)
+        '<p class="doc-lead">Browse live HTML and CSS examples by component family. '
+        '<a href="#stylesheet-setup">Set up the stylesheets</a>.</p>'
+        + component_jumps("Jump to family", [(g.lower(), g) for g in groups])
+        + '<div class="component-families">' + "".join(families) + '</div>' + setup
     )
     return render_doc_page(
-        title="Components",
-        body_html=body,
-        toc=[],
-        nav_key="components",
-        canonical_path="/components/",
+        title="Components", body_html=body, toc=[], nav_key="components", canonical_path="/components/",
         crumbs=[("Components", None)],
-        description="Live reference components of the Rapadura design system: actions, status, forms, surfaces, data, navigation, code and screens.",
+        description="Live reference components of the Rapadura design system, grouped by family.",
         wide=True,
     )
 
 
-def render_component_group(group: str, components: list[dict]) -> str:
+def render_component_group(group: str, components: list[dict], example_tools: str) -> str:
     members = [c for c in components if c["group"] == group]
-    wide = group == "Screens"
-    body = "\n".join(component_section(c) for c in members)
+    destinations = [(c["name"].lower(), c["name"]) for c in members]
+    body = component_jumps("Jump to component", destinations) if len(members) > 1 else ""
+    body += "\n".join(component_section(c) for c in members)
     return render_doc_page(
         title=group,
         body_html=body,
-        toc=[] if wide else [(2, c["name"].lower(), c["name"]) for c in members],
+        toc=[(2, slug, label) for slug, label in destinations] if len(members) > 1 and group != "Screens" else [],
         nav_key="components",
         canonical_path=f"/components/{group.lower()}/",
-        crumbs=[("Components", "/components/"), (group, None)],
+        crumbs=[("Components", f"/components/#{group.lower()}"), (group, None)],
         description=f"{group} components of the Rapadura design system, shown live with their guidelines: "
-        + ", ".join(c["name"] for c in members)
-        + ".",
-        wide=True,
-        script=EXAMPLE_RESIZE_JS,
+        + ", ".join(c["name"] for c in members) + ".",
+        wide=True, script=EXAMPLE_RESIZE_JS + "\n" + example_tools,
     )
 
 
@@ -1057,10 +1103,11 @@ def build(root: Path, out: Path) -> None:
     groups, components = load_components(root)
     (out / "components").mkdir()
     (out / "components" / "index.html").write_text(render_components_index(groups, components), encoding="utf-8")
+    example_tools = (root / "site" / "example-tools.js").read_text(encoding="utf-8")
     for group in groups:
         (out / "components" / group.lower()).mkdir()
         (out / "components" / group.lower() / "index.html").write_text(
-            render_component_group(group, components), encoding="utf-8"
+            render_component_group(group, components, example_tools), encoding="utf-8"
         )
         pages.append(f"/components/{group.lower()}/")
 
