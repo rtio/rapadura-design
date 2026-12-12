@@ -8,6 +8,7 @@ through its port on loopback; they run when DESIGN_IMAGE names a built image
 from http.client import HTTPConnection
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import time
@@ -19,16 +20,22 @@ import image
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def built(directory):
-    out = Path(directory) / 'dist'
-    builder.build(ROOT, out)
-    return out
-
-
 class ContextTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.site = Path(tmp.name) / 'dist'
+        builder.build(ROOT, cls.site)
+
+    def copy_site(self, directory):
+        # Each refusal mutates its own copy, including each subtest.
+        return shutil.copytree(self.site, Path(directory) / 'dist', symlinks=True,
+                               copy_function=shutil.copyfile)
+
     def test_context_holds_the_build_byte_for_byte_and_the_image_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            dist = built(directory)
+            dist = self.site
             target = Path(directory) / 'context'
             count = image.context(dist, target)
             files = sorted(p.relative_to(dist).as_posix() for p in dist.rglob('*') if p.is_file())
@@ -54,7 +61,7 @@ class ContextTests(unittest.TestCase):
         def special(dist): os.mkfifo(dist / 'assets' / 'pipe.png')
         for change in (script, root_script, hidden, deep_page, other_page, missing, symlink, special):
             with self.subTest(change=change.__name__), tempfile.TemporaryDirectory() as directory:
-                dist = built(directory)
+                dist = self.copy_site(directory)
                 change(dist)
                 target = Path(directory) / 'context'
                 with self.assertRaises(ValueError) as refused:
@@ -64,7 +71,7 @@ class ContextTests(unittest.TestCase):
 
     def test_context_is_never_inside_the_build_or_over_something(self):
         with tempfile.TemporaryDirectory() as directory:
-            dist = built(directory)
+            dist = self.site
             with self.assertRaises(ValueError):
                 image.context(dist, dist / 'context')
             existing = Path(directory) / 'existing'
@@ -74,7 +81,7 @@ class ContextTests(unittest.TestCase):
 
     def test_command_line_says_refused_and_exits_1(self):
         with tempfile.TemporaryDirectory() as directory:
-            dist = built(directory)
+            dist = self.copy_site(directory)
             (dist / 'app.js').write_text('alert(1)')
             run = subprocess.run(['python3', str(ROOT / 'scripts/image.py'), '--source', str(dist),
                                   '--context', str(Path(directory) / 'context')], capture_output=True, text=True)

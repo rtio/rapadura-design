@@ -51,13 +51,13 @@ def snapshot(directory: Path) -> dict[str, bytes]:
 
 
 class DesignSiteBuildTest(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.out = Path(self.tmp.name) / "dist"
-        builder.build(ROOT, self.out)
-
-    def tearDown(self):
-        self.tmp.cleanup()
+    @classmethod
+    def setUpClass(cls):
+        # All checks read the same site. Determinism still builds a second tree.
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.out = Path(cls.tmp.name) / "dist"
+        builder.build(ROOT, cls.out)
 
     def test_required_files_and_determinism(self):
         files = snapshot(self.out)
