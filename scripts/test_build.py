@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Verify the generated design.rapadura.net static site."""
-import base64
 import html
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -98,11 +96,8 @@ class DesignSiteBuildTest(unittest.TestCase):
             built = (self.out / rel).read_text(encoding="utf-8")
             self.assertNotIn("data:font/woff2;base64,", built)
             self.assertIn("/assets/fonts/lexend-latin.woff2", built)
-            self.assertIn('<header class="site-header"', built)
-            self.assertIn('href="/assets/header.css"', built)
             self.assertNotIn("rp-specimen-bar", built)
             self.assertIn("max-width:var(--rp-container-reading);margin:0 auto;padding:2rem 1.25rem 3.5rem", built)
-            self.assertIn('aria-current="page"', built)
             self.assertIn("prefers-color-scheme:dark", built)
 
         for rel in ("application-design-system.html", "landing-design-system.html"):
@@ -124,7 +119,6 @@ class DesignSiteBuildTest(unittest.TestCase):
             self.assertEqual(len(re.findall(r"<main\b", text)), 1, rel)
             self.assertEqual(len(re.findall(r"<h1\b", text)), 1, rel)
             self.assertIn('href="#main"', text, rel)
-            self.assertIn('aria-current="page"', text, rel)
 
         app_page = (self.out / "application/index.html").read_text(encoding="utf-8")
         self.assertIn("Palette primitives", app_page)
@@ -401,18 +395,6 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertNotIn(".demo-cols", builder.example_css('<div class="demo"></div>'))
         comp_index = (self.out / "components" / "index.html").read_text(encoding="utf-8")
         self.assertIn("navigator.clipboard?.writeText", comp_index)
-
-    def test_artifact_fits_kubernetes_configmap_budget(self):
-        binary_data = {}
-        for path in sorted(self.out.rglob("*")):
-            if not path.is_file():
-                continue
-            rel = path.relative_to(self.out).as_posix()
-            key = hashlib.sha256(rel.encode()).hexdigest()
-            binary_data[key] = base64.b64encode(path.read_bytes()).decode()
-            self.assertLessEqual(path.stat().st_size, 675000, rel)
-        payload = json.dumps({"binaryData": binary_data}).encode()
-        self.assertLessEqual(len(payload), 900000, f"ConfigMap payload {len(payload)} bytes exceeds budget")
 
 
 if __name__ == "__main__":

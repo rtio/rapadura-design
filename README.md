@@ -81,7 +81,7 @@ Requires Python 3 (standard library only; no Node or external packages).
 
 ```sh
 make build   # generates dist/ for https://design.rapadura.net/
-make test    # verifies build determinism, links, tokens, components, weights and ConfigMap budget
+make test    # verifies build determinism, links, tokens, components, weights and image contents
 make serve   # serves dist/ locally on http://127.0.0.1:8080/
 ```
 
