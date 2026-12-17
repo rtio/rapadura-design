@@ -6,9 +6,9 @@ Headings set the weight ladder: the larger the type, the lighter it is set.
 
 | Class | Style | Weight | Use |
 |---|---|---|---|
-| `rp-heading--display` | `text-display` | 500 | Landing h1 only, max 22ch. |
+| `rp-heading--display` | `text-display` | 500 | Landing h1 only, max 14ch. |
 | `rp-heading--hero` | `text-hero-title` | 500 | Hero h1 on marketing bands, max 18ch. |
-| `rp-heading--landing` | `text-landing-heading` | 500 | Publishing band heading, max 20ch. |
+| `rp-heading--landing` | `text-landing-heading` | 500 | Publishing band heading in the left column. |
 | `rp-heading--page` | `text-page-title` | 600 | The one h1 of a workspace or reading page. |
 | `rp-heading--section` | `text-section-title` | 600 | Major sections. |
 | `rp-heading--sub` | `text-subheading` | 600 | Cards, review details, grouped controls. |

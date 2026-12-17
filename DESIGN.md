@@ -88,10 +88,10 @@ colors:
 typography:
   text-display:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
-    fontSize: "4.5rem"
+    fontSize: "4.875rem"
     fontWeight: 500
     lineHeight: 1.06
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.04em"
   text-hero-title:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
     fontSize: "3.1rem"
@@ -100,10 +100,10 @@ typography:
     letterSpacing: "-0.025em"
   text-landing-heading:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
-    fontSize: "2.7rem"
+    fontSize: "3.5rem"
     fontWeight: 500
-    lineHeight: 1.12
-    letterSpacing: "-0.025em"
+    lineHeight: 1.06
+    letterSpacing: "-0.04em"
   text-page-title:
     fontFamily: "Lexend, system-ui, -apple-system, sans-serif"
     fontSize: "2rem"
@@ -393,9 +393,9 @@ Lexend is wide and open. Larger lettering takes less weight, while prose stays l
 
 | Role | Source style | Application |
 |---|---|---|
-| Display | `text-display` | Landing h1, `clamp(2.25rem, 6.1vw, 4.5rem)`, max 22ch |
+| Display | `text-display` | Landing h1, `clamp(2.75rem, 5.25vw, 4.875rem)`, max 14ch |
 | Hero | `text-hero-title` | Marketing hero, `clamp(2rem, 4.4vw, 3.1rem)`, max 18ch |
-| Landing heading | `text-landing-heading` | Publishing band, `clamp(2rem, 3.6vw, 2.7rem)`, max 20ch |
+| Landing heading | `text-landing-heading` | Publishing band, `clamp(2rem, 3.8vw, 3.5rem)` |
 | Page title | `text-page-title` | One workspace or reading h1 |
 | Section and subheading | `text-section-title`, `text-subheading` | Major sections and grouped controls |
 | Card title | `text-card-title` | Community project names |
@@ -421,15 +421,15 @@ Use the existing spacing scale, built on a 4px rhythm with an established 20px c
 | Documentation contract | 86rem | 15rem sidebar, 46rem content, 14rem table of contents |
 | Design-site reading | 76rem | 48rem article and 15rem table of contents |
 | Focused task contract | 38–44rem | One column for consent, errors or confirmation |
-| Landing | 72rem | Hero, site wall, Cane publishing band and footer |
+| Landing | 77.5rem | Hero, site wall, Cane publishing band and footer |
 
-General gutters are 20px; the landing uses 24px, dropping to 16px at the phone breakpoint. Card grids use 16px gaps; the site wall and wrapping action rows use 12px gaps. Landing band intervals are larger than workspace section spacing. Prefer whitespace and dividers before introducing another card.
+General gutters are 20px. The landing uses 89% of the viewport, rising to 90% at 45rem and below. The site wall has 14px gaps. Other card grids use 16px gaps. Landing band intervals are larger than workspace section spacing. Prefer whitespace and dividers before introducing another card.
 
 ### Responsive behavior
 
 - Reflow at 20rem (320 CSS px) without page-wide horizontal scrolling. Long identifiers wrap; DOM order remains visual order.
 - At 40rem and below, the workspace rail becomes a wrapping row, facts stack, and record rows reveal their individual labels.
-- The site wall has one column by default, two from 40.0625rem and four from 56.0625rem. The first card spans both middle-width columns; explicitly wide cards span two desktop columns. These are the exact reference CSS cutoffs, corresponding to the rounded 40rem and 56rem design breakpoints.
+- Jangada pairs a two-tone community heading with a decorative coastal illustration. At 45rem and below the illustration follows the actions. The site wall has one column through 45rem, two through 62.5rem and three above that. All sites have equal width. See [LandingScreen](components/LandingScreen/README.md).
 - Documentation contracts collapse navigation at 52rem and bring the table of contents into content at 75rem. The design-site reading shell brings its table of contents into flow at 64rem.
 - Wide tables and code may scroll in labelled, focusable local regions. Rank columns and move additional fields into record details before making lateral scrolling the default interaction.
 
@@ -487,7 +487,7 @@ Cards group one subject with a title, description and related action: raised gro
 
 ### Community site cards
 
-One project is one whole-card link: edition when relevant, name, description and visible domain. Cane, dark Molasses and Caramel treatments are editorial emphasis, never category or health codes. Hover underlines the name. Content and domains wrap; minimum height is 9.5rem on phones and 11rem above. Do not nest actions inside the link. See [SiteCard](components/SiteCard/README.md).
+One project is one whole-card link: decorative project mark and arrow, name, description and visible domain. Cane, dark Molasses and Caramel treatments are editorial emphasis, never category or health codes. Hover underlines the name. Content and domains wrap. Each row fits its longest entry. Do not nest actions inside the link. See [SiteCard](components/SiteCard/README.md).
 
 ### Records, tables and facts
 
@@ -499,7 +499,7 @@ Disclosures use native `details` and a clear open/closed marker. Confirmation de
 
 ### Motion and feedback
 
-Response transitions name their changed properties, run 150–180ms and use `ease`. The 700ms settling introduction and gentle ambient sunbeams are landing-specific guidance gated by `prefers-reduced-motion: no-preference`, not reusable workspace animations. Reading and workspace pages do not animate on load. Reduced-motion preference removes transitions, animations and smooth scrolling. A status remains understandable without motion, color or hover. See [motion and layers](foundations/motion-layers.md).
+Response transitions name their changed properties, run 150–180ms and use `ease`. Only the Jangada landing illustration has ambient motion. It requires a pause control, a visible scene and tab, and `prefers-reduced-motion: no-preference`. Reading and workspace pages do not animate on load. Reduced-motion preference removes transitions, animations and smooth scrolling. A status remains understandable without motion, color or hover. See [motion and layers](foundations/motion-layers.md).
 
 ## Do's and Don'ts
 

@@ -22,9 +22,9 @@
 
 /* Heading ------------------------------------------------------------ */
 .rp-heading { margin: 0; font-family: var(--rp-font-sans); color: inherit; text-wrap: balance; }
-.rp-heading--display { font-size:4.5rem;line-height:1.06;font-weight:500;letter-spacing:-0.035em; font-size: clamp(2.25rem, 6.1vw, 4.5rem); max-width: 22ch; }
+.rp-heading--display { font-size:4.875rem;line-height:1.06;font-weight:500;letter-spacing:-0.04em; font-size: clamp(2.75rem, 5.25vw, 4.875rem); max-width: 14ch; }
 .rp-heading--hero { font-size:3.1rem;line-height:1.12;font-weight:500;letter-spacing:-0.025em; font-size: clamp(2rem, 4.4vw, 3.1rem); max-width: 18ch; }
-.rp-heading--landing { font-size:2.7rem;line-height:1.12;font-weight:500;letter-spacing:-0.025em; font-size: clamp(2rem, 3.6vw, 2.7rem); max-width: 20ch; }
+.rp-heading--landing { font-size:3.5rem;line-height:1.06;font-weight:500;letter-spacing:-0.04em; font-size: clamp(2rem, 3.8vw, 3.5rem); }
 .rp-heading--page { font-size:2rem;line-height:1.15;font-weight:600;letter-spacing:-0.02em; }
 .rp-heading--section { font-size:1.4rem;line-height:1.3;font-weight:600;letter-spacing:-0.015em; }
 .rp-heading--sub { font-size:1.1rem;line-height:1.35;font-weight:600; }
@@ -152,25 +152,43 @@ textarea.rp-input { min-height: 6rem; resize: vertical; line-height: 1.55; }
 .rp-card__links { display: flex; flex-wrap: wrap; gap: 0 var(--rp-space-4); margin-top: auto; padding-top: var(--rp-space-2); }
 
 /* Site card (landing) ------------------------------------------------ */
-.rp-wall { display: grid; grid-template-columns: 1fr; gap: var(--rp-space-3); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 40.0625rem) { .rp-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rp-wall > :first-child { grid-column: span 2; } }
-@media (min-width: 56.0625rem) { .rp-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rp-wall > .rp-site-card--wide { grid-column: span 2; } }
+.rp-landing-wrap { width: min(89%, var(--rp-container-landing)); margin-inline: auto; overflow-wrap: anywhere; }
+.rp-landing-hero, .rp-landing-publish { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: var(--rp-space-6); }
+.rp-landing-hero { padding-block: clamp(2rem,5vw,5rem); }
+.rp-landing-hero h1 span { display: block; color: var(--rp-caramel-500); }
+.rp-landing-hero img { width: 100%; height: auto; }
+.rp-landing-hero .rp-lead { margin-block: var(--rp-space-6); max-width: 47ch; font-size: clamp(1rem,1.28vw,1.1875rem); line-height: 1.6; }
+.rp-landing-directory { border-top: 1px solid var(--rp-border-subtle); padding-block: var(--rp-space-8) var(--rp-space-16); }
+.rp-landing-directory h2 { margin-bottom: var(--rp-space-6); font-size: clamp(1.875rem,3vw,2.75rem); line-height: 1.06; letter-spacing: -.04em; font-weight: 500; }
+.rp-landing-publish { align-items: start; }
+.rp-wall { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .875rem; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 62.5rem) {
+  .rp-wall { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 45rem) {
+  .rp-landing-wrap { width: 90%; }
+  .rp-landing-hero, .rp-landing-publish, .rp-wall { grid-template-columns: minmax(0,1fr); }
+  .rp-landing-hero h1 { font-size: clamp(1.625rem,8.35vw,3.375rem); max-width: none; text-wrap: initial; }
+  .rp-landing-hero img { width: min(95%,27.5rem); margin-inline: auto; }
+}
+.rp-site-card--dark .rp-site-card__marks img:last-child { filter: invert(1); }
+.rp-site-card__marks { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--rp-space-2); }
+
 .rp-site-card { display: flex; min-width: 0; border-radius: var(--rp-radius-card); font-family: var(--rp-font-sans); }
-.rp-site-card > a { display: flex; flex-direction: column; gap: var(--rp-space-2); flex: 1; min-width: 0; min-height: 9.5rem; padding: var(--rp-space-5); border-radius: inherit; color: inherit; text-decoration: none; }
-@media (min-width: 40.0625rem) { .rp-site-card > a { min-height: 11rem; } }
+.rp-site-card > a { display: flex; flex-direction: column; gap: var(--rp-space-2); flex: 1; min-width: 0; padding: var(--rp-space-6); border-radius: inherit; color: inherit; text-decoration: none; }
+@media (max-width: 45rem) { .rp-site-card > a { padding: var(--rp-space-5); } }
 .rp-site-card__edition { font-size:0.8rem;line-height:1.4;font-weight:500; }
-.rp-site-card__name { font-size:1.2rem;line-height:1.2;font-weight:600; }
+.rp-site-card__name { font-size:clamp(1.125rem,1.65vw,1.5rem);line-height:1.55;font-weight:500;letter-spacing:-.03em; }
 .rp-site-card > a:hover .rp-site-card__name { text-decoration: underline; text-underline-offset: 3px; }
-.rp-site-card__description { font-size:0.9375rem;line-height:1.4;font-weight:400; }
-.rp-site-card__domain { margin-top: auto; padding-top: var(--rp-space-3); font-size:0.8rem;line-height:1.4;font-weight:400; overflow-wrap: anywhere; }
+.rp-site-card__description { font-size:0.875rem;line-height:1.4;font-weight:400; }
+.rp-site-card__domain { margin-top: auto; padding-top: var(--rp-space-3); font-size:0.875rem;line-height:1.4;font-weight:400; overflow-wrap: anywhere; }
 .rp-site-card--cane { background: var(--rp-cane-100); color: var(--rp-ink-950); }
 .rp-site-card--cane :is(.rp-site-card__edition, .rp-site-card__description, .rp-site-card__domain) { color: var(--rp-ink-700); }
 .rp-site-card--dark { background: var(--rp-molasses-900); color: var(--rp-cane-100); box-shadow: var(--rp-ring-raised); }
 .rp-site-card--dark :is(.rp-site-card__edition, .rp-site-card__description, .rp-site-card__domain) { color: var(--rp-sand-300); }
 .rp-site-card--caramel { background: var(--rp-caramel-500); color: var(--rp-molasses-950); }
 .rp-site-card--caramel :is(.rp-site-card__edition, .rp-site-card__description, .rp-site-card__domain) { color: var(--rp-molasses-800); }
-.rp-site-card--cane > a:focus-visible, .rp-site-card--caramel > a:focus-visible { outline-color: var(--rp-focus-inverse); }
-.rp-site-card--dark > a:focus-visible { outline-color: var(--rp-cane-100); }
+.rp-site-card > a:focus-visible { outline-color: var(--rp-cane-100); }
 
 /* Disclosure, confirmation ------------------------------------------ */
 .rp-disclosure { padding: 0 0.875rem; border: var(--rp-border-width) solid var(--rp-border-subtle); border-radius: var(--rp-radius-input); font-family: var(--rp-font-sans); color: var(--rp-text-primary); }
