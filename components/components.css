@@ -171,6 +171,10 @@ textarea.rp-input { min-height: 6rem; resize: vertical; line-height: 1.55; }
   .rp-landing-hero h1 { font-size: clamp(1.625rem,8.35vw,3.375rem); max-width: none; text-wrap: initial; }
   .rp-landing-hero img { width: min(95%,27.5rem); margin-inline: auto; }
 }
+@media (forced-colors: active), print {
+  .rp-landing-hero { grid-template-columns: minmax(0,1fr); }
+  .rp-landing-hero img { display: none; }
+}
 .rp-site-card--dark .rp-site-card__marks img:last-child { filter: invert(1); }
 .rp-site-card__marks { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--rp-space-2); }
 

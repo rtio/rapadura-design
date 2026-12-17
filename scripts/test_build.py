@@ -417,6 +417,17 @@ class DesignSiteBuildTest(unittest.TestCase):
             self.assertEqual(card.count('alt=""'), 2)
             self.assertIn("rp-site-card__domain", card)
 
+    def test_wide_landing_hero_fallbacks(self):
+        css = (self.out / "assets/components.css").read_text(encoding="utf-8")
+        # Keep the build check dependency-free. check_landing_media.py exercises
+        # the same fallback in Chrome, including the return to normal screen mode.
+        self.assertIn(
+            "@media (forced-colors:active),print{"
+            ".rp-landing-hero{grid-template-columns:minmax(0,1fr)}"
+            ".rp-landing-hero img{display:none}}",
+            css,
+        )
+
     def test_artifact_fits_kubernetes_configmap_budget(self):
         binary_data = {}
         for path in sorted(self.out.rglob("*")):

@@ -1,0 +1,28 @@
+"""Optional browser regression for the built site. With Chrome installed and make serve running:
+uv run --with playwright scripts/check_landing_media.py
+"""
+import sys
+
+from playwright.sync_api import sync_playwright
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(channel="chrome")
+    page = browser.new_page(viewport={"width": 1440, "height": 960})
+    origin = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8080"
+    page.goto(f"{origin}/components/screens/#landingscreen")
+    frame = page.locator('iframe[title="LandingScreen live example"]')
+    frame.scroll_into_view_if_needed()
+    hero = frame.content_frame.locator(".rp-landing-hero")
+    assert hero.evaluate("() => matchMedia('(min-width: 45.01rem)').matches"), "Example too narrow"
+    for media, colors, columns in [
+        ("screen", "none", 2),
+        ("screen", "active", 1),
+        ("print", "none", 1),
+        ("screen", "none", 2),
+    ]:
+        page.emulate_media(media=media, forced_colors=colors)
+        tracks = hero.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
+        assert tracks == columns, (media, colors, tracks)
+        assert hero.locator("img").is_visible() == (columns == 2), (media, colors)
+    browser.close()
