@@ -402,6 +402,32 @@ class DesignSiteBuildTest(unittest.TestCase):
         comp_index = (self.out / "components" / "index.html").read_text(encoding="utf-8")
         self.assertIn("navigator.clipboard?.writeText", comp_index)
 
+    def test_jangada_landing_keeps_the_directory_and_artwork_accessible(self):
+        page = (ROOT / "components/LandingScreen/example.html").read_text(encoding="utf-8")
+        self.assertIn('href="#sites">Ver sites</a>', page)
+        self.assertIn('id="sites"', page)
+        self.assertIn('src="/assets/jangada.svg" alt=""', page)
+        self.assertIn('comunidade, <span>para a comunidade.</span>', page)
+        for src in re.findall(r'<img [^>]*src="([^"]+)"', page):
+            self.assertTrue((self.out / src.lstrip("/")).is_file(), src)
+        cards = re.findall(r'<li class="rp-site-card [^>]*>(.*?)</li>', page, re.S)
+        self.assertEqual(len(cards), 3)
+        for card in cards:
+            self.assertEqual(card.count("<a "), 1)
+            self.assertEqual(card.count('alt=""'), 2)
+            self.assertIn("rp-site-card__domain", card)
+
+    def test_wide_landing_hero_fallbacks(self):
+        css = (self.out / "assets/components.css").read_text(encoding="utf-8")
+        # Keep the build check dependency-free. check_landing_media.py exercises
+        # the same fallback in Chrome, including the return to normal screen mode.
+        self.assertIn(
+            "@media (forced-colors:active),print{"
+            ".rp-landing-hero{grid-template-columns:minmax(0,1fr)}"
+            ".rp-landing-hero img{display:none}}",
+            css,
+        )
+
     def test_artifact_fits_kubernetes_configmap_budget(self):
         binary_data = {}
         for path in sorted(self.out.rglob("*")):

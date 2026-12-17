@@ -28,9 +28,9 @@ Lexend is wide and open; at large sizes a heavy weight shouts. So weight falls a
 
 | Style | Size | Line height | Tracking |
 |---|---|---|---|
-| `text-display` | clamp(2.25rem, 6.1vw, 4.5rem) | 1.06 | -0.035em |
+| `text-display` | clamp(2.75rem, 5.25vw, 4.875rem) | 1.06 | -0.04em |
 | `text-hero-title` | clamp(2rem, 4.4vw, 3.1rem) | 1.12 | -0.025em |
-| `text-landing-heading` | clamp(2rem, 3.6vw, 2.7rem) | 1.12 | -0.025em |
+| `text-landing-heading` | clamp(2rem, 3.8vw, 3.5rem) | 1.06 | -0.04em |
 | `text-page-title` | 2rem | 1.15 | -0.02em |
 | `text-section-title` | 1.4rem | 1.3 | -0.015em |
 | `text-figure` | 1.3rem | 1.2 | 0 |

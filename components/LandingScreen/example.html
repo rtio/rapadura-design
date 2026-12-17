@@ -2,27 +2,61 @@
 <div style="margin:-24px">
 <a class="rp-skip-link" href="#landing-example-main">Ir para o conteúdo</a>
 <header class="rp-header" aria-label="Cabeçalho de exemplo da landing" style="border-bottom-color:transparent">
-  <a class="rp-brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#e8884a"/><path d="M25 23h14l5 18H20z" fill="#2b1a10" stroke="#2b1a10" stroke-width="6" stroke-linejoin="round"/></svg><span>Rapadura Network</span></a>
-  <nav class="rp-nav" aria-label="Seções"><a href="#sites">Sites</a><a href="#publicar">Como publicar</a><a href="#comunidade">Comunidade</a></nav>
+  <a class="rp-brand" href="https://rapadura.net/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#e8884a"/><path d="M25 23h14l5 18H20z" fill="#2b1a10" stroke="#2b1a10" stroke-width="6" stroke-linejoin="round"/></svg><span>Rapadura Network</span></a>
+  <nav class="rp-nav" aria-label="Seções"><a href="#sites">Sites</a><a href="#publicar">Como publicar</a><a href="https://phpcomrapadura.org/">Comunidade</a></nav>
 </header>
 <main id="landing-example-main" tabindex="-1" aria-label="Conteúdo do exemplo de landing">
-<div class="rp-container" style="max-width:var(--rp-container-landing);padding:48px 24px 56px">
-  <h1 class="rp-heading rp-heading--display">Feita pela comunidade, para a comunidade.</h1>
-  <p class="rp-lead" style="margin-top:20px">Os sites de quem faz a PHP Com Rapadura acontecer. Encontre projetos, encontros e histórias da nossa comunidade.</p>
-  <div class="rp-actions rp-actions--stack-phone" style="margin-top:28px"><a class="rp-button" href="#publicar">Publicar um site</a><a class="rp-button rp-button--quiet" href="#comunidade">Conhecer a comunidade</a></div>
-  <p class="rp-hint" style="margin-top:12px;color:var(--rp-sand-300)">Publicação para membros com convite aprovado.</p>
-  <h2 class="rp-heading rp-heading--section" id="sites" style="margin-top:56px;margin-bottom:16px">Sites da comunidade</h2>
-  <ul class="rp-wall">
-    <li class="rp-site-card rp-site-card--caramel rp-site-card--wide"><a href="#academy"><span class="rp-site-card__name">Rapadura Academy</span><span class="rp-site-card__description">Workshops online gratuitos</span><span class="rp-site-card__domain">academy.phpcomrapadura.org</span></a></li>
-    <li class="rp-site-card rp-site-card--cane"><a href="#org"><span class="rp-site-card__name">PHP Com Rapadura</span><span class="rp-site-card__description">O site da comunidade</span><span class="rp-site-card__domain">phpcomrapadura.org</span></a></li>
-    <li class="rp-site-card rp-site-card--dark"><a href="#russas"><span class="rp-site-card__edition">Edição de 2025</span><span class="rp-site-card__name">Conference em Russas</span><span class="rp-site-card__description">Um encontro que faz parte da nossa história.</span><span class="rp-site-card__domain">russas.phpcomrapadura.org</span></a></li>
-  </ul>
+<div class="rp-landing-wrap">
+  <section class="rp-landing-hero">
+    <div>
+      <h1 class="rp-heading rp-heading--display">Feita pela comunidade, <span>para a comunidade.</span></h1>
+      <p class="rp-lead">Aqui moram os sites de conferências, meetups, cursos e encontros da PHP Com Rapadura. Alguém da comunidade publicou cada um deles com a ajuda de um agente de IA.</p>
+      <div class="rp-actions">
+        <a class="rp-button" href="https://agents.rapadura.net/docs/?lang=pt">Abrir guia de publicação</a>
+        <a class="rp-link rp-link--standalone" href="#sites">Ver sites</a>
+      </div>
+    </div>
+    <img src="/assets/jangada.svg" alt="" width="620" height="460">
+  </section>
+  <section class="rp-landing-directory" id="sites">
+    <h2 class="rp-heading">Os sites da rede</h2>
+<ul class="rp-wall">
+  <li class="rp-site-card rp-site-card--caramel">
+    <a href="https://phpcomrapadura.org/" target="_blank" rel="noopener noreferrer">
+      <span class="rp-site-card__marks"><img alt="" src="/assets/icons/rapadura.svg" width="44" height="44"><img alt="" src="/assets/icons/outward.svg" width="20" height="20"></span>
+      <span class="rp-site-card__name">PHP Com Rapadura</span>
+      <span class="rp-site-card__description">A comunidade PHP do Ceará, formada por uma ligação doce como a rapadura e o café.</span>
+      <span class="rp-site-card__domain">phpcomrapadura.org</span>
+    </a>
+  </li>
+  <li class="rp-site-card rp-site-card--cane">
+    <a href="https://academy.phpcomrapadura.org/" target="_blank" rel="noopener noreferrer">
+      <span class="rp-site-card__marks"><img alt="" src="/assets/icons/academy.svg" width="44" height="44"><img alt="" src="/assets/icons/outward.svg" width="20" height="20"></span>
+      <span class="rp-site-card__name">Rapadura Academy</span>
+      <span class="rp-site-card__description">Workshops online gratuitos</span>
+      <span class="rp-site-card__domain">academy.phpcomrapadura.org</span>
+    </a>
+  </li>
+  <li class="rp-site-card rp-site-card--dark">
+    <a href="https://arretadas.phpcomrapadura.org/" target="_blank" rel="noopener noreferrer">
+      <span class="rp-site-card__marks"><img alt="" src="/assets/icons/flower.svg" width="44" height="44"><img alt="" src="/assets/icons/outward.svg" width="20" height="20"></span>
+      <span class="rp-site-card__name">Arretadas do PHP</span>
+      <span class="rp-site-card__description">A extensão feminina da comunidade</span>
+      <span class="rp-site-card__domain">arretadas.phpcomrapadura.org</span>
+    </a>
+  </li>
+</ul>
+  </section>
 </div>
-<section class="rp-band" id="publicar"><div class="rp-container" style="max-width:var(--rp-container-landing);padding:0 24px">
-  <h2 class="rp-heading rp-heading--landing">Seu próximo site começa aqui.</h2>
-  <p class="rp-prose" style="margin-top:12px;max-width:36rem;color:var(--rp-text-inverse-secondary)">Peça seu convite, conecte seu agente e publique. Cada versão fica guardada.</p>
-  <div class="rp-actions" style="margin-top:24px"><a class="rp-button rp-button--inverse" href="#comecando">Começando</a></div>
-</div></section>
+<section class="rp-band" id="publicar">
+  <div class="rp-landing-wrap rp-landing-publish">
+    <div>
+      <h2 class="rp-heading rp-heading--landing">Peça ao seu agente. O site vai ao ar.</h2>
+      <a class="rp-button rp-button--inverse" style="margin-top:32px" href="https://agents.rapadura.net/docs/?lang=pt">Ler a documentação</a>
+    </div>
+    <p class="rp-prose">Quem faz parte da PHP Com Rapadura entra com o GitHub e publica o site em um endereço como nome.rapadura.space. Você não precisa configurar um servidor.</p>
+  </div>
+</section>
 </main>
 <footer aria-label="Rodapé do exemplo de landing" style="background:var(--rp-surface-shell);border-top:var(--rp-border-width) solid var(--rp-border-subtle);padding:24px 0">
   <div class="rp-container rp-actions" style="max-width:var(--rp-container-landing);padding:0 24px;justify-content:space-between">

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#f3e2c9" viewBox="0 0 620 460" aria-hidden="true" focusable="false">
+<defs>
+<path id="spark" d="M0-13Q1 0 11 0Q1 1 0 13Q-1 1-11 0Q-1 0 0-13Z">
+</path>
+<clipPath id="horizon">
+<path d="M0 0H620V290H0Z">
+</path>
+</clipPath>
+<g id="jangada" stroke="#2b1a10">
+<path d="M-97-12Q-28-3 82-15L68 0H-76Z" fill="#2b1a10" stroke="currentColor" stroke-width="4">
+</path>
+<path d="M-44-18 29-200Q49-95 81-24Z" fill="currentColor" stroke-width="5">
+</path>
+<path d="m-82-17 14-67 79-88-62 152Z" fill="#f0a26f" stroke-width="5">
+</path>
+<path d="m28-199 4-15M-45-12 31-210M47-107l-68 67m74-52L2-41m57-37L23-42m-87-37 42-48" fill="none" stroke-width="4">
+</path>
+<path d="M30-210 0-205 27-197Z" fill="currentColor" stroke-width="3"/>
+<path d="M31-211 28-198" stroke="currentColor" stroke-width="2"/>
+</g>
+</defs>
+<g fill="currentColor">
+<use href="#spark" transform="translate(127 125) scale(.9)">
+</use>
+<use href="#spark" transform="translate(225 47) scale(.5)">
+</use>
+<use href="#spark" transform="translate(491 75) scale(1.1)">
+</use>
+<use href="#spark" transform="translate(550 180) scale(.6)">
+</use>
+<use href="#spark" transform="translate(55 238) scale(.5)">
+</use>
+<use href="#spark" transform="translate(415 35) scale(.4)">
+</use>
+<use href="#spark" transform="translate(156 83) scale(.3)">
+</use>
+<use href="#spark" transform="translate(523 120) scale(.3)">
+</use>
+<use href="#spark" transform="translate(88 179) scale(.2)">
+</use>
+<use href="#spark" transform="translate(567 219) scale(.3)">
+</use>
+<use href="#spark" transform="translate(265 18) scale(.2)">
+</use>
+<use href="#spark" transform="translate(342 34) scale(.3)">
+</use>
+</g>
+<g clip-path="url(#horizon)">
+<circle cx="309" cy="259" r="187" fill="#e8884a">
+</circle>
+<g stroke="#2b1a10">
+<path stroke-width="1" d="M80 214h450">
+</path>
+<path stroke-width="1.75" d="M80 225h450">
+</path>
+<path stroke-width="2.5" d="M80 236h450">
+</path>
+<path stroke-width="3.25" d="M80 247h450">
+</path>
+<path stroke-width="4" d="M80 258h450">
+</path>
+<path stroke-width="4.75" d="M80 269h450">
+</path>
+<path stroke-width="5.5" d="M80 280h450">
+</path>
+<path stroke-width="6.25" d="M80 291h450">
+</path>
+</g>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(310 299)" stroke-width="6">
+<path stroke="#f0a26f" d="M-270 0H-149M149 0H270">
+</path>
+<path stroke="#e8884a" d="M-118 0h236">
+</path>
+</g>
+<g transform="translate(310 310)" stroke-width="5.75">
+<path stroke="currentColor" d="M-269 0H-144M144 0H269">
+</path>
+<path stroke="#e8884a" d="M-119 0h253">
+</path>
+</g>
+<g transform="translate(310 321)" stroke-width="5.5">
+<path stroke="currentColor" d="M-267 0H-139M139 0H267">
+</path>
+<path stroke="#e8884a" d="M-122 0h220">
+</path>
+</g>
+<g transform="translate(310 332)" stroke-width="5.25">
+<path stroke="#f0a26f" d="M-264 0H-134M134 0H264">
+</path>
+<path stroke="#e8884a" d="M-76 0h173">
+</path>
+</g>
+<g transform="translate(310 343)" stroke-width="5">
+<path stroke="currentColor" d="M-259 0H-129M129 0H259">
+</path>
+<path stroke="#e8884a" d="M-90 0h173">
+</path>
+</g>
+<g transform="translate(310 354)" stroke-width="4.75">
+<path stroke="currentColor" d="M-252 0H-124M124 0H252">
+</path>
+<path stroke="#e8884a" d="M-104 0h198">
+</path>
+</g>
+<g transform="translate(310 365)" stroke-width="4.5">
+<path stroke="#f0a26f" d="M-244 0H-119M119 0H244">
+</path>
+<path stroke="#e8884a" d="M-82 0h185">
+</path>
+</g>
+<g transform="translate(310 376)" stroke-width="4.25">
+<path stroke="currentColor" d="M-234 0H-114M114 0H234">
+</path>
+<path stroke="#e8884a" d="M-79 0h135">
+</path>
+</g>
+<g transform="translate(310 387)" stroke-width="4">
+<path stroke="currentColor" d="M-222 0H-109M109 0H222">
+</path>
+<path stroke="#e8884a" d="M-50 0h114">
+</path>
+</g>
+<g transform="translate(310 398)" stroke-width="3.75">
+<path stroke="#f0a26f" d="M-207 0H-104M104 0H207">
+</path>
+<path stroke="#e8884a" d="M-68 0h138">
+</path>
+</g>
+<g transform="translate(310 409)" stroke-width="3.5">
+<path stroke="currentColor" d="M-189 0H-99M99 0H189">
+</path>
+<path stroke="#e8884a" d="M-81 0h144">
+</path>
+</g>
+<g transform="translate(310 420)" stroke-width="3.25">
+<path stroke="currentColor" d="M-167 0H-94M94 0H167">
+</path>
+<path stroke="#e8884a" d="M-39 0h102">
+</path>
+</g>
+<g transform="translate(310 431)" stroke-width="3">
+<path stroke="#f0a26f" d="M-139 0H-89M89 0H139">
+</path>
+<path stroke="#e8884a" d="M-41 0h63">
+</path>
+</g>
+<g transform="translate(310 442)" stroke-width="2.75">
+<path stroke="currentColor" d="M-100 0H-84M84 0H100">
+</path>
+<path stroke="#e8884a" d="M-34 0h74">
+</path>
+</g>
+<path class="rp-flock" stroke="#2b1a10" stroke-width="5" fill="none" d="M211 147q16 1 22 15 4-19 20-22M253 113q10 1 16 10 4-12 16-13M191 181q10-2 18 8 0-11 12-16">
+</path>
+</g>
+<use href="#jangada" transform="translate(335 322) scale(1.23)">
+</use>
+<use href="#jangada" transform="translate(127 302) scale(.46)">
+</use>
+<use href="#jangada" transform="translate(511 296) scale(.3)">
+</use>
+</svg>

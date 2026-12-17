@@ -1,21 +1,12 @@
 # LandingScreen
 
-The landing screen composes the expressive layout: header, hero, site wall and the cane publishing band.
+Jangada pairs a two-tone welcome with a sunset on the Ceará coast. The directory follows the introduction, then a cane publishing band and the footer.
 
-Built from Brand, Navigation, Heading, Button and SiteCard, in the marketing theme.
+## Composition
 
-## Order
-
-Header, hero, directory, publishing band, footer.
-
-## Rules
-
-- The directory is the central content; publishing is the one primary action.
-- The invitation prerequisite sits beside the publishing action: "Publicação para membros com convite aprovado."
-- 72rem container, 1.5rem gutters (1rem at 40rem and below).
-- Hero actions use `rp-actions` with `rp-actions--stack-phone`, stacking at full width at 40rem and below.
-- The directory heading carries zero bottom margin inside a spaced header row (`rp-heading` with `rp-heading--section`); site cards use 11rem minimums above 40rem and 9.5rem on phones.
-- The publishing band is `rp-band`: `rp-surface-inverse` with `rp-text-inverse`, `rp-heading--landing` at weight 500, and `rp-button--inverse` for its action.
-- Footer links take `rp-link--standalone` so every destination holds at least a 44 by 44px touch target in both dimensions.
-- Script-free. No form, async task or disabled action: no fake loading, error or disabled states.
-- The copy is the landing specimen's proposal; the site wall here shows three of the nine curated links.
+- Use the marketing theme and the shared Brand, Navigation, Heading, Button and SiteCard components. The content fills 89% of the viewport up to 77.5rem.
+- Keep both phrases in a single heading. The second starts a new line in caramel. Keep the guide first and link “Ver sites” to the directory.
+- The illustration is decorative. Copy [the Jangada SVG](/assets/jangada.svg) with the example. This example shows the still scene. The homepage renders it inline. Hover or scroll on mobile to stir the boats and reflection. The pause toggle stops the entire scene, including the sky. Follow the [motion guidance](/landing/) when enabling animation.
+- The example includes three of the nine sites and one publishing step. Use [SiteCard](/components/landing/#sitecard) for the full list. Keep one destination per card.
+- Through 45rem, use 90% width and stack the illustration below the actions. The publishing band and footer also stack. The directory has two columns above 45rem and three above 62.5rem.
+- Keep navigation available without scripts. Give each footer link at least 44 by 44px.

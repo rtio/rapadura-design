@@ -34,7 +34,7 @@ A 4px base: `rp-space-1` 4, `rp-space-2` 8, `rp-space-3` 12, `rp-space-4` 16, `r
 |---|---|
 | Title to its supporting line | `rp-space-1` |
 | Symbol to word; inside a control | `rp-space-2` |
-| Buttons in a row; cards on the site wall | `rp-space-3` |
+| Buttons in a row | `rp-space-3` |
 | Cards in a grid; blocks in a section | `rp-space-4` |
 | Card padding; page gutter | `rp-space-5` |
 | Section title to content | `rp-space-6` |
@@ -77,7 +77,7 @@ Data-heavy workspace pages fit more by three moves, in this order.
 | Documentation | `rp-container-docs` 86rem | 15rem sidebar, 46rem measure, 14rem table of contents |
 | Design site article | `rp-container-reading` 76rem | `rp-measure-article` 48rem and an `rp-sidebar` 15rem table of contents |
 | Focused task | `rp-container-task` 38 to 44rem | One column, no broad navigation |
-| Landing | `rp-container-landing` 72rem | Hero, site wall, cane band, footer |
+| Landing | `rp-container-landing` 77.5rem | Hero, site wall, cane band, footer |
 | Public status | Narrow, independent | Summary, service groups, history, incidents |
 
 ## Breakpoints
@@ -85,10 +85,12 @@ Data-heavy workspace pages fit more by three moves, in this order.
 | Token | Value | What changes |
 |---|---|---|
 | `rp-bp-reflow` | 20rem | The floor: no page-wide horizontal scroll |
-| `rp-bp-phone` | 40rem | One-column site wall, 1rem landing gutter, full-width stacked hero actions, rail becomes a wrapping row |
+| `rp-bp-phone` | 40rem | The workspace rail becomes a wrapping row |
 | `rp-bp-docs-nav` | 52rem | Documentation becomes one column |
-| `rp-bp-tablet` | 56rem | Above it the site wall has four columns; below, two |
+| `rp-bp-tablet` | 56rem | Tablet layouts |
 | `rp-bp-desktop` | 64rem | The reading shell's table of contents moves into the flow |
 | `rp-bp-docs-toc` | 75rem | The documentation table of contents moves into the content |
+
+The landing uses its own breakpoints. The site wall has one column through 45rem, two through 62.5rem and three on wider screens. At 45rem the hero, publishing band and footer stack.
 
 Keep DOM order equal to visual order at every width. Tables and code may scroll inside a labelled local region; the page never does.
