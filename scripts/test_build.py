@@ -404,7 +404,7 @@ class DesignSiteBuildTest(unittest.TestCase):
 
     def test_jangada_landing_keeps_the_directory_and_artwork_accessible(self):
         page = (ROOT / "components/LandingScreen/example.html").read_text(encoding="utf-8")
-        self.assertIn('href="#sites">Ver sites</a>', page)
+        self.assertRegex(page, r'href="#sites">Ver sites<svg aria-hidden="true"[^>]*><path [^>]+></svg></a>')
         self.assertIn('id="sites"', page)
         self.assertIn('src="/assets/jangada.svg" alt=""', page)
         self.assertIn('comunidade, <span>para a comunidade.</span>', page)

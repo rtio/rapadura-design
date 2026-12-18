@@ -25,4 +25,17 @@ with sync_playwright() as playwright:
         tracks = hero.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
         assert tracks == columns, (media, colors, tracks)
         assert hero.locator("img").is_visible() == (columns == 2), (media, colors)
+
+    # Keep the name beside its mark on phones, below it in a multi-column wall.
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 960})
+        for card in frame.content_frame.locator(".rp-site-card").all():
+            mark = card.locator("img").first.bounding_box()
+            name = card.locator(".rp-site-card__name").bounding_box()
+            if width == 1440:
+                assert name["y"] >= mark["y"] + mark["height"], (width, name, mark)
+            else:
+                assert name["x"] >= mark["x"] + mark["width"], (width, name, mark)
+                assert name["y"] < mark["y"] + mark["height"], (width, name, mark)
+            assert card.evaluate("el => el.scrollWidth <= el.clientWidth"), width
     browser.close()
