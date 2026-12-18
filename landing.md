@@ -1,4 +1,4 @@
-Last updated: 2026-12-17 16:46
+Last updated: 2026-12-18 02:02
 
 # Jangada landing page
 
@@ -6,8 +6,8 @@ The PHP Com Rapadura community runs this network of project and event sites. Vis
 
 ## Composition
 
-1. Keep the brand, section navigation, language choice and dashboard in the header. Allow section links to wrap below the other controls on narrow screens.
-2. Set “Feita pela comunidade, para a comunidade.” as a single heading. Start its second phrase on a new line in caramel. The English heading follows the same rule. Put the explanation, the publishing guide and the shortcut to the directory below it.
+1. Keep the brand, section navigation, language choice and dashboard in the header. On narrow screens keep the dashboard beside the brand and give the section links a second row. Use a hairline under that row.
+2. Set “Feita pela comunidade, para a comunidade.” as a single heading. Start its second phrase on a new line in caramel. The English heading follows the same rule. Put the explanation, the publishing guide and the shortcut to the directory below it. A downward arrow marks the jump to the directory.
 3. Place the three jangadas beside the introduction. Use the [coastal illustration](/assets/jangada.svg) at its original 620 by 460 aspect ratio. Keep the sun and horizon fixed. The static example shows the complete scene at rest.
 4. Separate the directory with a hairline. Put the site count beside the heading. Each project gets one whole-card link with a decorative mark, outward arrow, name, description and domain. Preserve the order and let long names and addresses wrap.
 5. Put the documentation link below the publishing heading on the cane band. Explain membership, agent publishing and version recovery in the second column. Close with the brand and community, documentation and legal links.
@@ -76,12 +76,12 @@ Use self-hosted Lexend. Display type uses weight 500, line height 1.06 and track
 
 | Role | Size | Measure |
 |---|---|---|
-| Community heading | `clamp(2.75rem, 5.25vw, 4.875rem)` | 14ch on wide screens |
+| Community heading | `clamp(2.75rem, 5.25vw, 4.875rem)` | Limit the two phrases to 7.5em beside the boats |
 | Directory heading | `clamp(1.875rem, 3vw, 2.75rem)` | Let the count wrap below |
-| Publishing heading | `clamp(2rem, 3.8vw, 3.5rem)` | Left column |
-| Introduction | `clamp(1rem, 1.28vw, 1.1875rem)` | 47ch |
-| Project names | `clamp(1.125rem, 1.65vw, 1.5rem)` | Natural lines |
-| Descriptions and domains | 0.875rem | Card width |
+| Publishing heading | `clamp(2rem, 3.8vw, 3.5rem)` | Left column, up to 11em |
+| Introduction | `clamp(1rem, 1.28vw, 1.1875rem)` | Balance up to 47ch and leave at least 24px before the drawing |
+| Project names | `clamp(1.125rem, 1.65vw, 1.5rem)` | Weight 500, line height 1.25 |
+| Descriptions and domains | 0.875rem | Body weight for descriptions, 500 for domains |
 
 ### Spacing, shape and layout
 
@@ -93,7 +93,9 @@ The content fills 89% of the viewport up to 77.5rem. Card gaps and corners are 1
 | Above 45rem through 62.5rem | Two columns | Keep the artwork beside the text |
 | Through 45rem | One column | Use 90% width. Put the artwork after the actions. Stack the publishing band and footer. |
 
-On phones the Portuguese heading uses `clamp(1.625rem, 8.35vw, 3.375rem)`. The longer English introduction uses `clamp(1.5rem, 7.65vw, 3.375rem)`. Keep actions together when space permits and allow wrapping at large text sizes.
+On phones the Portuguese heading uses `clamp(1.625rem, 8.35vw, 3.375rem)`. The longer English introduction uses `clamp(1.5rem, 7.65vw, 3.375rem)`. The publishing heading uses `clamp(1.75rem, 8.5vw, 2.5rem)`. Keep actions together when space permits and allow wrapping at large text sizes.
+
+On phones, place each project name between its mark and the outward arrow. Through 24rem the marks are 28px with 16px card padding. Give the community address room in the first footer column. When Explore is enabled, put it on its own row.
 
 ## Component contracts
 
