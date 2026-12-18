@@ -424,7 +424,8 @@ class DesignSiteBuildTest(unittest.TestCase):
         self.assertIn(
             "@media (forced-colors:active),print{"
             ".rp-landing-hero{grid-template-columns:minmax(0,1fr)}"
-            ".rp-landing-hero img{display:none}}",
+            ".rp-landing-hero img{display:none}"
+            ".rp-landing-hero h1,.rp-landing-hero .rp-lead{max-width:none}}",
             css,
         )
 
